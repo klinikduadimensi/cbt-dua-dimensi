@@ -538,6 +538,9 @@
       .countdown-grid { grid-template-columns: repeat(2, 1fr); }
       .bs-center { width: 62px; }
     }
+    #q-content table, .option-text table { border-collapse: collapse; width: 100%; margin: 8px 0; }
+    #q-content th, #q-content td, .option-text th, .option-text td { border: 1px solid #94a3b8; padding: 6px 10px; }
+    #q-content th, .option-text th { background: #f8fafc; font-weight: 600; }
   </style>
 </head>
 <body>
@@ -1117,12 +1120,15 @@
       if (ujianList.length === 0) renderMapelPilihan();
 
       if (APP_MODE === 'preview') {
-        if (ujianList.length > 0) selectUjian(ujianList[0]);
+        const reqUjian = (new URLSearchParams(window.location.search).get('ujian') || '').toUpperCase();
+        const targetU = reqUjian ? ujianList.find(u => (u.kode_ujian || '').toUpperCase() === reqUjian) : null;
+        if (targetU) selectUjian(targetU);
+        else if (ujianList.length > 0) selectUjian(ujianList[0]);
         biodata = { nama: 'Peserta Preview (Admin)', asalSekolah: 'Mode Simulasi', kelas: 'XII', nomorWA: '-', ujianId: selectedUjian ? selectedUjian.kode_ujian : '' };
         mapelPilihan = mapelConfig.filter(m => m.jenis === 'PILIHAN').slice(0, pengaturan.jumlahPilihan).map(m => m.mapel.toUpperCase());
         document.getElementById('loader').style.display = 'none';
         mulaiUjian();
-        showToast('Mode Preview Aktif', 'info');
+        showToast('Mode Simulasi: ' + (selectedUjian?.judul_ujian || 'Umum'), 'info');
         return;
       }
 
