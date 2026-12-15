@@ -125,7 +125,7 @@
         <button type="button" onclick="switchTab('monitoring')" data-tab="monitoring" class="tab-btn active px-4 py-2 rounded-xl border border-slate-200 bg-white text-sm font-semibold whitespace-nowrap">Monitoring Sesi</button>
         <button type="button" onclick="switchTab('hasil')" data-tab="hasil" class="tab-btn px-4 py-2 rounded-xl border border-slate-200 bg-white text-sm font-semibold whitespace-nowrap">Rekap Nilai</button>
         <button type="button" onclick="switchTab('soal')" data-tab="soal" class="tab-btn px-4 py-2 rounded-xl border border-slate-200 bg-white text-sm font-semibold whitespace-nowrap">Bank Soal</button>
-        <button type="button" onclick="switchTab('mapel')" data-tab="mapel" class="tab-btn px-4 py-2 rounded-xl border border-slate-200 bg-white text-sm font-semibold whitespace-nowrap">Pengaturan Mapel</button>
+        <button type="button" onclick="switchTab('mapel')" data-tab="mapel" class="tab-btn hidden px-4 py-2 rounded-xl border border-slate-200 bg-white text-sm font-semibold whitespace-nowrap">Pengaturan Mapel</button>
         <button type="button" onclick="switchTab('uraian')" data-tab="uraian" class="tab-btn px-4 py-2 rounded-xl border border-slate-200 bg-white text-sm font-semibold whitespace-nowrap">Koreksi Uraian</button>
         <button type="button" onclick="switchTab('pendaftar')" data-tab="pendaftar" class="tab-btn px-4 py-2 rounded-xl border border-slate-200 bg-white text-sm font-semibold whitespace-nowrap">Pendaftar</button>
         <button type="button" onclick="switchTab('proktor')" data-tab="proktor" class="tab-btn px-4 py-2 rounded-xl border border-slate-200 bg-white text-sm font-semibold whitespace-nowrap">Proktor Cabang</button>
@@ -387,9 +387,14 @@
               <h2 class="text-lg font-bold text-slate-900">Daftar Ruang Ujian (Multi-Ujian)</h2>
               <p class="text-xs text-slate-500">Buat ujian lalu klik <b>Kelola Soal</b> untuk langsung mengisi soal di dalamnya (seperti Moodle Quiz).</p>
             </div>
-            <button type="button" onclick="openUjianModal(null)" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">
-              + Buat Ujian Baru
-            </button>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="switchTab('mapel')" class="px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 text-xs font-semibold">
+                Paket &amp; Mapel (Lanjutan)
+              </button>
+              <button type="button" onclick="openUjianModal(null)" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">
+                + Buat Ujian Baru
+              </button>
+            </div>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
@@ -429,6 +434,9 @@
               <button type="button" onclick="openQuizImportSoal()" class="px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">
                 Import Excel / Word
               </button>
+              <button type="button" onclick="openQuizTambahSubtes()" class="px-3 py-2 rounded-lg border border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold">
+                + Tambah Subtes
+              </button>
               <button type="button" onclick="editActiveQuizUjian()" class="px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">
                 Edit Pengaturan
               </button>
@@ -440,6 +448,8 @@
               </button>
             </div>
           </div>
+
+          <div id="quiz-ws-subtes-bar" class="hidden flex-wrap items-center gap-1.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-[11px]"></div>
 
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="flex flex-wrap items-center gap-2">
@@ -2446,6 +2456,14 @@
       openImportModal({ ujian_id: ctx.ujian_id, paket_soal: ctx.paket_soal, kategori: ctx.kategori });
     }
 
+    function openQuizTambahSubtes() {
+      const u = (dashData.ujian || []).find(x => (x.kode_ujian || '').toUpperCase() === activeQuizKode);
+      openMapelModal(null);
+      document.getElementById('m-ujian').value = activeQuizKode || 'UMUM';
+      document.getElementById('m-paket').value = activeQuizKode || 'UMUM';
+      if (u && u.jenis_ujian === 'TKA') document.getElementById('m-jenis').value = 'WAJIB';
+    }
+
     function editActiveQuizUjian() {
       const u = (dashData.ujian || []).find(x => (x.kode_ujian || '').toUpperCase() === activeQuizKode);
       if (u) openUjianModal(u);
@@ -2489,6 +2507,19 @@
       const ctx = getQuizWorkspaceContext();
       document.getElementById('quiz-ws-hint').textContent =
         `Tambah/Import soal otomatis masuk ke Ujian ${ctx.ujian_id} · Mapel ${ctx.kategori || '-'} · Paket ${ctx.paket_soal}`;
+
+      const subBar = document.getElementById('quiz-ws-subtes-bar');
+      if (subBar) {
+        if (mapels.length) {
+          subBar.classList.remove('hidden');
+          subBar.classList.add('flex');
+          subBar.innerHTML = '<span class="font-semibold text-slate-500 mr-1">Subtes (klik untuk edit):</span>' +
+            mapels.map(m => `<button type="button" onclick='openMapelModal(${JSON.stringify(m).replace(/'/g, "&#39;")})' class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-blue-400 text-slate-700 font-semibold">${m.mapel} <span class="text-slate-400 font-normal">(${m.durasi}m · ${m.jumlah_soal} soal)</span></button>`).join('');
+        } else {
+          subBar.classList.add('hidden');
+          subBar.classList.remove('flex');
+        }
+      }
 
       const tbody = document.getElementById('tbody-quiz-ws');
       tbody.innerHTML = rows.map((s, idx) => `
