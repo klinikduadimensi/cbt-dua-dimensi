@@ -1,0 +1,512 @@
+[
+  {
+    "id": "S-0345B5",
+    "ujianId": "DD.852.G",
+    "paket": "DD.852.G",
+    "category": "TKA SD MATEMATIKA",
+    "type": "BS",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Tiga siswa menyatakan bagian kolam renang yang sudah terisi air. Ani menyatakan 0,35; Budi menyatakan $\\frac{7}{20}$; dan Cici menyatakan 3,5%.&nbsp;</p><p style=\"text-align: justify; text-indent: 0px;\">Tentukan <b>Benar</b> atau <b>Salah</b> untuk setiap pernyataan berikut!</p>",
+    "options": {
+      "A": "Ani dan Budi menyatakan bagian kolam yang sama.",
+      "B": "Cici dan Ani menyatakan bagian kolam yang sama.",
+      "C": "Menurut Budi, bagian kolam yang belum terisi air adalah <span style=\"text-align: justify;\">$\\frac{13}{20}$</span>.",
+      "D": "",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-07FF2B",
+    "ujianId": "DD.852.G",
+    "paket": "DD.852.G",
+    "category": "TKA SD MATEMATIKA",
+    "type": "BS",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Perhatikan piktogram berikut!</p><p style=\"text-align: justify; text-indent: 0px;\"><img src=\"https://cdn.jsdelivr.net/gh/klinikduadimensi/gambar@dab0100d11e91dd913a42285ec3ed490d659b794/gambar-soal/2026-12/fda5b4d9_dd-852-_29.jpg\"></p><p style=\"text-align: justify; text-indent: 0px;\"><br></p><p style=\"text-align: justify; text-indent: 0px;\">Tentukan <b>Benar</b> atau <b>Salah</b> untuk setiap pernyataan berikut!</p>",
+    "options": {
+      "A": "Selisih banyak buku yang dibaca Dina dan Eko adalah 36 buku.",
+      "B": "Jumlah buku yang dibaca kelima anak adalah 168 buku.",
+      "C": "Rani membaca 8 buku lebih banyak daripada Budi.",
+      "D": "",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-21EEE2",
+    "ujianId": "DD.852.G",
+    "paket": "DD.852.G",
+    "category": "TKA SD MATEMATIKA",
+    "type": "PG",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Sebuah bak penampung air terdiri atas balok dan kubus yang menyatu seperti pada gambar. Bak itu akan diisi air sampai penuh. Banyak air yang diperlukan adalah ... liter.</p><p style=\"text-align: justify; text-indent: 0px;\"><img src=\"https://cdn.jsdelivr.net/gh/klinikduadimensi/gambar@4b9f3a2c6043db22a3c98158422fe38293c655b9/gambar-soal/2026-12/2f3d9991_dd-852-_18.jpg\"></p>",
+    "options": {
+      "A": "24",
+      "B": "32",
+      "C": "320",
+      "D": "32",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-264AEB",
+    "ujianId": "DD.852.G",
+    "paket": "DD.852.G",
+    "category": "TKA SD MATEMATIKA",
+    "type": "MCMA",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Paman membuat boks mainan berbentuk balok. Boks itu diisi penuh kubus mainan seperti pada gambar tanpa ada ruang tersisa. <b>Pilihlah jawaban yang benar! Pernyataan benar lebih dari satu.</b></p><p style=\"text-align: justify; text-indent: 0px;\"><img src=\"https://cdn.jsdelivr.net/gh/klinikduadimensi/gambar@6a896ec78bde84b84b10f9963548dc433cb73dc9/gambar-soal/2026-12/7fdf5c61_dd-852-_19.jpg\"></p>",
+    "options": {
+      "A": "Pada satu deret panjang boks terdapat 4 kubus mainan.",
+      "B": "Boks tersebut dapat memuat 24 kubus mainan.",
+      "C": "Jika 10 kubus dikeluarkan, ruang kosong yang terbentuk 33.750 cm³.",
+      "D": "Volume boks tersebut 8.100 cm³.",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-2C5708",
+    "ujianId": "DD.852.G",
+    "paket": "DD.852.G",
+    "category": "TKA SD MATEMATIKA",
+    "type": "PG",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Perhatikan gambar berikut!</p><p style=\"text-align: justify; text-indent: 0px;\"><img src=\"https://cdn.jsdelivr.net/gh/klinikduadimensi/gambar@0b54a739787f211ad882e8a1a794a64e3b4f9ecb/gambar-soal/2026-12/cde753f0_dd-852-_1.jpg\"></p><p style=\"text-align: justify; text-indent: 0px;\"><br></p><p style=\"text-align: justify; text-indent: 0px;\">Pecahan yang senilai dengan bagian yang tidak diarsir pada gambar tersebut adalah ....</p>",
+    "options": {
+      "A": "$\\frac{7}{12}$",
+      "B": "$\\frac{5}{12}$",
+      "C": "$\\frac{7}{10}$",
+      "D": "$\\frac{10}{14}$",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-30C225",
+    "ujianId": "DD.852.G",
+    "paket": "DD.852.G",
+    "category": "TKA SD MATEMATIKA",
+    "type": "PG",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Perhatikan gambar lahan Pak Rahmat berikut!</p><p style=\"text-align: justify; text-indent: 0px;\"><img src=\"https://cdn.jsdelivr.net/gh/klinikduadimensi/gambar@06b12a06e61ef259b31ca8d2cf321b061370e462/gambar-soal/2026-12/5618197c_dd-852-_16.jpg\"></p><p style=\"text-align: justify; text-indent: 0px;\"><br></p><p style=\"text-align: justify; text-indent: 0px;\">Luas lahan Pak Rahmat adalah ....</p>",
+    "options": {
+      "A": "280 m²",
+      "B": "184 m²",
+      "C": "328 m²",
+      "D": "232 m²",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-3B983B",
+    "ujianId": "DD.852.G",
+    "paket": "DD.852.G",
+    "category": "TKA SD MATEMATIKA",
+    "type": "PG",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Aldo, Bima, dan Cinta mendaftar di Sanggar Kinanti. Aldo memilih kelas senam, Bima kelas renang, dan Cinta kelas tari. Jadwal latihan seperti pada gambar. Mereka bertiga latihan bersama untuk ketiga kalinya pada tanggal ....</p><p style=\"text-align: justify; text-indent: 0px;\"><img src=\"https://cdn.jsdelivr.net/gh/klinikduadimensi/gambar@eb037c12d6aad2e0371dc2488c48731d67bec7f0/gambar-soal/2026-12/49fdb113_dd-852-_6.jpg\"></p>",
+    "options": {
+      "A": "1 Mei 2026",
+      "B": "3 Mei 2026",
+      "C": "46114",
+      "D": "2 Mei 2026",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-3C8CAA",
+    "ujianId": "DD.852.G",
+    "paket": "DD.852.G",
+    "category": "TKA SD MATEMATIKA",
+    "type": "PG",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Bu Guru membagikan lima kartu bilangan kepada kelompok Rani seperti pada gambar. Bu Guru meminta kelompok itu berbaris menurut nilai kartu dari yang terkecil. Urutan nama murid dari depan adalah ....</p><p style=\"text-align: justify; text-indent: 0px;\"><img src=\"https://cdn.jsdelivr.net/gh/klinikduadimensi/gambar@ca6ae42ffa4e09fb2a147778f5f8f4b7281efad8/gambar-soal/2026-12/e3b88f78_dd-852-_2.jpg\"></p>",
+    "options": {
+      "A": "Hadi, Joko, Rani, Gita, Dito",
+      "B": "Joko, Hadi, Gita, Rani, Dito",
+      "C": "Hadi, Joko, Gita, Rani, Dito",
+      "D": "Hadi, Gita, Joko, Rani, Dito",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-3E5901",
+    "ujianId": "DD.852.G",
+    "paket": "DD.852.G",
+    "category": "TKA SD MATEMATIKA",
+    "type": "PG",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Pak Yono mempunyai kain 4$\\frac{1}{2}$ m. Ia memakai 1$\\frac{3}{4}$ m untuk taplak meja. Sisanya dibuat 5 sarung bantal dengan panjang kain yang sama. Panjang kain untuk setiap sarung bantal adalah ... m.</p>",
+    "options": {
+      "A": "<span style=\"text-align: justify;\">$\\frac{9}{20}$</span>",
+      "B": "<span style=\"text-align: justify;\">$\\frac{11}{20}$</span>",
+      "C": "<span style=\"text-align: justify;\">$\\frac{13}{20}$</span>",
+      "D": "2<span style=\"text-align: justify;\">$\\frac{3}{4}$</span>",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-6450F2",
+    "ujianId": "DD.852.G",
+    "paket": "DD.852.G",
+    "category": "TKA SD MATEMATIKA",
+    "type": "MCMA",
+    "text": "<p style=\"text-align: justify;\">Perhatikan diagram batang penjualan buah berikut! Berdasarkan diagram, <b>pilihlah jawaban yang benar! Pernyataan benar lebih dari satu.</b></p><p style=\"text-align: justify;\"><img src=\"https://cdn.jsdelivr.net/gh/klinikduadimensi/gambar@9130238e4e5182d16acddb043c73bfec9d8def4c/gambar-soal/2026-12/7f80ae36_dd-852-_28.jpg\"><b></b></p>",
+    "options": {
+      "A": "Penjualan jeruk dua kali penjualan anggur.",
+      "B": "Jumlah penjualan apel dan mangga lebih banyak daripada penjualan pisang.",
+      "C": "Rata-rata penjualan kelima buah adalah 50 kg.",
+      "D": "Selisih penjualan tertinggi dan terendah adalah 50 kg.",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-7C71E2",
+    "ujianId": "DD.852.G",
+    "paket": "DD.852.G",
+    "category": "TKA SD MATEMATIKA",
+    "type": "MCMA",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Perhatikan susunan kubus satuan berikut!</p><p style=\"text-align: justify; text-indent: 0px;\"><img src=\"https://cdn.jsdelivr.net/gh/klinikduadimensi/gambar@03e37854a296489e1890440695ac7a239e56cd2a/gambar-soal/2026-12/f5114e46_dd-852-_14.jpg\"></p><p style=\"text-align: justify; text-indent: 0px;\"><br></p><p style=\"text-align: justify; text-indent: 0px;\">Susunan itu terdiri atas 3 baris ke belakang dan 4 kolom. Kolom dihitung dari kiri ketika susunan dilihat dari depan. Berdasarkan gambar, <b>pilihlah jawaban yang benar! Pernyataan benar lebih dari satu.</b></p>",
+    "options": {
+      "A": "Susunan tersebut terdiri atas 13 kubus satuan.",
+      "B": "Jika dilihat dari atas, susunan tampak sebagai 10 persegi.",
+      "C": "Jika dilihat dari depan, kolom kedua dari kiri setinggi 3 kubus.",
+      "D": "Agar membentuk balok penuh 4 × 3 × 3, masih diperlukan 25 kubus satuan.",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-7F0BEE",
+    "ujianId": "DD.852.G",
+    "paket": "DD.852.G",
+    "category": "TKA SD MATEMATIKA",
+    "type": "BS",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Rani membuat kotak kado berbentuk kubus dari jaring-jaring pada gambar.</p><p style=\"text-align: justify; text-indent: 0px;\"><img src=\"https://cdn.jsdelivr.net/gh/klinikduadimensi/gambar@261e987c7f7a5a186b2e8ab7dd4c9c0e05f2fc7f/gambar-soal/2026-12/0edf3049_dd-852-_15.jpg\"></p><p style=\"text-align: justify; text-indent: 0px;\"><br></p><p style=\"text-align: justify; text-indent: 0px;\">Tentukan <b>Benar</b> atau <b>Salah</b> untuk setiap pernyataan berikut tentang sisi-sisi kubus yang terbentuk!</p>",
+    "options": {
+      "A": "Sisi bernomor 5 berhadapan dengan sisi bernomor 2.",
+      "B": "Sisi bernomor 1 berhadapan dengan sisi bernomor 4.",
+      "C": "Sisi bernomor 4 berhadapan dengan sisi bernomor 2.",
+      "D": "",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-907D09",
+    "ujianId": "DD.852.G",
+    "paket": "DD.852.G",
+    "category": "TKA SD MATEMATIKA",
+    "type": "MCMA",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Perhatikan gambar lahan Pak Rahmat berikut!</p><p style=\"text-align: justify; text-indent: 0px;\">Keterangan gambar: lahan berbentuk huruf L. Sisi atas bagian lahan 12 m, sisi kiri 14 m, dan sisi bawah 20 m. Sudut kanan atas berbentuk persegi panjang yang bukan lahan, tingginya 6 m.</p><p style=\"text-align: justify; text-indent: 0px;\">Pak Rahmat akan memagari seluruh tepi lahan pada gambar di atas. <b>Pilihlah jawaban yang benar! Pernyataan benar lebih dari satu.</b></p>",
+    "options": {
+      "A": "Keliling lahan tersebut 68 m.",
+      "B": "Jika tiang pagar dipasang setiap jarak 2 m, diperlukan 34 tiang.",
+      "C": "Luas bagian yang bukan lahan (sudut kosong) adalah 56 m².",
+      "D": "Jika biaya pagar Rp45.000,00 per meter, seluruh biaya pagar Rp3.060.000,00.",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-9579F3",
+    "ujianId": "DD.852.G",
+    "paket": "DD.852.G",
+    "category": "TKA SD MATEMATIKA",
+    "type": "BS",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Sebuah semangka ditimbang dengan neraca seperti pada gambar dan neraca dalam keadaan seimbang.</p><p style=\"text-align: justify; text-indent: 0px;\"><img src=\"https://cdn.jsdelivr.net/gh/klinikduadimensi/gambar@aa42db4bbd1b31ca404958279b0a59f2037e3b01/gambar-soal/2026-12/ba75f4c0_dd-852-_21.jpg\"></p><p style=\"text-align: justify; text-indent: 0px;\"><br></p><p style=\"text-align: justify; text-indent: 0px;\">Tentukan <b>Benar</b> atau <b>Salah</b> untuk setiap pernyataan berikut!</p>",
+    "options": {
+      "A": "Berat semangka tersebut 2,75 kg.",
+      "B": "Anak timbangan di piringan kanan dapat diganti dengan satu anak timbangan 2 kg dan satu anak timbangan 750 g.",
+      "C": "Berat dua semangka sejenis adalah 5,25 kg.",
+      "D": "",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-9DFD24",
+    "ujianId": "DD.852.G",
+    "paket": "DD.852.G",
+    "category": "TKA SD MATEMATIKA",
+    "type": "PG",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Sebuah film dimulai pada sore hari tepat pada saat jam seperti gambar. Film itu berdurasi 2 jam 35 menit. Film itu selesai pukul ....</p><p style=\"text-align: justify; text-indent: 0px;\"><img src=\"https://cdn.jsdelivr.net/gh/klinikduadimensi/gambar@cd252df3658a899bd4d6190ed1f7be64c9054113/gambar-soal/2026-12/5c6c6592_dd-852-_22.jpg\"></p>",
+    "options": {
+      "A": "21.15",
+      "B": "21.05",
+      "C": "21.25",
+      "D": "20.55",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-A4C2A5",
+    "ujianId": "DD.852.G",
+    "paket": "DD.852.G",
+    "category": "TKA SD MATEMATIKA",
+    "type": "BS",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Perhatikan gambar bangun datar berikut!</p><p style=\"text-align: justify; text-indent: 0px;\"><img src=\"https://cdn.jsdelivr.net/gh/klinikduadimensi/gambar@1c0dd35aa4d9f1dd143e11a3426c2cda1dcb1135/gambar-soal/2026-12/a43db664_dd-852-_11.jpg\"></p><p style=\"text-align: justify; text-indent: 0px;\"><br></p><p style=\"text-align: justify; text-indent: 0px;\">Tentukan <b>Benar</b> atau <b>Salah</b> sifat bangun datar tersebut pada setiap pernyataan berikut!</p>",
+    "options": {
+      "A": "Kedua diagonalnya berpotongan tegak lurus.",
+      "B": "Kedua diagonalnya sama panjang.",
+      "C": "Memiliki dua pasang sisi yang sejajar.",
+      "D": "",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-A8CA1F",
+    "ujianId": "DD.852.G",
+    "paket": "DD.852.G",
+    "category": "TKA SD MATEMATIKA",
+    "type": "PG",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Perhatikan gambar berikut!</p><p style=\"text-align: justify; text-indent: 0px;\"><img src=\"https://cdn.jsdelivr.net/gh/klinikduadimensi/gambar@fe3155ddaa9f67ab8ee391c445f9d769e5c292b5/gambar-soal/2026-12/c3ea0962_dd-852-_24.jpg\"></p><p style=\"text-align: justify; text-indent: 0px;\"><br></p><p style=\"text-align: justify; text-indent: 0px;\">Besar sudut yang lebih kecil pada gambar adalah ....</p>",
+    "options": {
+      "A": "110°",
+      "B": "25°",
+      "C": "50°",
+      "D": "70°",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-B4CADD",
+    "ujianId": "DD.852.G",
+    "paket": "DD.852.G",
+    "category": "TKA SD MATEMATIKA",
+    "type": "PG",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Nilai lima kali ulangan Matematika Rina adalah 78, 85, 80, 90, dan 77. Rina ingin agar rata-rata enam kali ulangan menjadi 84. Nilai ulangan keenam yang harus diperoleh Rina adalah ....</p>",
+    "options": {
+      "A": "92",
+      "B": "94",
+      "C": "96",
+      "D": "90",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-B65705",
+    "ujianId": "DD.852.G",
+    "paket": "DD.852.G",
+    "category": "TKA SD MATEMATIKA",
+    "type": "MCMA",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Perhatikan enam bangun datar pada gambar!</p><p style=\"text-align: justify; text-indent: 0px;\"><img src=\"https://cdn.jsdelivr.net/gh/klinikduadimensi/gambar@f89127747498368d6e29c26c936dfecbb02eab06/gambar-soal/2026-12/5071d6a8_dd-852-_12.jpg\"></p><p style=\"text-align: justify; text-indent: 0px;\"><br></p><p style=\"text-align: justify; text-indent: 0px;\">Suatu bangun datar memiliki dua pasang sisi sejajar dan kedua diagonalnya tidak sama panjang. Berdasarkan gambar, <b>pilihlah jawaban yang benar! Pernyataan benar lebih dari satu.</b></p>",
+    "options": {
+      "A": "Bangun nomor 2 memenuhi kedua ciri tersebut.",
+      "B": "Bangun nomor 3 memenuhi kedua ciri tersebut.",
+      "C": "Bangun nomor 4 memenuhi kedua ciri tersebut.",
+      "D": "Bangun nomor 5 memenuhi kedua ciri tersebut.",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-BE73D4",
+    "ujianId": "DD.852.G",
+    "paket": "DD.852.G",
+    "category": "TKA SD MATEMATIKA",
+    "type": "PG",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Tiga batang bambu disambung menjadi satu seperti pada gambar. Setiap sambungan dilakukan dengan menumpuk ujung bambu sepanjang 25 cm. Panjang bambu setelah disambung adalah ... m.</p><p style=\"text-align: justify; text-indent: 0px;\"><img src=\"https://cdn.jsdelivr.net/gh/klinikduadimensi/gambar@cae217c788173f0961dcd2f7b642dc4742b2bc3e/gambar-soal/2026-12/28f91162_dd-852-_20.jpg\"></p>",
+    "options": {
+      "A": "565",
+      "B": "465",
+      "C": "515",
+      "D": "54",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-C133DF",
+    "ujianId": "DD.852.G",
+    "paket": "DD.852.G",
+    "category": "TKA SD MATEMATIKA",
+    "type": "BS",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Adi bersepeda ke sekolah dengan kecepatan rata-rata 12 km/jam. Ayah mengantar adiknya mengendarai motor dengan kecepatan rata-rata 36 km/jam. Jarak rumah ke sekolah 9 km. Adi dan adiknya tiba di sekolah bersamaan pukul 06.45.</p><p style=\"text-align: justify; text-indent: 0px;\"><img src=\"https://cdn.jsdelivr.net/gh/klinikduadimensi/gambar@ed4a45eaa4d7664c83f82e7827cfd6b16f4e016f/gambar-soal/2026-12/942da4e4_dd-852-_23.jpg\"></p><p style=\"text-align: justify; text-indent: 0px;\"><br></p><p style=\"text-align: justify; text-indent: 0px;\">Tentukan <b>Benar</b> atau <b>Salah</b> untuk setiap pernyataan berikut!</p>",
+    "options": {
+      "A": "Ayah berangkat dari rumah pukul 06.25.",
+      "B": "Adi menempuh perjalanan selama 45 menit.",
+      "C": "Adi berangkat 15 menit lebih awal daripada Ayah.",
+      "D": "",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-CA8C06",
+    "ujianId": "DD.852.G",
+    "paket": "DD.852.G",
+    "category": "TKA SD MATEMATIKA",
+    "type": "MCMA",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Bu Yuni membuat 6 loyang kue dari tepung 1$\\frac{1}{2}$ kg. Tepung untuk setiap loyang sama banyak. <b>Pilihlah jawaban yang benar! Pernyataan benar lebih dari satu.</b></p>",
+    "options": {
+      "A": "Tepung <span style=\"text-align: justify;\">$\\frac{3}{4}$</span> kg cukup untuk membuat 4 loyang kue.",
+      "B": "Setiap loyang memerlukan <span style=\"text-align: justify;\">$\\frac{1}{4}$</span> kg tepung.",
+      "C": "Untuk membuat 10 loyang diperlukan 2<span style=\"text-align: justify;\">$\\frac{1}{2}$</span> kg tepung.",
+      "D": "Jika tersedia 2 kg tepung, sisa setelah membuat 6 loyang adalah <span style=\"text-align: justify;\">$\\frac{3}{4}$</span> kg.",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-D194E1",
+    "ujianId": "DD.852.G",
+    "paket": "DD.852.G",
+    "category": "TKA SD MATEMATIKA",
+    "type": "PG",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Pak Hadi memiliki lahan seluas 800 m². Sebanyak 25% lahan ditanami jagung, 0,3 bagian ditanami cabai, dan $\\frac{1}{5}$ bagian ditanami kacang. Sisanya ditanami padi. Luas lahan yang ditanami padi adalah ....</p>",
+    "options": {
+      "A": "200 m²",
+      "B": "360 m²",
+      "C": "160 m²",
+      "D": "600 m²",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-D45DD4",
+    "ujianId": "DD.852.G",
+    "paket": "DD.852.G",
+    "category": "TKA SD MATEMATIKA",
+    "type": "BS",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Perhatikan segitiga ABC pada gambar!</p><p style=\"text-align: justify; text-indent: 0px;\"><img src=\"https://cdn.jsdelivr.net/gh/klinikduadimensi/gambar@db5a56cbc082e4960d35d2c3669aa430152d02e8/gambar-soal/2026-12/c313648c_dd-852-_25.jpg\"></p><p style=\"text-align: justify; text-indent: 0px;\"><br></p><p style=\"text-align: justify; text-indent: 0px;\">Garis AB diperpanjang sampai titik D. Tentukan <b>Benar</b> atau <b>Salah</b> untuk setiap pernyataan berikut!</p>",
+    "options": {
+      "A": "Besar ∠ACB = 60°.",
+      "B": "Besar ∠CBD sama dengan jumlah besar ∠BAC dan ∠ABC.",
+      "C": "Besar ∠CBD = 110°.",
+      "D": "",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-D741F3",
+    "ujianId": "DD.852.G",
+    "paket": "DD.852.G",
+    "category": "TKA SD MATEMATIKA",
+    "type": "PG",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Andi menyusun kubus-kubus kecil seperti pada gambar. Susunan kubus tersebut jika dilihat dari sisi kanan akan tampak seperti gambar ....</p><p style=\"text-align: justify; text-indent: 0px;\"><img src=\"https://cdn.jsdelivr.net/gh/klinikduadimensi/gambar@bc3ad817812e3df31a1f0f7514d503bff193cf37/gambar-soal/2026-12/f23e32ee_dd-852-_13.png\"></p>",
+    "options": {
+      "A": "<img src=\"https://cdn.jsdelivr.net/gh/klinikduadimensi/gambar@3c51e534310bf05551675205f42ea84eaead036f/gambar-soal/2026-12/ee2e76d8_dd-852-_13a.png\">",
+      "B": "<img src=\"https://cdn.jsdelivr.net/gh/klinikduadimensi/gambar@984abf7397077c7eef41a82064355ff1a50138dd/gambar-soal/2026-12/45821f72_dd-852-_13b.png\">",
+      "C": "<img src=\"https://cdn.jsdelivr.net/gh/klinikduadimensi/gambar@40232d1485ef4e2161b5ae238b311403b8b43f33/gambar-soal/2026-12/5a0d9603_dd-852-_13c.png\">",
+      "D": "<img src=\"https://cdn.jsdelivr.net/gh/klinikduadimensi/gambar@d4c03d2fc30ad7e741c2697651c8c5d711fbcab9/gambar-soal/2026-12/c27d46aa_dd-852-_13d.png\">",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-E06AA6",
+    "ujianId": "DD.852.G",
+    "paket": "DD.852.G",
+    "category": "TKA SD MATEMATIKA",
+    "type": "MCMA",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Perhatikan daftar harga dan promo berikut!</p><p style=\"text-align: justify; text-indent: 0px;\"><img src=\"https://cdn.jsdelivr.net/gh/klinikduadimensi/gambar@59d6e74a0c0c0411060a79d69f2e2d379eac6c8a/gambar-soal/2026-12/3ed88da7_dd-852-_5.jpg\"></p><p style=\"text-align: justify; text-indent: 0px;\">Rina membeli 10 kue lapis dan 5 risoles. Dedi membeli 4 pastel dan 6 risoles. Gratis 1 pastel diberikan untuk setiap kelipatan 5 kue yang dibeli. <b>Pilihlah jawaban yang benar! Pernyataan benar lebih dari satu.</b></p>",
+    "options": {
+      "A": "Rina mendapat 3 pastel gratis.",
+      "B": "Rina membayar Rp72.000,00.",
+      "C": "Dedi membayar Rp38.000,00.",
+      "D": "Jika Dedi membayar dengan dua lembar uang Rp20.000,00, kembaliannya Rp3.000,00.",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-E3958B",
+    "ujianId": "DD.852.G",
+    "paket": "DD.852.G",
+    "category": "TKA SD MATEMATIKA",
+    "type": "PG",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Pak Doni membeli 24 dus air mineral. Setiap dus berisi 12 botol dan harga satu dus Rp36.000,00. Pak Doni menjual $\\frac{3}{4}$ bagian dari seluruh botol dengan harga Rp4.000,00 per botol. Sisanya dijual dengan harga Rp3.000,00 per botol. Keuntungan Pak Doni adalah ....</p>",
+    "options": {
+      "A": "Rp288.000,00",
+      "B": "Rp216.000,00",
+      "C": "Rp72.000,00",
+      "D": "Rp1.080.000,00",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-E50EA0",
+    "ujianId": "DD.852.G",
+    "paket": "DD.852.G",
+    "category": "TKA SD MATEMATIKA",
+    "type": "BS",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Panitia lomba menyiapkan 84 buku tulis, 60 pensil, dan 36 penghapus. Semua barang dikemas dalam bingkisan yang jumlah dan jenisnya sama, dengan banyak bingkisan sebanyak-banyaknya. Tentukan Benar atau Salah untuk setiap pernyataan berikut!</p>",
+    "options": {
+      "A": "Setiap bingkisan berisi 8 buku tulis.",
+      "B": "Bingkisan yang dapat dibuat paling banyak 12 buah.",
+      "C": "Setiap bingkisan berisi 15 barang.",
+      "D": "",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-EE3297",
+    "ujianId": "DD.852.G",
+    "paket": "DD.852.G",
+    "category": "TKA SD MATEMATIKA",
+    "type": "PG",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Indira menaksir luas sebuah danau pada peta yang berpetak seperti gambar. Panjang dan lebar setiap petak 2 cm. Petak yang terisi lebih dari setengah dihitung penuh, sedangkan petak yang terisi setengah atau kurang diabaikan. Taksiran luas danau pada peta adalah ....</p><p style=\"text-align: justify; text-indent: 0px;\"><img src=\"https://cdn.jsdelivr.net/gh/klinikduadimensi/gambar@e373f3b85f4d10c1dd3b1f1bf1c6d8ec165ff2be/gambar-soal/2026-12/3ed1d288_dd-852-_26.jpg\"></p>",
+    "options": {
+      "A": "76 cm²",
+      "B": "176 cm²",
+      "C": "152 cm²",
+      "D": "128 cm²",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-F2072F",
+    "ujianId": "DD.852.G",
+    "paket": "DD.852.G",
+    "category": "TKA SD MATEMATIKA",
+    "type": "PG",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Banyak saudara kandung dari 25 siswa kelas VI dicatat sebagai berikut:</p><p style=\"text-align: justify; text-indent: 0px;\">2, 3, 1, 3, 4, 2, 1, 4, 1, 1, 2, 0, 3, 1, 2, 3, 2, 1, 2, 0, 0, 3, 2, 1, 1.</p><p style=\"text-align: justify; text-indent: 0px;\">Tabel frekuensi yang sesuai dengan data tersebut adalah ....</p>",
+    "options": {
+      "A": "Banyak saudara 0, 1, 2, 3, 4 berturut-turut dimiliki oleh 3, 8, 7, 5, 2 siswa.",
+      "B": "Banyak saudara 0, 1, 2, 3, 4 berturut-turut dimiliki oleh 3, 8, 6, 6, 2 siswa.",
+      "C": "Banyak saudara 0, 1, 2, 3, 4 berturut-turut dimiliki oleh 4, 7, 7, 5, 2 siswa.",
+      "D": "Banyak saudara 0, 1, 2, 3, 4 berturut-turut dimiliki oleh 3, 7, 8, 5, 2 siswa.",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  }
+]

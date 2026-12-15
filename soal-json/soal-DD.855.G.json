@@ -1,0 +1,512 @@
+[
+  {
+    "id": "S-028A90",
+    "ujianId": "DD.855.G",
+    "paket": "DD.855.G",
+    "category": "MATEMATIKA",
+    "type": "BS",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Perhatikan segitiga ABC pada bidang koordinat berikut!</p><p style=\"text-align: justify; text-indent: 0px;\"><img src=\"https://cdn.jsdelivr.net/gh/klinikduadimensi/gambar@780928a625bfa050575464abb2b60b6d4acb7194/gambar-soal/2026-12/09c52267_dd-855-g_22.jpg\"></p><p style=\"text-align: justify; text-indent: 0px;\"><br></p><p style=\"text-align: justify; text-indent: 0px;\">Tentukan <b>Benar </b>atau <b>Salah </b>setiap pernyataan berikut!</p>",
+    "options": {
+      "A": "Bayangan titik B oleh rotasi 90° searah jarum jam dengan pusat O(0, 0) adalah B′(−2, 4).",
+      "B": "Bayangan titik A oleh refleksi terhadap sumbu-y adalah A′(−1, 2).",
+      "C": "Bayangan titik C oleh dilatasi dengan pusat O(0, 0) dan faktor skala 2 adalah C′(2, 10).",
+      "D": "",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-048E49",
+    "ujianId": "DD.855.G",
+    "paket": "DD.855.G",
+    "category": "MATEMATIKA",
+    "type": "PG",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Sebuah kamera CCTV dipasang di puncak tiang P setinggi 8 m. Kamera memantau sebuah motor di titik A dan sebuah mobil di titik B. Titik C (dasar tiang), A, dan B terletak pada satu garis lurus dan A, B berada pada sisi yang sama terhadap tiang.</p><p style=\"text-align: justify; text-indent: 0px;\"><img src=\"https://cdn.jsdelivr.net/gh/klinikduadimensi/gambar@6e8b13f47789a741fb877de2aaf973bd1de1c100/gambar-soal/2026-12/d6f1d8a2_dd-855-g_18.jpg\"></p><p style=\"text-align: justify; text-indent: 0px;\"><br></p><p style=\"text-align: justify; text-indent: 0px;\">Jarak antara motor dan mobil adalah …</p>",
+    "options": {
+      "A": "7 m",
+      "B": "9 m",
+      "C": "21 m",
+      "D": "23 m",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-0D65FD",
+    "ujianId": "DD.855.G",
+    "paket": "DD.855.G",
+    "category": "MATEMATIKA",
+    "type": "BS",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Diagram berikut menunjukkan penjualan es teh di Kedai A dan Kedai B selama lima hari.</p><p style=\"text-align: justify; text-indent: 0px;\"><img src=\"https://cdn.jsdelivr.net/gh/klinikduadimensi/gambar@3576cf20f7c5dec1f6eb5db6d71b7e62b668d813/gambar-soal/2026-12/fce863f6_dd-855-g_27.jpg\"></p><p style=\"text-align: justify; text-indent: 0px;\"><br></p><p style=\"text-align: justify; text-indent: 0px;\">Tentukan <b>Benar </b>atau <b>Salah </b>setiap pernyataan berikut!</p>",
+    "options": {
+      "A": "Kedai B menjual lebih banyak daripada Kedai A pada 3 dari 5 hari.",
+      "B": "Selisih penjualan terbesar kedua kedai dalam satu hari adalah 10 gelas.",
+      "C": "Rata-rata penjualan harian Kedai A lebih tinggi daripada rata-rata penjualan harian Kedai B.",
+      "D": "",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-18288D",
+    "ujianId": "DD.855.G",
+    "paket": "DD.855.G",
+    "category": "MATEMATIKA",
+    "type": "PG",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Nisa berbelanja sepatu seharga Rp270.000,00 dan kaos seharga Rp150.000,00 dalam satu transaksi di sebuah toko daring. Ia hanya boleh memakai satu voucher berikut.</p><p style=\"text-align: justify; text-indent: 0px;\"><img src=\"https://cdn.jsdelivr.net/gh/klinikduadimensi/gambar@333c4f61e04081f9dee2f5ca133cadb17325e6e4/gambar-soal/2026-12/3e0f0f1f_dd-855-g_5.jpg\"></p><p style=\"text-align: justify; text-indent: 0px;\">Voucher yang memberikan cashback terbesar bagi Nisa beserta besar cashback-nya adalah …</p>",
+    "options": {
+      "A": "Voucher P, Rp42.000,00",
+      "B": "Voucher Q, Rp63.000,00",
+      "C": "Voucher Q, Rp50.000,00",
+      "D": "Voucher S, Rp84.000,00",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-26AB5F",
+    "ujianId": "DD.855.G",
+    "paket": "DD.855.G",
+    "category": "MATEMATIKA",
+    "type": "MCMA",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Perhatikan denah rumah berikut!</p><img src=\"https://cdn.jsdelivr.net/gh/klinikduadimensi/gambar@b115eae388db4fbd0e4cbc5392f3f3657fbb77b3/gambar-soal/2026-12/7bbb9060_dd-855-g_4.png\"><br><p style=\"text-align: justify; text-indent: 0px;\"><br></p><p style=\"text-align: justify; text-indent: 0px;\">Pilihlah pernyataan yang benar berdasarkan denah tersebut! <b>(Jawaban benar lebih dari satu!)</b></p>",
+    "options": {
+      "A": "Keliling dapur sebenarnya adalah 12 m.",
+      "B": "Luas ruang tamu sebenarnya adalah 35 m².",
+      "C": "Luas kamar mandi pada denah adalah 6 cm².",
+      "D": "Jika denah digambar ulang dengan skala 1 : 100, panjang rumah pada denah yang baru adalah 12 cm.",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-31F6B4",
+    "ujianId": "DD.855.G",
+    "paket": "DD.855.G",
+    "category": "MATEMATIKA",
+    "type": "PG",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Di sebuah koperasi, harga beras jenis B Rp2.000,00 per kg lebih mahal daripada beras jenis A. Harga 3 kg beras A sama dengan harga 2 kg beras B ditambah Rp8.000,00. Harga 5 kg beras A dan 2 kg beras B adalah …</p>",
+    "options": {
+      "A": "Rp84.000,00",
+      "B": "Rp88.000,00",
+      "C": "Rp92.000,00",
+      "D": "Rp96.000,00",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-403413",
+    "ujianId": "DD.855.G",
+    "paket": "DD.855.G",
+    "category": "MATEMATIKA",
+    "type": "MCMA",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Bu Sari memproduksi selai dalam kaleng berbentuk tabung dengan jari-jari 7 cm dan tinggi 10 cm. Seluruh selimut kaleng ditutup label (π = $\\frac{22}{7}$). Label dipotong dari kertas berbentuk persegi panjang berukuran 50 cm × 40 cm.</p><p style=\"text-align: justify; text-indent: 0px;\"><img src=\"https://cdn.jsdelivr.net/gh/klinikduadimensi/gambar@3f9dc992e92a800b2b749ee302b84d85afe6158e/gambar-soal/2026-12/b635a7ce_dd-855-g_25.jpg\"></p><p style=\"text-align: justify; text-indent: 0px;\"><br></p><p style=\"text-align: justify; text-indent: 0px;\"><b>Pilihlah pernyataan yang benar! (Jawaban benar lebih dari satu!)</b></p>",
+    "options": {
+      "A": "Volume satu kaleng adalah 1,54 liter.",
+      "B": "Jika dipotong 4 label, sisa kertas adalah 280 cm².",
+      "C": "Luas satu label adalah 440 cm².",
+      "D": "Dari selembar kertas tersebut dapat dipotong paling banyak 4 label utuh.",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-415761",
+    "ujianId": "DD.855.G",
+    "paket": "DD.855.G",
+    "category": "MATEMATIKA",
+    "type": "PG",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Sebuah tandon air dapat diisi penuh oleh kran A saja dalam 40 menit, atau oleh kran B saja dalam 60 menit. Saat ini tandon sudah terisi $\\frac{1}{4}$&nbsp;bagian. Jika kran A dan kran B dibuka bersamaan, waktu yang diperlukan agar tandon terisi penuh adalah …</p>",
+    "options": {
+      "A": "15 menit",
+      "B": "18 menit",
+      "C": "24 menit",
+      "D": "30 menit",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-4234C0",
+    "ujianId": "DD.855.G",
+    "paket": "DD.855.G",
+    "category": "MATEMATIKA",
+    "type": "MCMA",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Di sebuah terminal, angkutan A berangkat setiap 12 menit, angkutan B setiap 18 menit, dan angkutan C setiap 30 menit. Ketiga angkutan berangkat bersama-sama pada pukul 06.00.</p><p style=\"text-align: justify; text-indent: 0px;\"><b>Pilihlah pernyataan yang benar! (Jawaban benar lebih dari satu!)</b></p>",
+    "options": {
+      "A": "Angkutan A dan B berangkat bersama-sama setiap 36 menit.",
+      "B": "Dari pukul 06.00 sampai pukul 12.00 (termasuk kedua waktu tersebut), ketiga angkutan berangkat bersama-sama sebanyak 4 kali.",
+      "C": "Setelah pukul 06.00, angkutan B dan C pertama kali berangkat bersama-sama pada pukul 07.00.",
+      "D": "Ketiga angkutan berangkat bersama-sama lagi pada pukul 09.00.",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-52676E",
+    "ujianId": "DD.855.G",
+    "paket": "DD.855.G",
+    "category": "MATEMATIKA",
+    "type": "MCMA",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Tabel berikut menunjukkan nilai ujian Matematika 30 siswa kelas IX B.</p><table border=\"1\" style=\"border-collapse: collapse; width: 100%;\"><tbody><tr><td style=\"padding: 4px;\"><strong>Nilai</strong></td><td style=\"padding: 4px;\">60</td><td style=\"padding: 4px;\">70</td><td style=\"padding: 4px;\">75</td><td style=\"padding: 4px;\">80</td><td style=\"padding: 4px;\">90</td></tr><tr><td style=\"padding: 4px;\"><strong>Frekuensi</strong></td><td style=\"padding: 4px;\">3</td><td style=\"padding: 4px;\">6</td><td style=\"padding: 4px;\">8</td><td style=\"padding: 4px;\">9</td><td style=\"padding: 4px;\">4</td></tr></tbody></table><p style=\"text-align: justify; text-indent: 0px;\"><b><br></b></p><p style=\"text-align: justify; text-indent: 0px;\"><b>Pilihlah pernyataan yang benar! (Jawaban benar lebih dari satu!)</b></p>",
+    "options": {
+      "A": "Banyak siswa yang nilainya di atas rata-rata adalah 13 orang.",
+      "B": "Rata-rata nilai siswa adalah 76.",
+      "C": "Median data tersebut adalah 77,5.",
+      "D": "Modus data tersebut adalah 80.",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-55C156",
+    "ujianId": "DD.855.G",
+    "paket": "DD.855.G",
+    "category": "MATEMATIKA",
+    "type": "PG",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Cahaya merambat dengan kecepatan 3 × 10⁸ m/s. Jarak rata-rata Bumi ke Matahari adalah 1,5 × 10¹¹ m. Waktu yang diperlukan cahaya Matahari untuk sampai ke Bumi adalah …</p>",
+    "options": {
+      "A": "8 menit 20 detik",
+      "B": "5 menit",
+      "C": "50 menit",
+      "D": "83 menit 20 detik",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-62DC35",
+    "ujianId": "DD.855.G",
+    "paket": "DD.855.G",
+    "category": "MATEMATIKA",
+    "type": "MCMA",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Sebuah lukisan ditempel pada karton berukuran 40 cm × 60 cm. Jarak tepi lukisan ke tepi kiri, kanan, dan atas karton masing-masing 4 cm. Lukisan dan karton sebangun.</p><p style=\"text-align: justify; text-indent: 0px;\"><img src=\"https://cdn.jsdelivr.net/gh/klinikduadimensi/gambar@eebdf9d379472f236e5abb047d53457bc68e51c2/gambar-soal/2026-12/cf1c8495_dd-855-g_20.jpg\"></p><p style=\"text-align: justify; text-indent: 0px;\"><br></p><p style=\"text-align: justify; text-indent: 0px;\"><b>Pilihlah pernyataan yang benar! (Jawaban benar lebih dari satu!)</b></p>",
+    "options": {
+      "A": "Luas karton yang tidak tertutup lukisan adalah 846 cm².",
+      "B": "Tinggi lukisan adalah 48 cm.",
+      "C": "Jarak tepi bawah lukisan ke tepi bawah karton adalah 8 cm.",
+      "D": "Keliling lukisan adalah 160 cm.",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-63E87E",
+    "ujianId": "DD.855.G",
+    "paket": "DD.855.G",
+    "category": "MATEMATIKA",
+    "type": "PG",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Jaring-jaring suatu bangun ruang terdiri atas dua segitiga siku-siku yang kongruen dan tiga persegi panjang. Sisi-sisi segitiga siku-siku tersebut adalah 6 cm, 8 cm, dan 10 cm, sedangkan persegi panjang yang terbesar berukuran 10 cm × 12 cm. Bangun ruang yang terbentuk beserta luas permukaannya berturut-turut adalah …</p>",
+    "options": {
+      "A": "Limas segitiga, 336 cm²",
+      "B": "Prisma segitiga, 288 cm²",
+      "C": "Prisma segitiga, 312 cm²",
+      "D": "Prisma segitiga, 336 cm²",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-646136",
+    "ujianId": "DD.855.G",
+    "paket": "DD.855.G",
+    "category": "MATEMATIKA",
+    "type": "MCMA",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Perhatikan pola susunan ubin hitam dan putih berikut!</p><p style=\"text-align: justify; text-indent: 0px;\"><img src=\"https://cdn.jsdelivr.net/gh/klinikduadimensi/gambar@f0b4c65c6b26702f460697e4c81340398334a8f8/gambar-soal/2026-12/49059087_dd-855-g_14.jpg\"><br><br></p><p style=\"text-align: justify; text-indent: 0px;\"><b>Pilihlah pernyataan yang benar! (Jawaban benar lebih dari satu!)</b></p>",
+    "options": {
+      "A": "Banyak ubin putih pada pola ke-10 adalah 44 buah.",
+      "B": "Banyak seluruh ubin pada pola ke-6 adalah 62 buah.",
+      "C": "Banyak ubin hitam pada pola ke-5 adalah 25 buah.",
+      "D": "Banyak ubin putih pada pola ke-5 adalah 20 buah.",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-6696BA",
+    "ujianId": "DD.855.G",
+    "paket": "DD.855.G",
+    "category": "MATEMATIKA",
+    "type": "PG",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Sebuah lintasan lari mengelilingi lapangan yang terdiri atas persegi panjang dan dua setengah lingkaran seperti pada gambar (π = $\\frac{22}{7}$).</p><p style=\"text-align: justify; text-indent: 0px;\"><img src=\"https://cdn.jsdelivr.net/gh/klinikduadimensi/gambar@565243bc32b4720d313c4aa7dbb5791f0a89207a/gambar-soal/2026-12/527145d0_dd-855-g_24.jpg\"></p><p style=\"text-align: justify; text-indent: 0px;\"><br></p><p style=\"text-align: justify; text-indent: 0px;\">Dimas ingin berlari paling sedikit 3 km pada lintasan tersebut. Banyak putaran penuh minimal yang harus ia tempuh adalah …</p>",
+    "options": {
+      "A": "6 putaran",
+      "B": "7 putaran",
+      "C": "8 putaran",
+      "D": "9 putaran",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-66CEBA",
+    "ujianId": "DD.855.G",
+    "paket": "DD.855.G",
+    "category": "MATEMATIKA",
+    "type": "MCMA",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Rina dan Bayu berbelanja di toko roti yang sama. Berikut struk belanja mereka.</p><img src=\"https://cdn.jsdelivr.net/gh/klinikduadimensi/gambar@6b35cf43d70f47af4e3b814397c17e768430fb73/gambar-soal/2026-12/cf58f26c_dd-855-g_11.jpg\"><br><p style=\"text-align: justify; text-indent: 0px;\"><b><br></b></p><p style=\"text-align: justify; text-indent: 0px;\"><b>Pilihlah pernyataan yang benar! (Jawaban benar lebih dari satu!)</b></p>",
+    "options": {
+      "A": "Harga 4 roti cokelat dan 4 susu kotak adalah Rp52.000,00.",
+      "B": "Harga sebuah susu kotak adalah Rp6.000,00.",
+      "C": "Harga sebuah roti cokelat adalah Rp8.000,00.",
+      "D": "Dengan uang Rp50.000,00, seseorang dapat membeli 3 roti cokelat dan 5 susu kotak dengan sisa uang Rp2.000,00.",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-72201F",
+    "ujianId": "DD.855.G",
+    "paket": "DD.855.G",
+    "category": "MATEMATIKA",
+    "type": "BS",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Perhatikan gambar berikut!</p><p style=\"text-align: justify; text-indent: 0px;\"><img src=\"https://cdn.jsdelivr.net/gh/klinikduadimensi/gambar@498ff0e2fd3b6b1b3015cb4637540d1b67e8e4fd/gambar-soal/2026-12/aeeeb197_dd-855-g_17.jpg\"></p><p style=\"text-align: justify; text-indent: 0px;\"><br></p><p style=\"text-align: justify; text-indent: 0px;\">Tentukan <b>Benar </b>atau <b>Salah </b>setiap pernyataan berikut!</p>",
+    "options": {
+      "A": "Nilai y adalah 105.",
+      "B": "Nilai y − x adalah 75.",
+      "C": "Nilai x adalah 20.",
+      "D": "",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-758957",
+    "ujianId": "DD.855.G",
+    "paket": "DD.855.G",
+    "category": "MATEMATIKA",
+    "type": "PG",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Perhatikan gambar berikut! Diketahui ΔABC kongruen dengan ΔPQR, dengan ∠A = ∠Q dan ∠B = ∠R.</p><p style=\"text-align: justify; text-indent: 0px;\"><img src=\"https://cdn.jsdelivr.net/gh/klinikduadimensi/gambar@db657248c520b658ce7a7f218914c186704b2add/gambar-soal/2026-12/2d0268b2_dd-855-g_19.jpg\"></p><p style=\"text-align: justify; text-indent: 0px;\"><br></p><p style=\"text-align: justify; text-indent: 0px;\">Pernyataan yang benar adalah …</p>",
+    "options": {
+      "A": "PQ = 8 cm dan ∠P = 55°",
+      "B": "QR = 10 cm dan ∠R = 50°",
+      "C": "PQ = 12 cm dan ∠Q = 75°",
+      "D": "PR = 10 cm dan ∠P = 50°",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-775095",
+    "ujianId": "DD.855.G",
+    "paket": "DD.855.G",
+    "category": "MATEMATIKA",
+    "type": "PG",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Perhatikan gambar sebidang tanah berbentuk persegi panjang yang di dalamnya terdapat bangunan berbentuk persegi berikut!</p><p style=\"text-align: justify; text-indent: 0px;\"><img src=\"https://cdn.jsdelivr.net/gh/klinikduadimensi/gambar@4edfc0356173b7767d1426e8e06b61a8d752bd86/gambar-soal/2026-12/99f4bdba_dd-855-g_9.jpg\"></p><p style=\"text-align: justify; text-indent: 0px;\"><br></p><p style=\"text-align: justify; text-indent: 0px;\">Bentuk aljabar paling sederhana yang menyatakan luas daerah yang diarsir adalah …</p>",
+    "options": {
+      "A": "(x² + 9x + 11) m²",
+      "B": "(x² + 13x + 13) m²",
+      "C": "(3x² + 9x + 13) m²",
+      "D": "(x² + 13x + 11) m²",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-7BF473",
+    "ujianId": "DD.855.G",
+    "paket": "DD.855.G",
+    "category": "MATEMATIKA",
+    "type": "PG",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Grafik berikut menunjukkan hubungan jarak tempuh dan tarif sebuah taksi online.</p><p style=\"text-align: justify; text-indent: 0px;\"><img src=\"https://cdn.jsdelivr.net/gh/klinikduadimensi/gambar@14e7900baed0203d6a8e033ac62adc32ae808500/gambar-soal/2026-12/51c89494_dd-855-g_13.jpg\"></p><p style=\"text-align: justify; text-indent: 0px;\"><br></p><p style=\"text-align: justify; text-indent: 0px;\">Rani membayar tarif sebesar Rp43.000,00. Jarak yang ditempuh Rani adalah …</p>",
+    "options": {
+      "A": "10 km",
+      "B": "11 km",
+      "C": "12 km",
+      "D": "14 km",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-8641CE",
+    "ujianId": "DD.855.G",
+    "paket": "DD.855.G",
+    "category": "MATEMATIKA",
+    "type": "PG",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Sebuah gedung pertunjukan memiliki 20 kursi pada baris pertama. Setiap baris berikutnya memuat 3 kursi lebih banyak daripada baris di depannya, dan baris terakhir memuat 92 kursi. Pada suatu pertunjukan, 15% kursi tidak terisi. Banyak penonton pada pertunjukan tersebut adalah …</p>",
+    "options": {
+      "A": "1.190 orang",
+      "B": "1.210 orang",
+      "C": "1.300 orang",
+      "D": "1.400 orang",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-8CC4A8",
+    "ujianId": "DD.855.G",
+    "paket": "DD.855.G",
+    "category": "MATEMATIKA",
+    "type": "BS",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Sebuah lift barang memiliki kapasitas maksimal 600 kg. Seorang operator dengan berat 70 kg selalu ikut di dalam lift. Lift digunakan untuk mengangkut kotak-kotak yang masing-masing beratnya 25 kg. Misalkan n menyatakan banyak kotak yang diangkut.</p><p style=\"text-align: justify; text-indent: 0px;\">Tentukan <b>Benar </b>atau <b>Salah </b>setiap pernyataan berikut!</p>",
+    "options": {
+      "A": "Model matematika yang sesuai adalah 70 + 25n ≤ 600.",
+      "B": "Banyak kotak maksimal yang dapat diangkut dalam sekali naik adalah 22 kotak.",
+      "C": "Jika dua orang lain yang masing-masing beratnya 65 kg ikut naik bersama operator, banyak kotak maksimal yang dapat diangkut menjadi 14 kotak.",
+      "D": "",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-9B47EE",
+    "ujianId": "DD.855.G",
+    "paket": "DD.855.G",
+    "category": "MATEMATIKA",
+    "type": "PG",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Pada sore hari, Rudi yang tingginya 1,6 m berdiri di dekat tiang bendera setinggi 8 m. Ujung bayangan Rudi tepat berimpit dengan ujung bayangan tiang bendera dan panjang bayangan Rudi 2 m, seperti pada gambar.</p><p style=\"text-align: justify; text-indent: 0px;\"><img src=\"https://cdn.jsdelivr.net/gh/klinikduadimensi/gambar@53a09eba3a8cd0fc241426c357bb7cf2cc0eff4a/gambar-soal/2026-12/000eb36b_dd-855-g_21.jpg\"></p><p style=\"text-align: justify; text-indent: 0px;\"><br></p><p style=\"text-align: justify; text-indent: 0px;\">Jarak Rudi ke tiang bendera adalah …</p>",
+    "options": {
+      "A": "6 m",
+      "B": "8 m",
+      "C": "10 m",
+      "D": "12 m",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-A30F7C",
+    "ujianId": "DD.855.G",
+    "paket": "DD.855.G",
+    "category": "MATEMATIKA",
+    "type": "BS",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Pak Darmo memiliki lahan seluas 1.200 m². Lahan tersebut dibagi sebagai berikut: 2/5 bagian untuk jagung, 35% untuk cabai, 0,15 bagian untuk kolam ikan, dan sisanya untuk jalan setapak.</p><p style=\"text-align: justify; text-indent: 0px;\">Tentukan <b>Benar </b>atau <b>Salah </b>setiap pernyataan berikut!</p>",
+    "options": {
+      "A": "Luas jalan setapak adalah 150 m².",
+      "B": "Luas lahan cabai adalah 420 m².",
+      "C": "Luas lahan jagung 60 m² lebih besar daripada luas lahan cabai.",
+      "D": "",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-BFD1D2",
+    "ujianId": "DD.855.G",
+    "paket": "DD.855.G",
+    "category": "MATEMATIKA",
+    "type": "PG",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Renovasi aula sekolah direncanakan selesai dalam 40 hari oleh 20 pekerja. Setelah 12 hari bekerja, 5 pekerja izin selama 8 hari sehingga pekerjaan hanya dilakukan oleh 15 pekerja. Setelah kelima pekerja itu kembali bekerja, kontraktor menambah pekerja baru di luar 20 pekerja semula agar renovasi selesai tepat waktu. Jika kemampuan setiap pekerja sama, banyak pekerja baru yang harus ditambahkan adalah …</p>",
+    "options": {
+      "A": "2 orang",
+      "B": "3 orang",
+      "C": "4 orang",
+      "D": "6 orang",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-C7F58A",
+    "ujianId": "DD.855.G",
+    "paket": "DD.855.G",
+    "category": "MATEMATIKA",
+    "type": "BS",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Perhatikan diagram panah relasi dari himpunan A ke himpunan B berikut!</p><p style=\"text-align: justify; text-indent: 0px;\"><img src=\"https://cdn.jsdelivr.net/gh/klinikduadimensi/gambar@9690184ddd16631acdd6c43f180a130139d1243c/gambar-soal/2026-12/9749ce7a_dd-855-g_12.jpg\"><br><br></p><p style=\"text-align: justify; text-indent: 0px;\">Tentukan <b>Benar </b>atau <b>Salah </b>setiap pernyataan berikut!</p>",
+    "options": {
+      "A": "Jika aturan relasi tersebut berlaku untuk bilangan lain, pasangan dari 15 adalah 31.",
+      "B": "Relasi tersebut merupakan fungsi.",
+      "C": "Daerah hasil (range) relasi tersebut sama dengan kodomainnya.",
+      "D": "",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-D132AD",
+    "ujianId": "DD.855.G",
+    "paket": "DD.855.G",
+    "category": "MATEMATIKA",
+    "type": "PG",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Sebuah kantong berisi 6 kelereng merah, 4 kelereng biru, dan 5 kelereng hijau. Dua kelereng diambil satu per satu secara acak tanpa pengembalian. Peluang terambil kelereng merah pada pengambilan pertama dan kelereng biru pada pengambilan kedua adalah…</p>",
+    "options": {
+      "A": "$\\frac{4}{35}$",
+      "B": "$\\frac{8}{75}$",
+      "C": "$\\frac{8}{35}$",
+      "D": "$\\frac{2}{5}$",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-EF1D2C",
+    "ujianId": "DD.855.G",
+    "paket": "DD.855.G",
+    "category": "MATEMATIKA",
+    "type": "PG",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Sebuah kolam renang memiliki penampang samping berbentuk trapesium seperti pada gambar, dengan lebar kolam 4 m. Kolam yang semula kosong akan diisi air hingga 3/4 bagian menggunakan pompa berdebit 250 liter per menit.</p><p style=\"text-align: justify; text-indent: 0px;\"><img src=\"https://cdn.jsdelivr.net/gh/klinikduadimensi/gambar@48878f18ddc0878cf5737816394b851570fb510f/gambar-soal/2026-12/d2a495c2_dd-855-g_26.jpg\"></p><p style=\"text-align: justify; text-indent: 0px;\"><br></p><p style=\"text-align: justify; text-indent: 0px;\">Waktu yang diperlukan untuk mengisi kolam tersebut adalah …</p>",
+    "options": {
+      "A": "2 jam",
+      "B": "2,5 jam",
+      "C": "3 jam",
+      "D": "4 jam",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-EFE7E3",
+    "ujianId": "DD.855.G",
+    "paket": "DD.855.G",
+    "category": "MATEMATIKA",
+    "type": "PG",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Rata-rata nilai ulangan Matematika 8 siswa adalah 70. Setelah Dika mengikuti ulangan susulan, rata-rata nilai 9 siswa menjadi 72. Kemudian dua siswa lain yang bernilai sama juga mengikuti ulangan susulan, sehingga rata-rata nilai 11 siswa menjadi 74. Nilai masing-masing dua siswa tersebut adalah …</p>",
+    "options": {
+      "A": "78",
+      "B": "80",
+      "C": "82",
+      "D": "83",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  },
+  {
+    "id": "S-F50861",
+    "ujianId": "DD.855.G",
+    "paket": "DD.855.G",
+    "category": "MATEMATIKA",
+    "type": "PG",
+    "text": "<p style=\"text-align: justify; text-indent: 0px;\">Dalam Olimpiade Matematika tingkat kota terdapat 40 soal dengan aturan penskoran berikut.</p><table border=\"1\" style=\"border-collapse: collapse; width: 100%;\"><tr><td style=\"padding: 4px;\"><strong>Kategori jawaban</strong></td><td style=\"padding: 4px;\"><strong>Skor</strong></td></tr><tr><td style=\"padding: 4px;\">Benar</td><td style=\"padding: 4px;\">+4</td></tr><tr><td style=\"padding: 4px;\">Salah</td><td style=\"padding: 4px;\">−2</td></tr><tr><td style=\"padding: 4px;\">Tidak dijawab</td><td style=\"padding: 4px;\">−1</td></tr></table><p style=\"text-align: justify; text-indent: 0px;\">Rafi tidak menjawab 4 soal dan memperoleh skor 104. Nadia menjawab benar 2 soal lebih banyak daripada Rafi dan menjawab seluruh soal. Selisih skor Nadia dan Rafi adalah …</p>",
+    "options": {
+      "A": "4",
+      "B": "6",
+      "C": "8",
+      "D": "12",
+      "E": ""
+    },
+    "gambar": "",
+    "bobot": 1
+  }
+]
