@@ -21,6 +21,16 @@
   <style>
     * { font-family: 'Poppins', sans-serif; }
     .tab-btn.active { background-color: #2563eb; color: #ffffff; border-color: #2563eb; }
+    #s-teks-editor table, #s-preview-box table { border-collapse: collapse; width: 100%; margin: 8px 0; }
+    #s-teks-editor th, #s-teks-editor td, #s-preview-box th, #s-preview-box td { border: 1px solid #94a3b8 !important; padding: 6px 10px; }
+    #s-teks-editor th, #s-preview-box th { background-color: #f8fafc; font-weight: 600; }
+    @media print {
+      body > *:not(#modal-kartu) { display: none !important; }
+      #modal-kartu { position: static !important; display: block !important; background: #fff !important; padding: 0 !important; }
+      #modal-kartu .no-print { display: none !important; }
+      #modal-kartu-box { max-width: none !important; max-height: none !important; box-shadow: none !important; border: none !important; padding: 0 !important; overflow: visible !important; }
+      .kartu-item { break-inside: avoid; page-break-inside: avoid; }
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
@@ -130,6 +140,9 @@
             <p class="text-xs text-slate-500">Pantau sisa waktu, progres jawaban autosave, dan pelanggaran pindah tab siswa.</p>
           </div>
           <div class="flex flex-wrap gap-2">
+            <select id="mon-filter-cabang" onchange="renderMonitoring()" class="px-3 py-2 rounded-lg border border-slate-300 text-xs font-medium bg-white">
+              <option value="ALL">Semua Cabang</option>
+            </select>
             <select id="mon-filter-ujian" onchange="renderMonitoring()" class="px-3 py-2 rounded-lg border border-slate-300 text-xs font-medium">
               <option value="ALL">Semua Ujian</option>
             </select>
@@ -167,7 +180,10 @@
             <h2 class="text-lg font-bold text-slate-900">Rekap Hasil & Nilai Peserta</h2>
             <p class="text-xs text-slate-500">Hasil penilaian otomatis dari server Supabase.</p>
           </div>
-          <div class="flex gap-2">
+          <div class="flex flex-wrap gap-2">
+            <select id="hasil-filter-cabang" onchange="renderHasilTable()" class="px-3 py-2 rounded-lg border border-slate-300 text-xs font-medium bg-white">
+              <option value="ALL">Semua Cabang</option>
+            </select>
             <input type="text" id="hasil-search" oninput="renderHasilTable()" placeholder="Cari nama / sekolah..." class="px-3 py-2 rounded-lg border border-slate-300 text-xs">
             <button type="button" onclick="exportHasilCSV()" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">
               Download CSV
@@ -308,6 +324,9 @@
           <h2 class="text-lg font-bold text-slate-900">Data Peserta Terdaftar</h2>
           <div class="flex flex-wrap gap-2">
             <input type="text" id="pendaftar-search" oninput="renderPendaftarTable()" placeholder="Cari peserta / cabang..." class="px-3 py-2 rounded-lg border border-slate-300 text-xs">
+            <button type="button" onclick="cetakKartuMassal()" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">
+              🖨 Cetak Kartu
+            </button>
             <button type="button" onclick="openPendaftarModal(null)" class="px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">
               + Tambah Pendaftar
             </button>
@@ -412,6 +431,9 @@
               </button>
               <button type="button" onclick="editActiveQuizUjian()" class="px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">
                 Edit Pengaturan
+              </button>
+              <button type="button" onclick="simulasiUjian(activeQuizKode)" class="px-3 py-2 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 text-xs font-semibold">
+                Simulasi Siswa
               </button>
               <button type="button" onclick="exportJsonSoal(activeQuizKode)" class="px-3 py-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold">
                 Export JSON
@@ -534,6 +556,23 @@
         </div>
       </section>
     </main>
+  </div>
+
+  <!-- MODAL KARTU PESERTA -->
+  <div id="modal-kartu" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center p-4 z-50">
+    <div id="modal-kartu-box" class="bg-white w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl p-6 space-y-4">
+      <div class="no-print flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">Kartu Peserta Ujian</h3>
+          <p class="text-xs text-slate-500" id="kartu-subtitle">Siap dicetak atau disimpan sebagai PDF</p>
+        </div>
+        <div class="flex gap-2">
+          <button type="button" onclick="window.print()" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">🖨 Cetak / Simpan PDF</button>
+          <button type="button" onclick="closeModal('modal-kartu')" class="px-3 py-2 rounded-lg border border-slate-300 text-xs font-semibold">Tutup</button>
+        </div>
+      </div>
+      <div id="print-kartu-area" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+    </div>
   </div>
 
   <!-- MODAL TAMBAH/EDIT PENDAFTAR -->
@@ -759,52 +798,57 @@
     </div>
   </div>
 
-  <!-- MODAL TAMBAH/EDIT SOAL -->
-  <div id="modal-soal" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center p-4 z-50">
-    <div class="bg-white w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl p-6 space-y-4">
-      <h3 class="text-lg font-bold" id="modal-soal-title">Tambah Soal</h3>
-      <form onsubmit="submitSoalForm(event)" class="space-y-3 text-xs">
-        <div class="grid grid-cols-2 sm:grid-cols-6 gap-3">
-          <div>
-            <label class="block font-semibold mb-1">ID Soal</label>
-            <input type="text" id="s-id" placeholder="Otomatis" class="w-full px-3 py-2 rounded-lg border border-slate-300">
-          </div>
-          <div class="col-span-2 sm:col-span-1">
-            <label class="block font-semibold mb-1">Ujian</label>
-            <select id="s-ujian" class="w-full px-2 py-2 rounded-lg border border-slate-300 bg-white"></select>
-          </div>
-          <div class="relative" id="s-paket-wrap">
-            <label class="block font-semibold text-indigo-700 mb-1">Paket Soal *</label>
-            <input type="text" id="s-paket" required value="UMUM" autocomplete="off" placeholder="Pilih paket..."
-              onfocus="openPaketCombo('s')" oninput="filterPaketCombo('s', this.value)"
-              class="w-full px-3 py-2 rounded-lg border border-indigo-300 bg-indigo-50/40 uppercase">
-            <div id="s-paket-dd" class="hidden absolute left-0 right-0 mt-1 bg-white border border-slate-200 rounded-xl shadow-lg z-50 max-h-44 overflow-y-auto p-1"></div>
-          </div>
-          <div>
-            <label class="block font-semibold mb-1">Mapel *</label>
-            <input type="text" id="s-kategori" required placeholder="MATEMATIKA" class="w-full px-3 py-2 rounded-lg border border-slate-300 uppercase">
-          </div>
-          <div>
-            <label class="block font-semibold mb-1">Tipe Soal *</label>
-            <select id="s-tipe" class="w-full px-3 py-2 rounded-lg border border-slate-300">
-              <option value="PG">PG (Pilihan Ganda)</option>
-              <option value="MCMA">MCMA (Kompleks)</option>
-              <option value="BS">BS (Benar / Salah)</option>
-              <option value="ISIAN">ISIAN (Singkat)</option>
-              <option value="URAIAN">URAIAN (Esai)</option>
-              <option value="TKP">TKP (Bobot 1-5)</option>
-            </select>
-          </div>
-          <div>
-            <label class="block font-semibold text-emerald-700 mb-1">Bobot Soal *</label>
-            <input type="number" id="s-bobot" required value="1" min="0.1" step="0.1" class="w-full px-3 py-2 rounded-lg border border-emerald-300 bg-emerald-50/40 font-mono">
-          </div>
+  <!-- MODAL TAMBAH/EDIT SOAL (RIBBON + SPLIT-SCREEN LIVE PREVIEW) -->
+  <div id="modal-soal" class="fixed inset-0 bg-slate-900/70 hidden flex-col z-50">
+    <form onsubmit="submitSoalForm(event)" class="bg-slate-100 w-full h-full flex flex-col overflow-hidden text-xs">
+      <!-- TOP BAR -->
+      <div class="bg-white border-b border-slate-200 px-4 py-2 flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-3">
+          <span class="font-bold text-sm text-slate-900" id="modal-soal-title">Input Soal</span>
+          <span class="text-[11px] text-slate-400 hidden sm:inline">Editor WYSIWYG · Tempel dari Word otomatis rapi</span>
         </div>
-        <div>
-          <label class="block font-semibold mb-1">Teks Pertanyaan *</label>
-          <div class="flex flex-wrap items-center gap-2 mb-1.5 p-2 rounded-lg bg-slate-50 border border-slate-200">
-            <input type="text" id="s-img-url" placeholder="Tempel URL gambar (Supabase Storage / CDN / link Google Drive)..." class="flex-1 min-w-[200px] px-2.5 py-1.5 rounded border border-slate-300 bg-white text-xs">
-            <select id="s-img-target" class="px-2 py-1.5 rounded border border-slate-300 bg-white text-xs">
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="toggleSoalPreviewPane()" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 font-semibold text-slate-700">
+            👁 Preview
+          </button>
+          <button type="button" onclick="closeModal('modal-soal')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 font-semibold text-slate-700">
+            Tutup ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- RIBBON TABS -->
+      <div class="bg-white border-b border-slate-200 px-4 shrink-0">
+        <div class="flex gap-1 border-b border-slate-100 pt-1">
+          <button type="button" onclick="switchSoalRibbon('beranda')" data-ribbon="beranda" class="soal-rib-tab px-3 py-1.5 font-semibold border-b-2 border-blue-600 text-blue-700">Beranda</button>
+          <button type="button" onclick="switchSoalRibbon('sisipkan')" data-ribbon="sisipkan" class="soal-rib-tab px-3 py-1.5 font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800">Sisipkan</button>
+          <button type="button" onclick="switchSoalRibbon('pengaturan')" data-ribbon="pengaturan" class="soal-rib-tab px-3 py-1.5 font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800">Pengaturan Soal</button>
+        </div>
+
+        <!-- RIBBON: BERANDA -->
+        <div id="rib-beranda" class="soal-rib-panel py-2 flex flex-wrap items-center gap-1.5">
+          <button type="button" onclick="fmtSoal('bold')" class="px-2.5 py-1 rounded border border-slate-200 bg-white hover:bg-slate-100 font-bold" title="Tebal">B</button>
+          <button type="button" onclick="fmtSoal('italic')" class="px-2.5 py-1 rounded border border-slate-200 bg-white hover:bg-slate-100 italic" title="Miring">I</button>
+          <button type="button" onclick="fmtSoal('underline')" class="px-2.5 py-1 rounded border border-slate-200 bg-white hover:bg-slate-100 underline" title="Garis Bawah">U</button>
+          <button type="button" onclick="fmtSoal('strikeThrough')" class="px-2.5 py-1 rounded border border-slate-200 bg-white hover:bg-slate-100 line-through" title="Coret">S</button>
+          <button type="button" onclick="fmtSoal('superscript')" class="px-2 py-1 rounded border border-slate-200 bg-white hover:bg-slate-100" title="Pangkat">x²</button>
+          <button type="button" onclick="fmtSoal('subscript')" class="px-2 py-1 rounded border border-slate-200 bg-white hover:bg-slate-100" title="Indeks">x₂</button>
+          <span class="w-px h-5 bg-slate-200 mx-1"></span>
+          <button type="button" onclick="fmtSoal('justifyLeft')" class="px-2 py-1 rounded border border-slate-200 bg-white hover:bg-slate-100" title="Rata Kiri">≡ Kiri</button>
+          <button type="button" onclick="fmtSoal('justifyCenter')" class="px-2 py-1 rounded border border-slate-200 bg-white hover:bg-slate-100" title="Rata Tengah">≡ Tengah</button>
+          <button type="button" onclick="fmtSoal('justifyRight')" class="px-2 py-1 rounded border border-slate-200 bg-white hover:bg-slate-100" title="Rata Kanan">≡ Kanan</button>
+          <button type="button" onclick="fmtSoal('justifyFull')" class="px-2 py-1 rounded border border-slate-200 bg-white hover:bg-slate-100" title="Rata Kiri-Kanan">≡ Justify</button>
+          <span class="w-px h-5 bg-slate-200 mx-1"></span>
+          <button type="button" onclick="fmtSoal('insertUnorderedList')" class="px-2 py-1 rounded border border-slate-200 bg-white hover:bg-slate-100" title="Bullet List">• List</button>
+          <button type="button" onclick="fmtSoal('insertOrderedList')" class="px-2 py-1 rounded border border-slate-200 bg-white hover:bg-slate-100" title="Numbered List">1. List</button>
+          <button type="button" onclick="fmtSoal('removeFormat')" class="px-2 py-1 rounded border border-slate-200 bg-white hover:bg-slate-100 text-rose-600" title="Bersihkan Format">✕ Format</button>
+        </div>
+
+        <!-- RIBBON: SISIPKAN -->
+        <div id="rib-sisipkan" class="soal-rib-panel hidden py-2 space-y-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <input type="text" id="s-img-url" placeholder="URL gambar (Supabase Storage / CDN / Google Drive)..." class="w-64 sm:w-80 px-2.5 py-1 rounded border border-slate-300 bg-white">
+            <select id="s-img-target" class="px-2 py-1 rounded border border-slate-300 bg-white">
               <option value="teks">Ke Pertanyaan</option>
               <option value="a">Ke Opsi A</option>
               <option value="b">Ke Opsi B</option>
@@ -812,38 +856,179 @@
               <option value="d">Ke Opsi D</option>
               <option value="e">Ke Opsi E</option>
             </select>
-            <button type="button" onclick="sisipkanGambarSoal()" class="px-2.5 py-1.5 rounded bg-emerald-600 hover:bg-emerald-700 text-white font-semibold">+ Sisipkan Gambar</button>
+            <button type="button" onclick="sisipkanGambarSoal()" class="px-2.5 py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white font-semibold">+ Gambar</button>
+            <input type="file" id="s-img-file" accept="image/*" class="hidden" onchange="uploadGambarSupabase(this)">
+            <button type="button" onclick="document.getElementById('s-img-file').click()" id="btn-upload-img" class="px-2.5 py-1 rounded bg-blue-600 hover:bg-blue-700 text-white font-semibold" title="Upload langsung ke Supabase Storage (soal-images)">📤 Unggah File</button>
+            <span class="text-slate-400">Ukuran:</span>
+            <button type="button" onclick="resizeLastImg('25%')" class="px-2 py-1 rounded border border-slate-200 bg-white hover:bg-slate-100">25%</button>
+            <button type="button" onclick="resizeLastImg('50%')" class="px-2 py-1 rounded border border-slate-200 bg-white hover:bg-slate-100">50%</button>
+            <button type="button" onclick="resizeLastImg('75%')" class="px-2 py-1 rounded border border-slate-200 bg-white hover:bg-slate-100">75%</button>
+            <button type="button" onclick="resizeLastImg('100%')" class="px-2 py-1 rounded border border-slate-200 bg-white hover:bg-slate-100">100%</button>
+            <span class="w-px h-5 bg-slate-200 mx-1"></span>
+            <button type="button" onclick="insertSoalSnippet('table')" class="px-2.5 py-1 rounded border border-slate-200 bg-white hover:bg-slate-100 font-semibold">⊞ Tabel</button>
+            <button type="button" onclick="insertSoalSnippet('hr')" class="px-2.5 py-1 rounded border border-slate-200 bg-white hover:bg-slate-100 font-semibold">— Garis</button>
+            <button type="button" onclick="insertSoalSnippet('frac')" class="px-2 py-1 rounded border border-slate-200 bg-white hover:bg-slate-100 font-mono">$\frac{a}{b}$</button>
+            <button type="button" onclick="insertSoalSnippet('sqrt')" class="px-2 py-1 rounded border border-slate-200 bg-white hover:bg-slate-100 font-mono">$\sqrt{x}$</button>
           </div>
-          <textarea id="s-teks" rows="3" required class="w-full px-3 py-2 rounded-lg border border-slate-300"></textarea>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <div><label class="font-semibold">Opsi A</label><input type="text" id="s-a" class="w-full px-3 py-1.5 rounded-lg border border-slate-300"></div>
-          <div><label class="font-semibold">Opsi B</label><input type="text" id="s-b" class="w-full px-3 py-1.5 rounded-lg border border-slate-300"></div>
-          <div><label class="font-semibold">Opsi C</label><input type="text" id="s-c" class="w-full px-3 py-1.5 rounded-lg border border-slate-300"></div>
-          <div><label class="font-semibold">Opsi D</label><input type="text" id="s-d" class="w-full px-3 py-1.5 rounded-lg border border-slate-300"></div>
-          <div><label class="font-semibold">Opsi E</label><input type="text" id="s-e" class="w-full px-3 py-1.5 rounded-lg border border-slate-300"></div>
-          <div>
-            <label class="font-semibold text-blue-700">Kunci Benar *</label>
-            <input type="text" id="s-kunci" required placeholder="PG: A | MCMA: A,C | BS: B,S,B | TKP: A:3,B:5..." class="w-full px-3 py-1.5 rounded-lg border border-blue-300 bg-blue-50/40">
+          <div class="flex flex-wrap items-center gap-1">
+            <span class="text-slate-400 mr-1">Simbol:</span>
+            <button type="button" onclick="insertSoalSymbol('±')" class="px-2 py-0.5 rounded border border-slate-200 bg-white hover:bg-blue-50">±</button>
+            <button type="button" onclick="insertSoalSymbol('×')" class="px-2 py-0.5 rounded border border-slate-200 bg-white hover:bg-blue-50">×</button>
+            <button type="button" onclick="insertSoalSymbol('÷')" class="px-2 py-0.5 rounded border border-slate-200 bg-white hover:bg-blue-50">÷</button>
+            <button type="button" onclick="insertSoalSymbol('≤')" class="px-2 py-0.5 rounded border border-slate-200 bg-white hover:bg-blue-50">≤</button>
+            <button type="button" onclick="insertSoalSymbol('≥')" class="px-2 py-0.5 rounded border border-slate-200 bg-white hover:bg-blue-50">≥</button>
+            <button type="button" onclick="insertSoalSymbol('≠')" class="px-2 py-0.5 rounded border border-slate-200 bg-white hover:bg-blue-50">≠</button>
+            <button type="button" onclick="insertSoalSymbol('≈')" class="px-2 py-0.5 rounded border border-slate-200 bg-white hover:bg-blue-50">≈</button>
+            <button type="button" onclick="insertSoalSymbol('∞')" class="px-2 py-0.5 rounded border border-slate-200 bg-white hover:bg-blue-50">∞</button>
+            <button type="button" onclick="insertSoalSymbol('√')" class="px-2 py-0.5 rounded border border-slate-200 bg-white hover:bg-blue-50">√</button>
+            <button type="button" onclick="insertSoalSymbol('π')" class="px-2 py-0.5 rounded border border-slate-200 bg-white hover:bg-blue-50">π</button>
+            <button type="button" onclick="insertSoalSymbol('°')" class="px-2 py-0.5 rounded border border-slate-200 bg-white hover:bg-blue-50">°</button>
+            <button type="button" onclick="insertSoalSymbol('α')" class="px-2 py-0.5 rounded border border-slate-200 bg-white hover:bg-blue-50">α</button>
+            <button type="button" onclick="insertSoalSymbol('β')" class="px-2 py-0.5 rounded border border-slate-200 bg-white hover:bg-blue-50">β</button>
+            <button type="button" onclick="insertSoalSymbol('θ')" class="px-2 py-0.5 rounded border border-slate-200 bg-white hover:bg-blue-50">θ</button>
+            <button type="button" onclick="insertSoalSymbol('λ')" class="px-2 py-0.5 rounded border border-slate-200 bg-white hover:bg-blue-50">λ</button>
+            <button type="button" onclick="insertSoalSymbol('Δ')" class="px-2 py-0.5 rounded border border-slate-200 bg-white hover:bg-blue-50">Δ</button>
+            <button type="button" onclick="insertSoalSymbol('Σ')" class="px-2 py-0.5 rounded border border-slate-200 bg-white hover:bg-blue-50">Σ</button>
+            <button type="button" onclick="insertSoalSymbol('∈')" class="px-2 py-0.5 rounded border border-slate-200 bg-white hover:bg-blue-50">∈</button>
+            <button type="button" onclick="insertSoalSymbol('∪')" class="px-2 py-0.5 rounded border border-slate-200 bg-white hover:bg-blue-50">∪</button>
+            <button type="button" onclick="insertSoalSymbol('∩')" class="px-2 py-0.5 rounded border border-slate-200 bg-white hover:bg-blue-50">∩</button>
+            <button type="button" onclick="insertSoalSymbol('→')" class="px-2 py-0.5 rounded border border-slate-200 bg-white hover:bg-blue-50">→</button>
           </div>
         </div>
-        <div>
-          <label class="block font-semibold mb-1">Pembahasan (Opsional)</label>
-          <textarea id="s-bahas" rows="2" class="w-full px-3 py-2 rounded-lg border border-slate-300"></textarea>
+
+        <!-- RIBBON: PENGATURAN SOAL -->
+        <div id="rib-pengaturan" class="soal-rib-panel hidden py-2 flex flex-wrap items-center gap-2">
+          <span class="font-semibold text-slate-600">Stimulus Bersama:</span>
+          <select id="s-stimulus-src" class="px-2.5 py-1 rounded border border-slate-300 bg-white max-w-xs">
+            <option value="">-- Ambil teks dari soal lain --</option>
+          </select>
+          <button type="button" onclick="salinStimulusSoal()" class="px-2.5 py-1 rounded bg-blue-50 text-blue-700 hover:bg-blue-100 font-semibold">Salin ke Soal Ini</button>
+          <span class="w-px h-5 bg-slate-200 mx-1"></span>
+          <button type="button" onclick="kosongkanOpsiSoal()" class="px-2.5 py-1 rounded border border-slate-200 bg-white hover:bg-slate-100 text-slate-700">Kosongkan Opsi</button>
+          <button type="button" onclick="document.getElementById('s-kunci').value=''; renderSoalPreview();" class="px-2.5 py-1 rounded border border-slate-200 bg-white hover:bg-slate-100 text-rose-600">Hapus Kunci</button>
         </div>
-        <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="font-semibold text-slate-700">Preview Tampilan Soal &amp; LaTeX</span>
-            <button type="button" onclick="renderSoalPreview()" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 font-semibold text-slate-700">Refresh Preview</button>
+      </div>
+
+      <!-- SPLIT SCREEN BODY -->
+      <div class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-0 overflow-hidden">
+        <!-- KIRI: EDITOR -->
+        <div id="soal-editor-pane" class="lg:col-span-7 h-full overflow-y-auto p-4 space-y-3 bg-slate-50 border-r border-slate-200">
+          <!-- META -->
+          <div class="bg-white p-3 rounded-xl border border-slate-200 grid grid-cols-2 sm:grid-cols-6 gap-2.5">
+            <div>
+              <label class="block font-semibold mb-1 text-slate-500">ID Soal</label>
+              <input type="text" id="s-id" placeholder="Otomatis" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300">
+            </div>
+            <div>
+              <label class="block font-semibold mb-1 text-slate-500">Ujian</label>
+              <select id="s-ujian" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white"></select>
+            </div>
+            <div class="relative" id="s-paket-wrap">
+              <label class="block font-semibold text-indigo-700 mb-1">Paket *</label>
+              <input type="text" id="s-paket" required value="UMUM" autocomplete="off"
+                onfocus="openPaketCombo('s')" oninput="filterPaketCombo('s', this.value)"
+                class="w-full px-2.5 py-1.5 rounded-lg border border-indigo-300 bg-indigo-50/40 uppercase">
+              <div id="s-paket-dd" class="hidden absolute left-0 right-0 mt-1 bg-white border border-slate-200 rounded-xl shadow-lg z-50 max-h-44 overflow-y-auto p-1"></div>
+            </div>
+            <div class="col-span-2">
+              <label class="block font-semibold mb-1 text-slate-500">Mapel *</label>
+              <input type="text" id="s-kategori" required placeholder="MATEMATIKA" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 uppercase">
+            </div>
+            <div>
+              <label class="block font-semibold text-emerald-700 mb-1">Bobot *</label>
+              <input type="number" id="s-bobot" required value="1" min="0.1" step="0.1" class="w-full px-2.5 py-1.5 rounded-lg border border-emerald-300 bg-emerald-50/40 font-mono">
+            </div>
+            <div class="col-span-2 sm:col-span-6 flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-100">
+              <span class="font-semibold text-slate-500 mr-1">Tipe:</span>
+              <input type="hidden" id="s-tipe" value="PG">
+              <button type="button" onclick="setSoalTipe('PG')" data-tipe="PG" class="soal-tipe-btn px-2.5 py-1 rounded-lg border font-semibold">PG</button>
+              <button type="button" onclick="setSoalTipe('MCMA')" data-tipe="MCMA" class="soal-tipe-btn px-2.5 py-1 rounded-lg border font-semibold">MCMA</button>
+              <button type="button" onclick="setSoalTipe('BS')" data-tipe="BS" class="soal-tipe-btn px-2.5 py-1 rounded-lg border font-semibold">B/S</button>
+              <button type="button" onclick="setSoalTipe('TKP')" data-tipe="TKP" class="soal-tipe-btn px-2.5 py-1 rounded-lg border font-semibold">TKP</button>
+              <button type="button" onclick="setSoalTipe('URAIAN')" data-tipe="URAIAN" class="soal-tipe-btn px-2.5 py-1 rounded-lg border font-semibold">Uraian</button>
+              <button type="button" onclick="setSoalTipe('ISIAN')" data-tipe="ISIAN" class="soal-tipe-btn px-2.5 py-1 rounded-lg border font-semibold">Isian</button>
+            </div>
           </div>
-          <div id="s-preview-box" class="text-xs text-slate-800 bg-white p-3 rounded-lg border border-slate-200 min-h-[48px] leading-relaxed"></div>
+
+          <!-- RICH TEXT EDITOR -->
+          <div class="bg-white p-3 rounded-xl border border-slate-200 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label class="font-semibold text-slate-700">Teks Soal / Stimulus *</label>
+              <span class="text-[11px] text-slate-400">Bisa tempel langsung dari Word</span>
+            </div>
+            <div id="s-teks-editor" contenteditable="true"
+              oninput="syncEditorToTextarea()"
+              onpaste="handleSoalPaste(event)"
+              class="min-h-[180px] max-h-[340px] overflow-y-auto p-3 rounded-lg border border-slate-300 bg-white text-sm leading-relaxed focus:outline-none focus:border-blue-500"></div>
+            <textarea id="s-teks" class="hidden"></textarea>
+          </div>
+
+          <!-- OPSI & KUNCI -->
+          <div class="bg-white p-3 rounded-xl border border-slate-200 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-slate-700">Opsi Jawaban &amp; Kunci</span>
+              <div class="flex items-center gap-1">
+                <span class="text-[11px] text-slate-400 mr-1">Pilih Kunci Cepat:</span>
+                <button type="button" onclick="quickSetKunci('A')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-blue-100 font-bold">A</button>
+                <button type="button" onclick="quickSetKunci('B')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-blue-100 font-bold">B</button>
+                <button type="button" onclick="quickSetKunci('C')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-blue-100 font-bold">C</button>
+                <button type="button" onclick="quickSetKunci('D')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-blue-100 font-bold">D</button>
+                <button type="button" onclick="quickSetKunci('E')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-blue-100 font-bold">E</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div><label class="font-semibold text-slate-600">Opsi A</label><input type="text" id="s-a" oninput="renderSoalPreview()" class="w-full px-3 py-1.5 rounded-lg border border-slate-300"></div>
+              <div><label class="font-semibold text-slate-600">Opsi B</label><input type="text" id="s-b" oninput="renderSoalPreview()" class="w-full px-3 py-1.5 rounded-lg border border-slate-300"></div>
+              <div><label class="font-semibold text-slate-600">Opsi C</label><input type="text" id="s-c" oninput="renderSoalPreview()" class="w-full px-3 py-1.5 rounded-lg border border-slate-300"></div>
+              <div><label class="font-semibold text-slate-600">Opsi D</label><input type="text" id="s-d" oninput="renderSoalPreview()" class="w-full px-3 py-1.5 rounded-lg border border-slate-300"></div>
+              <div><label class="font-semibold text-slate-600">Opsi E</label><input type="text" id="s-e" oninput="renderSoalPreview()" class="w-full px-3 py-1.5 rounded-lg border border-slate-300"></div>
+              <div>
+                <label class="font-semibold text-blue-700">Kunci Benar *</label>
+                <input type="text" id="s-kunci" required oninput="renderSoalPreview()" placeholder="PG: A | MCMA: A,C | BS: B,S,B | TKP: A:3,B:5..." class="w-full px-3 py-1.5 rounded-lg border border-blue-300 bg-blue-50/40 font-mono">
+              </div>
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-600 mb-1">Pembahasan (Opsional)</label>
+              <textarea id="s-bahas" rows="2" class="w-full px-3 py-1.5 rounded-lg border border-slate-300"></textarea>
+            </div>
+          </div>
         </div>
-        <div class="flex justify-end gap-2 pt-3 border-t">
-          <button type="button" onclick="closeModal('modal-soal')" class="px-4 py-2 rounded-lg border border-slate-300">Batal</button>
-          <button type="submit" class="px-4 py-2 rounded-lg bg-blue-600 text-white font-semibold">Simpan Soal</button>
+
+        <!-- KANAN: LIVE PREVIEW TAMPILAN SISWA -->
+        <div id="soal-preview-pane" class="lg:col-span-5 h-full overflow-y-auto p-4 bg-slate-200/70">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-bold text-slate-700">Preview Tampilan Siswa</span>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="setPreviewDevice('desktop')" id="prev-dev-desktop" class="px-2.5 py-1 rounded-lg bg-blue-600 text-white font-semibold">Desktop</button>
+              <button type="button" onclick="setPreviewDevice('mobile')" id="prev-dev-mobile" class="px-2.5 py-1 rounded-lg bg-white text-slate-600 border border-slate-300 font-semibold">Mobile</button>
+            </div>
+          </div>
+          <div id="s-preview-shell" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3 transition-all">
+            <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+              <span class="font-bold text-blue-700 text-sm" id="s-prev-num">Soal No. 1</span>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 text-[11px] font-semibold">☐ Ragu-ragu</span>
+            </div>
+            <div id="s-preview-box" class="text-sm text-slate-800 leading-relaxed space-y-2"></div>
+          </div>
         </div>
-      </form>
-    </div>
+      </div>
+
+      <!-- BOTTOM BAR -->
+      <div class="bg-white border-t border-slate-200 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="navSoalEditor(-1)" class="px-2.5 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-100 font-bold">‹</button>
+          <span id="s-nav-label" class="text-xs font-semibold text-slate-600">Soal Baru</span>
+          <button type="button" onclick="navSoalEditor(1)" class="px-2.5 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-100 font-bold">›</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="baruDariSoalIni()" class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50 font-semibold">Baru</button>
+          <button type="button" onclick="duplikatSoalIni()" class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50 font-semibold">Duplikat</button>
+          <button type="button" onclick="hapusSoalDariEditor()" id="s-btn-hapus" class="px-3 py-1.5 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 font-semibold">Hapus</button>
+          <button type="button" onclick="simpanDanBaru()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white font-semibold">Simpan &amp; Baru</button>
+          <button type="submit" class="px-4 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold">Simpan (Ctrl+S)</button>
+        </div>
+      </div>
+    </form>
   </div>
 
   <!-- MODAL IMPORT SOAL (CSV / XLSX / DOCX) -->
@@ -957,6 +1142,13 @@
         selPendCab.innerHTML = '<option value="">-- Pilih Cabang --</option>' +
           DAFTAR_CABANG.map(c => `<option value="${c}">${c}</option>`).join('');
       }
+      ['mon-filter-cabang', 'hasil-filter-cabang'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.innerHTML = '<option value="ALL">Semua Cabang</option>' +
+            DAFTAR_CABANG.map(c => `<option value="${c}">${c}</option>`).join('');
+        }
+      });
     }
 
     let toastTimer = null;
@@ -1076,11 +1268,13 @@
     // 1. MONITORING
     function renderMonitoring() {
       const st = document.getElementById('mon-filter-status').value;
+      const cabFilter = (document.getElementById('mon-filter-cabang')?.value || 'ALL').toLowerCase();
       const uFilter = (document.getElementById('mon-filter-ujian')?.value || 'ALL').toUpperCase();
       const mapelByUjian = uFilter === 'ALL' ? null : new Set((dashData.mapel || []).filter(m => (m.ujian_id || 'UMUM').toUpperCase() === uFilter).map(m => (m.mapel || '').toUpperCase()));
       const q = document.getElementById('mon-search').value.toLowerCase();
       const rows = (dashData.sesi || []).filter(s => {
         if (st !== 'ALL' && s.status !== st) return false;
+        if (cabFilter !== 'all' && (s.cabang || '').trim().toLowerCase() !== cabFilter) return false;
         if (mapelByUjian && !mapelByUjian.has((s.mapel || '').toUpperCase())) return false;
         if (q && !`${s.nama} ${s.asal_sekolah} ${s.mapel} ${s.cabang}`.toLowerCase().includes(q)) return false;
         return true;
@@ -1141,13 +1335,34 @@
     }
 
     // 2. REKAP HASIL
-    function renderHasilTable() {
+    function getHasilCabang(h) {
+      if (h.cabang) return h.cabang;
+      const found = (dashData.pendaftar || []).find(p =>
+        (p.nama || '').trim().toLowerCase() === (h.nama_lengkap || '').trim().toLowerCase() &&
+        (p.asal_sekolah || '').trim().toLowerCase() === (h.asal_sekolah || '').trim().toLowerCase()
+      );
+      return found?.cabang || '';
+    }
+
+    function getFilteredHasilRows() {
+      const cabFilter = (document.getElementById('hasil-filter-cabang')?.value || 'ALL').toLowerCase();
       const q = document.getElementById('hasil-search').value.toLowerCase();
-      const rows = (dashData.hasil || []).filter(h => !q || `${h.nama_lengkap} ${h.asal_sekolah}`.toLowerCase().includes(q));
-      document.getElementById('tbody-hasil').innerHTML = rows.map(h => `
+      return (dashData.hasil || []).filter(h => {
+        const cab = getHasilCabang(h).trim().toLowerCase();
+        if (cabFilter !== 'all' && cab !== cabFilter) return false;
+        if (q && !`${h.nama_lengkap} ${h.asal_sekolah} ${cab}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+    }
+
+    function renderHasilTable() {
+      const rows = getFilteredHasilRows();
+      document.getElementById('tbody-hasil').innerHTML = rows.map(h => {
+        const cab = getHasilCabang(h);
+        return `
         <tr class="hover:bg-slate-50">
           <td class="p-3 whitespace-nowrap text-slate-500">${new Date(h.waktu_submit).toLocaleString('id-ID')}</td>
-          <td class="p-3 font-bold text-slate-900">${h.nama_lengkap}</td>
+          <td class="p-3 font-bold text-slate-900">${h.nama_lengkap}${cab ? ` <span class="ml-1 px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 font-semibold text-[10px]">${cab}</span>` : ''}</td>
           <td class="p-3">${h.asal_sekolah} (${h.kelas})</td>
           <td class="p-3 text-slate-600">${h.skor_utama || '-'}</td>
           <td class="p-3 text-slate-600">${h.skor_kedua || '-'}</td>
@@ -1155,7 +1370,8 @@
           <td class="p-3 text-right">
             ${(h.id || h.id_submit) ? `<button type="button" onclick="deleteHasil('${h.id ?? h.id_submit}')" class="px-2 py-1 rounded bg-red-50 text-red-600 hover:bg-red-100 font-semibold">Hapus</button>` : '-'}
           </td>
-        </tr>`).join('') || '<tr><td colspan="7" class="p-6 text-center text-slate-400">Belum ada hasil ujian.</td></tr>';
+        </tr>`;
+      }).join('') || '<tr><td colspan="7" class="p-6 text-center text-slate-400">Belum ada hasil ujian.</td></tr>';
     }
 
     async function deleteHasil(id) {
@@ -1167,15 +1383,16 @@
     }
 
     function exportHasilCSV() {
-      const rows = dashData.hasil || [];
+      const rows = getFilteredHasilRows();
       if (!rows.length) { showToast('Belum ada data untuk diunduh', 'warning'); return; }
-      const header = ['Waktu Submit', 'ID Submit', 'Nama Lengkap', 'Asal Sekolah', 'Kelas', 'WhatsApp', 'Mapel Pilihan', 'Skor Utama', 'Skor Kedua/Status', 'Nilai Akhir', 'Status Koreksi'];
+      const header = ['Waktu Submit', 'ID Submit', 'Cabang', 'Nama Lengkap', 'Asal Sekolah', 'Kelas', 'WhatsApp', 'Mapel Pilihan', 'Skor Utama', 'Skor Kedua/Status', 'Nilai Akhir', 'Status Koreksi'];
       const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
       const csvLines = [
         header.map(esc).join(','),
         ...rows.map(h => [
           h.waktu_submit ? new Date(h.waktu_submit).toLocaleString('id-ID') : '',
           h.id_submit ?? h.id ?? '',
+          getHasilCabang(h),
           h.nama_lengkap ?? '',
           h.asal_sekolah ?? '',
           h.kelas ?? '',
@@ -1342,24 +1559,255 @@
         </tr>`).join('') || '<tr><td colspan="9" class="p-6 text-center text-slate-400">Bank soal masih kosong.</td></tr>';
     }
 
+    let soalStudioDefaults = null;
+    let soalAfterSaveNew = false;
+
     function openSoalModal(s, defaults) {
-      document.getElementById('modal-soal-title').textContent = s ? 'Edit Soal ' + s.id : 'Tambah Soal Baru';
+      soalStudioDefaults = defaults || null;
+      document.getElementById('modal-soal-title').textContent = s ? 'Edit Soal ' + s.id : 'Input Soal Baru';
       document.getElementById('s-id').value = s ? s.id : '';
       document.getElementById('s-ujian').value = s ? (s.ujian_id || 'UMUM') : (defaults?.ujian_id || 'UMUM');
       document.getElementById('s-paket').value = s ? (s.paket_soal || 'UMUM') : (defaults?.paket_soal || 'UMUM');
       document.getElementById('s-kategori').value = s ? s.kategori : (defaults?.kategori || '');
-      document.getElementById('s-tipe').value = s ? s.tipe : 'PG';
+      setSoalTipe(s ? s.tipe : 'PG');
       document.getElementById('s-bobot').value = s && s.bobot != null ? s.bobot : 1;
-      document.getElementById('s-teks').value = s ? s.teks_soal : '';
-      document.getElementById('s-a').value = s ? s.opsi_a : '';
-      document.getElementById('s-b').value = s ? s.opsi_b : '';
-      document.getElementById('s-c').value = s ? s.opsi_c : '';
-      document.getElementById('s-d').value = s ? s.opsi_d : '';
-      document.getElementById('s-e').value = s ? s.opsi_e : '';
-      document.getElementById('s-kunci').value = s ? s.kunci_benar : '';
-      document.getElementById('s-bahas').value = s ? s.pembahasan : '';
+      const teksVal = s ? (s.teks_soal || '') : '';
+      document.getElementById('s-teks').value = teksVal;
+      document.getElementById('s-teks-editor').innerHTML = teksVal;
+      document.getElementById('s-a').value = s ? (s.opsi_a || '') : '';
+      document.getElementById('s-b').value = s ? (s.opsi_b || '') : '';
+      document.getElementById('s-c').value = s ? (s.opsi_c || '') : '';
+      document.getElementById('s-d').value = s ? (s.opsi_d || '') : '';
+      document.getElementById('s-e').value = s ? (s.opsi_e || '') : '';
+      document.getElementById('s-kunci').value = s ? (s.kunci_benar || '') : '';
+      document.getElementById('s-bahas').value = s ? (s.pembahasan || '') : '';
+      document.getElementById('s-btn-hapus').classList.toggle('hidden', !s);
+
+      populateStimulusDropdown();
+      updateSoalNavLabel();
       document.getElementById('modal-soal').classList.replace('hidden', 'flex');
       renderSoalPreview();
+    }
+
+    function switchSoalRibbon(tab) {
+      document.querySelectorAll('.soal-rib-tab').forEach(b => {
+        const active = b.dataset.ribbon === tab;
+        b.classList.toggle('border-blue-600', active);
+        b.classList.toggle('text-blue-700', active);
+        b.classList.toggle('border-transparent', !active);
+        b.classList.toggle('text-slate-500', !active);
+      });
+      document.querySelectorAll('.soal-rib-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('rib-' + tab)?.classList.remove('hidden');
+    }
+
+    function setSoalTipe(tipe) {
+      document.getElementById('s-tipe').value = tipe;
+      document.querySelectorAll('.soal-tipe-btn').forEach(btn => {
+        const active = btn.dataset.tipe === tipe;
+        btn.className = 'soal-tipe-btn px-2.5 py-1 rounded-lg border font-semibold ' + (active
+          ? 'bg-blue-600 text-white border-blue-600'
+          : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-50');
+      });
+    }
+
+    function syncEditorToTextarea() {
+      const ed = document.getElementById('s-teks-editor');
+      document.getElementById('s-teks').value = ed.innerHTML;
+      renderSoalPreview();
+    }
+
+    function fmtSoal(cmd) {
+      document.getElementById('s-teks-editor').focus();
+      document.execCommand(cmd, false, null);
+      syncEditorToTextarea();
+    }
+
+    function handleSoalPaste(e) {
+      const html = e.clipboardData?.getData('text/html');
+      if (!html) return;
+      e.preventDefault();
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      doc.querySelectorAll('*').forEach(el => {
+        el.removeAttribute('style');
+        el.removeAttribute('class');
+      });
+      document.execCommand('insertHTML', false, doc.body.innerHTML);
+      syncEditorToTextarea();
+    }
+
+    function insertSoalSymbol(sym) {
+      const ed = document.getElementById('s-teks-editor');
+      ed.focus();
+      document.execCommand('insertText', false, sym);
+      syncEditorToTextarea();
+    }
+
+    function insertSoalSnippet(kind) {
+      const ed = document.getElementById('s-teks-editor');
+      ed.focus();
+      if (kind === 'table') {
+        document.execCommand('insertHTML', false, '<table border="1" style="border-collapse:collapse;width:100%;margin:8px 0;"><tr><th style="padding:6px;">Kolom 1</th><th style="padding:6px;">Kolom 2</th><th style="padding:6px;">Kolom 3</th></tr><tr><td style="padding:6px;">Data 1</td><td style="padding:6px;">Data 2</td><td style="padding:6px;">Data 3</td></tr></table><p></p>');
+      } else if (kind === 'hr') {
+        document.execCommand('insertHTML', false, '<hr style="margin:10px 0;">');
+      } else if (kind === 'frac') {
+        document.execCommand('insertText', false, '$\\frac{a}{b}$');
+      } else if (kind === 'sqrt') {
+        document.execCommand('insertText', false, '$\\sqrt{x}$');
+      }
+      syncEditorToTextarea();
+    }
+
+    function resizeLastImg(pct) {
+      const ed = document.getElementById('s-teks-editor');
+      const imgs = ed.querySelectorAll('img');
+      if (!imgs.length) { showToast('Belum ada gambar di editor pertanyaan', 'warning'); return; }
+      imgs[imgs.length - 1].style.width = pct;
+      imgs[imgs.length - 1].style.maxWidth = '100%';
+      syncEditorToTextarea();
+    }
+
+    function quickSetKunci(huruf) {
+      const tipe = document.getElementById('s-tipe').value;
+      const el = document.getElementById('s-kunci');
+      if (tipe === 'MCMA') {
+        const cur = el.value.split(',').map(x => x.trim().toUpperCase()).filter(Boolean);
+        const idx = cur.indexOf(huruf);
+        if (idx >= 0) cur.splice(idx, 1); else cur.push(huruf);
+        el.value = cur.sort().join(',');
+      } else {
+        el.value = huruf;
+      }
+      renderSoalPreview();
+    }
+
+    function toggleSoalPreviewPane() {
+      const prev = document.getElementById('soal-preview-pane');
+      const ed = document.getElementById('soal-editor-pane');
+      const hidden = prev.classList.toggle('hidden');
+      ed.classList.toggle('lg:col-span-7', !hidden);
+      ed.classList.toggle('lg:col-span-12', hidden);
+    }
+
+    function setPreviewDevice(dev) {
+      const shell = document.getElementById('s-preview-shell');
+      const bDesk = document.getElementById('prev-dev-desktop');
+      const bMob = document.getElementById('prev-dev-mobile');
+      if (dev === 'mobile') {
+        shell.className = 'bg-white rounded-3xl border-4 border-slate-800 shadow-md p-4 space-y-3 max-w-[360px] mx-auto transition-all';
+        bMob.className = 'px-2.5 py-1 rounded-lg bg-blue-600 text-white font-semibold';
+        bDesk.className = 'px-2.5 py-1 rounded-lg bg-white text-slate-600 border border-slate-300 font-semibold';
+      } else {
+        shell.className = 'bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3 transition-all';
+        bDesk.className = 'px-2.5 py-1 rounded-lg bg-blue-600 text-white font-semibold';
+        bMob.className = 'px-2.5 py-1 rounded-lg bg-white text-slate-600 border border-slate-300 font-semibold';
+      }
+    }
+
+    function populateStimulusDropdown() {
+      const sel = document.getElementById('s-stimulus-src');
+      if (!sel) return;
+      const uId = (document.getElementById('s-ujian').value || 'UMUM').toUpperCase();
+      const list = (dashData.soal || []).filter(x => (x.ujian_id || 'UMUM').toUpperCase() === uId);
+      sel.innerHTML = '<option value="">-- Ambil teks dari soal lain --</option>' +
+        list.map((x, i) => `<option value="${x.id}">No. ${i + 1} (${x.kategori}): ${(x.teks_soal || '').replace(/<[^>]+>/g, ' ').slice(0, 40)}...</option>`).join('');
+    }
+
+    function salinStimulusSoal() {
+      const id = document.getElementById('s-stimulus-src').value;
+      const found = (dashData.soal || []).find(x => String(x.id) === String(id));
+      if (!found) { showToast('Pilih soal sumber terlebih dahulu', 'warning'); return; }
+      const ed = document.getElementById('s-teks-editor');
+      ed.innerHTML = (found.teks_soal || '') + (ed.innerHTML ? '<hr>' + ed.innerHTML : '');
+      syncEditorToTextarea();
+      showToast('Stimulus disalin', 'success');
+    }
+
+    function kosongkanOpsiSoal() {
+      ['a', 'b', 'c', 'd', 'e'].forEach(k => document.getElementById('s-' + k).value = '');
+      renderSoalPreview();
+    }
+
+    function getNavSoalList() {
+      const uId = (document.getElementById('s-ujian').value || 'UMUM').toUpperCase();
+      return (dashData.soal || []).filter(x => (x.ujian_id || 'UMUM').toUpperCase() === uId);
+    }
+
+    function updateSoalNavLabel() {
+      const list = getNavSoalList();
+      const curId = document.getElementById('s-id').value;
+      const idx = list.findIndex(x => String(x.id) === String(curId));
+      document.getElementById('s-nav-label').textContent = idx >= 0 ? `Soal ke-${idx + 1} dari ${list.length}` : `Soal Baru (${list.length} tersimpan)`;
+      document.getElementById('s-prev-num').textContent = idx >= 0 ? `Soal No. ${idx + 1}` : `Soal No. ${list.length + 1}`;
+    }
+
+    function navSoalEditor(dir) {
+      const list = getNavSoalList();
+      if (!list.length) return;
+      const curId = document.getElementById('s-id').value;
+      const idx = list.findIndex(x => String(x.id) === String(curId));
+      const next = idx < 0 ? 0 : (idx + dir + list.length) % list.length;
+      openSoalModal(list[next], soalStudioDefaults);
+    }
+
+    function baruDariSoalIni() {
+      openSoalModal(null, {
+        ujian_id: document.getElementById('s-ujian').value,
+        paket_soal: document.getElementById('s-paket').value,
+        kategori: document.getElementById('s-kategori').value
+      });
+    }
+
+    function duplikatSoalIni() {
+      document.getElementById('s-id').value = '';
+      document.getElementById('modal-soal-title').textContent = 'Duplikat Soal (Belum Disimpan)';
+      document.getElementById('s-btn-hapus').classList.add('hidden');
+      updateSoalNavLabel();
+      showToast('Soal diduplikat — silakan ubah lalu klik Simpan', 'info');
+    }
+
+    async function hapusSoalDariEditor() {
+      const id = document.getElementById('s-id').value;
+      if (!id) return;
+      await deleteSoal(id);
+      closeModal('modal-soal');
+    }
+
+    function simpanDanBaru() {
+      soalAfterSaveNew = true;
+      document.querySelector('#modal-soal form').requestSubmit();
+    }
+
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+        const modal = document.getElementById('modal-soal');
+        if (modal && !modal.classList.contains('hidden')) {
+          e.preventDefault();
+          document.querySelector('#modal-soal form').requestSubmit();
+        }
+      }
+    });
+
+    async function uploadGambarSupabase(input) {
+      const file = input.files?.[0];
+      if (!file) return;
+      const btn = document.getElementById('btn-upload-img');
+      if (btn) { btn.disabled = true; btn.textContent = 'Mengunggah...'; }
+      try {
+        const ext = (file.name.split('.').pop() || 'png').toLowerCase();
+        const path = `soal-${Date.now()}-${Math.random().toString(36).slice(2, 7)}.${ext}`;
+        const { error } = await sb.storage.from('soal-images').upload(path, file, { cacheControl: '31536000', upsert: false });
+        if (error) throw error;
+        const { data: pub } = sb.storage.from('soal-images').getPublicUrl(path);
+        if (!pub?.publicUrl) throw new Error('Gagal mendapatkan URL publik');
+        document.getElementById('s-img-url').value = pub.publicUrl;
+        sisipkanGambarSoal();
+      } catch (err) {
+        showToast('Gagal upload gambar: ' + err.message + ' (Pastikan SQL migrasi bucket "soal-images" sudah dijalankan)', 'error');
+      } finally {
+        input.value = '';
+        if (btn) { btn.disabled = false; btn.textContent = '📤 Unggah File'; }
+      }
     }
 
     function formatAdminMedia(raw) {
@@ -1385,9 +1833,13 @@
         tag = `<img src="${raw.replace(/"/g, '&quot;')}" alt="Gambar Soal" style="max-width:100%;max-height:360px;border-radius:8px;margin:8px 0;">`;
       }
       const targetKey = document.getElementById('s-img-target').value || 'teks';
-      const targetEl = document.getElementById('s-' + targetKey);
-      if (targetEl) {
-        targetEl.value = targetEl.value ? `${targetEl.value}\n${tag}` : tag;
+      if (targetKey === 'teks') {
+        const ed = document.getElementById('s-teks-editor');
+        ed.innerHTML = ed.innerHTML ? `${ed.innerHTML}<br>${formatAdminMedia(tag)}` : formatAdminMedia(tag);
+        document.getElementById('s-teks').value = ed.innerHTML;
+      } else {
+        const targetEl = document.getElementById('s-' + targetKey);
+        if (targetEl) targetEl.value = targetEl.value ? `${targetEl.value} ${tag}` : tag;
       }
       urlEl.value = '';
       renderSoalPreview();
@@ -1397,12 +1849,19 @@
     function renderSoalPreview() {
       const box = document.getElementById('s-preview-box');
       if (!box) return;
-      const teks = formatAdminMedia(document.getElementById('s-teks').value) || '<span class="text-slate-400">(Teks pertanyaan kosong)</span>';
+      const teksRaw = document.getElementById('s-teks-editor')?.innerHTML || document.getElementById('s-teks').value;
+      const teks = formatAdminMedia(teksRaw) || '<span class="text-slate-400">(Teks pertanyaan kosong)</span>';
+      const kunci = (document.getElementById('s-kunci')?.value || '').toUpperCase().split(',').map(x => x.trim());
       const opts = ['A', 'B', 'C', 'D', 'E'].map(k => {
         const v = formatAdminMedia(document.getElementById('s-' + k.toLowerCase()).value);
-        return v ? `<div><strong>${k}.</strong> ${v}</div>` : '';
+        if (!v) return '';
+        const isK = kunci.includes(k);
+        return `<div class="p-2.5 rounded-xl border ${isK ? 'border-emerald-500 bg-emerald-50/70' : 'border-slate-200 bg-white'} flex items-start gap-2">
+          <span class="w-6 h-6 rounded-full shrink-0 flex items-center justify-center font-bold text-xs ${isK ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700'}">${k}</span>
+          <div class="pt-0.5">${v}</div>
+        </div>`;
       }).filter(Boolean).join('');
-      box.innerHTML = `<div>${teks}</div>${opts ? `<div class="mt-2 pt-2 border-t border-slate-100 space-y-1">${opts}</div>` : ''}`;
+      box.innerHTML = `<div>${teks}</div>${opts ? `<div class="mt-3 pt-3 border-t border-slate-100 space-y-2">${opts}</div>` : ''}`;
       if (window.MathJax && window.MathJax.typesetPromise) {
         const start = window.MathJax.startup?.promise || Promise.resolve();
         start.then(() => {
@@ -1603,6 +2062,9 @@
 
     async function submitSoalForm(e) {
       e.preventDefault();
+      syncEditorToTextarea();
+      const teksVal = (document.getElementById('s-teks').value || '').trim();
+      if (!teksVal) { showToast('Teks pertanyaan masih kosong', 'warning'); return; }
       const payload = {
         id: document.getElementById('s-id').value,
         ujian_id: document.getElementById('s-ujian').value || 'UMUM',
@@ -1610,7 +2072,7 @@
         kategori: document.getElementById('s-kategori').value,
         tipe: document.getElementById('s-tipe').value,
         bobot: document.getElementById('s-bobot').value,
-        teks_soal: document.getElementById('s-teks').value,
+        teks_soal: teksVal,
         opsi_a: document.getElementById('s-a').value,
         opsi_b: document.getElementById('s-b').value,
         opsi_c: document.getElementById('s-c').value,
@@ -1620,7 +2082,7 @@
         pembahasan: document.getElementById('s-bahas').value
       };
       const { data: res, error } = await sb.rpc('rpc_admin_upsert_soal', { p_password: adminPassword, p_soal: payload });
-      if (error || res.status !== 'success') { showToast(error?.message || res.message, 'error'); return; }
+      if (error || res.status !== 'success') { showToast(error?.message || res.message, 'error'); soalAfterSaveNew = false; return; }
       const savedSoalId = res.id || payload.id;
       if (savedSoalId) {
         const { data: rU, error: eU } = await sb.rpc('rpc_admin_set_soal_ujian', {
@@ -1628,11 +2090,18 @@
         });
         if (eU || rU?.status !== 'success') {
           showToast('Soal tersimpan, tetapi gagal set ujian: ' + (eU?.message || rU?.message || 'Jalankan SQL migrasi terbaru'), 'warning');
+          soalAfterSaveNew = false;
+          return;
         }
       }
-      closeModal('modal-soal');
       showToast('Soal & bobot tersimpan', 'success');
-      loadDashboard(false);
+      await loadDashboard(false);
+      if (soalAfterSaveNew) {
+        soalAfterSaveNew = false;
+        baruDariSoalIni();
+      } else {
+        closeModal('modal-soal');
+      }
     }
 
     async function deleteSoal(id) {
@@ -1754,6 +2223,7 @@
     function renderPendaftarTable() {
       const q = document.getElementById('pendaftar-search').value.toLowerCase();
       const rows = (dashData.pendaftar || []).filter(p => !q || `${p.nama} ${p.asal_sekolah} ${p.cabang}`.toLowerCase().includes(q));
+      window._filteredPendaftarRows = rows;
       document.getElementById('tbody-pendaftar').innerHTML = rows.map(p => `
         <tr class="hover:bg-slate-50">
           <td class="p-3 font-semibold text-blue-700">${p.cabang || '-'}</td>
@@ -1762,10 +2232,48 @@
           <td class="p-3">${p.kelas}</td>
           <td class="p-3 font-mono">${p.nomor_wa}</td>
           <td class="p-3 text-right whitespace-nowrap space-x-1">
+            <button type="button" onclick='openKartuModal([${JSON.stringify(p).replace(/'/g, "&#39;")}])' class="px-2 py-1 rounded bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-semibold">Kartu</button>
             <button type="button" onclick='openPendaftarModal(${JSON.stringify(p).replace(/'/g, "&#39;")})' class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 font-semibold">Edit</button>
             ${p.id != null ? `<button type="button" onclick="deletePendaftar('${p.id}')" class="px-2 py-1 rounded bg-red-50 text-red-600 hover:bg-red-100 font-semibold">Hapus</button>` : ''}
           </td>
         </tr>`).join('') || '<tr><td colspan="6" class="p-6 text-center text-slate-400">Belum ada pendaftar.</td></tr>';
+    }
+
+    function cetakKartuMassal() {
+      const list = window._filteredPendaftarRows || dashData.pendaftar || [];
+      if (!list.length) { showToast('Belum ada data pendaftar untuk dicetak', 'warning'); return; }
+      openKartuModal(list);
+    }
+
+    function openKartuModal(list) {
+      document.getElementById('kartu-subtitle').textContent = `Menampilkan ${list.length} kartu peserta siap cetak`;
+      document.getElementById('print-kartu-area').innerHTML = list.map((p, i) => {
+        const wa = String(p.nomor_wa || '');
+        const pin4 = wa.replace(/\D/g, '').slice(-4) || '-';
+        return `<div class="kartu-item border-2 border-slate-300 rounded-xl p-4 bg-white space-y-2.5 text-xs">
+          <div class="flex items-center justify-between pb-2 border-b border-slate-200">
+            <div class="flex items-center gap-2">
+              <img src="./logoDD.svg" alt="Logo" class="w-7 h-7 object-contain">
+              <div>
+                <div class="font-bold text-slate-900 leading-tight">KARTU PESERTA UJIAN</div>
+                <div class="text-[10px] text-slate-500">CBT DUA DIMENSI</div>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 font-bold text-[10px]">${p.cabang || '-'}</span>
+          </div>
+          <div class="grid grid-cols-3 gap-y-1 text-[11px]">
+            <span class="text-slate-500">No. Urut</span><span class="col-span-2 font-mono font-bold">: #${String(i + 1).padStart(3, '0')}</span>
+            <span class="text-slate-500">Nama Lengkap</span><span class="col-span-2 font-bold text-slate-900">: ${p.nama || '-'}</span>
+            <span class="text-slate-500">Asal Sekolah</span><span class="col-span-2 font-medium">: ${p.asal_sekolah || '-'} (${p.kelas || '-'})</span>
+            <span class="text-slate-500">No. WhatsApp</span><span class="col-span-2 font-mono">: ${wa || '-'}</span>
+            <span class="text-slate-500">PIN Cek Hasil</span><span class="col-span-2 font-mono font-bold text-emerald-700">: ${pin4}</span>
+          </div>
+          <div class="pt-2 border-t border-dashed border-slate-200 text-[10px] text-slate-500">
+            Login di halaman siswa dengan memilih <b>Nama Lengkap</b> &amp; <b>Asal Sekolah</b> di atas.
+          </div>
+        </div>`;
+      }).join('');
+      document.getElementById('modal-kartu').classList.replace('hidden', 'flex');
     }
 
     function openPendaftarModal(p) {
@@ -1882,6 +2390,7 @@
           <td class="p-3">${stBadge}</td>
           <td class="p-3 text-right whitespace-nowrap space-x-1">
             <button type="button" onclick="openQuizWorkspace('${u.kode_ujian}')" class="px-2.5 py-1 rounded bg-blue-600 text-white hover:bg-blue-700 font-semibold">Kelola Soal</button>
+            <button type="button" onclick="simulasiUjian('${u.kode_ujian}')" class="px-2 py-1 rounded bg-amber-50 text-amber-700 hover:bg-amber-100 font-semibold" title="Uji coba sebagai siswa demo">Simulasi</button>
             <button type="button" onclick="exportJsonSoal('${u.kode_ujian}')" class="px-2 py-1 rounded bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-semibold" title="Download soal ujian sebagai file JSON statis">Export JSON</button>
             <button type="button" onclick='openUjianModal(${JSON.stringify(u).replace(/'/g, "&#39;")})' class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 font-semibold">Edit</button>
             <button type="button" onclick="deleteUjian('${u.kode_ujian}')" class="px-2 py-1 rounded bg-red-50 text-red-600 hover:bg-red-100 font-semibold">Hapus</button>
@@ -1889,6 +2398,11 @@
         </tr>`;
       }).join('');
       if (activeQuizKode) renderQuizWorkspace();
+    }
+
+    function simulasiUjian(kodeUjian) {
+      const url = `./index.html?mode=preview&ujian=${encodeURIComponent(kodeUjian || '')}`;
+      window.open(url, '_blank');
     }
 
     let activeQuizKode = '';
