@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monitoring Proktor — CBT DUA DIMENSI</title>
+  <link rel="icon" type="image/svg+xml" href="./logoDD.svg">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Poppins', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium items-center gap-2.5 border border-slate-700">
+    <span id="toast-dot" class="w-2 h-2 rounded-full bg-blue-400 shrink-0"></span>
+    <span id="toast-msg">Notifikasi</span>
+  </div>
+
+  <!-- LOGIN PROKTOR -->
+  <div id="login-screen" class="flex-1 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md p-8 rounded-2xl shadow-lg border border-slate-200">
+      <div class="text-center mb-6">
+        <img src="./logoDD.svg" alt="Logo Dua Dimensi" class="w-16 h-16 mx-auto mb-3 object-contain">
+        <h1 class="text-2xl font-bold text-slate-900">Portal Proktor Ujian</h1>
+        <p class="text-sm text-slate-500 mt-1">Monitoring peserta ujian real-time per cabang</p>
+      </div>
+      <form onsubmit="handleProktorLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1">Cabang / Lokasi Tes</label>
+          <select id="prok-cabang-input" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-blue-600 bg-white">
+            <option value="">-- Pilih Cabang --</option>
+            <option value="SEMUA">SEMUA CABANG (Khusus Admin Pusat)</option>
+            <option value="Tamansiswa">Tamansiswa</option>
+            <option value="Simanjuntak">Simanjuntak</option>
+            <option value="Gejayan">Gejayan</option>
+            <option value="Cokroaminoto">Cokroaminoto</option>
+            <option value="Klaten">Klaten</option>
+            <option value="Bantul">Bantul</option>
+            <option value="Imogiri">Imogiri</option>
+            <option value="Wonosari 1">Wonosari 1</option>
+            <option value="Wonosari 2">Wonosari 2</option>
+            <option value="Cawas">Cawas</option>
+            <option value="Kutoarjo">Kutoarjo</option>
+            <option value="Purworejo">Purworejo</option>
+            <option value="Delanggu">Delanggu</option>
+            <option value="Godean">Godean</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1">Password Proktor</label>
+          <input type="password" id="prok-pass-input" required placeholder="Masukkan password cabang..."
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-blue-600">
+        </div>
+        <button type="submit" id="btn-login" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold transition">
+          Mulai Monitoring
+        </button>
+      </form>
+      <div class="mt-6 pt-4 border-t border-slate-100 flex justify-between text-xs text-slate-500">
+        <a href="./index.html" class="hover:text-blue-600 font-medium">← Halaman Siswa</a>
+        <a href="./admin.html" class="hover:text-blue-600 font-medium">Dashboard Admin →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- WORKSPACE PROKTOR -->
+  <div id="workspace" class="hidden flex-1 flex flex-col">
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <img src="./logoDD.svg" alt="Logo" class="w-8 h-8 object-contain">
+          <div>
+            <span class="font-bold text-slate-900 block leading-tight">MONITORING PROKTOR</span>
+            <span class="text-xs font-semibold text-emerald-700" id="header-cabang">Cabang: -</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <label class="hidden sm:inline-flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer">
+            <input type="checkbox" id="auto-refresh-toggle" checked class="rounded text-emerald-600">
+            <span>Auto-refresh (15d)</span>
+          </label>
+          <button type="button" onclick="loadMonitoring(true)" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">
+            Refresh
+          </button>
+          <button type="button" onclick="logoutProktor()" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold">
+            Keluar
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-6">
+      <!-- KPI CABANG -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div class="text-xs text-slate-500 font-medium">Peserta Cabang</div>
+          <div class="text-2xl font-bold text-slate-900 mt-1" id="kpi-total-siswa">0</div>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div class="text-xs text-slate-500 font-medium">Sedang Mengerjakan</div>
+          <div class="text-2xl font-bold text-amber-600 mt-1" id="kpi-aktif">0</div>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div class="text-xs text-slate-500 font-medium">Sesi Selesai</div>
+          <div class="text-2xl font-bold text-emerald-600 mt-1" id="kpi-selesai">0</div>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div class="text-xs text-slate-500 font-medium">Peringatan Pindah Tab</div>
+          <div class="text-2xl font-bold text-rose-600 mt-1" id="kpi-tab">0</div>
+        </div>
+      </div>
+
+      <!-- KONTROL PAKET SOAL PORTAL PROKTOR -->
+      <section class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-wrap justify-between items-center gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Paket Soal Ujian</h2>
+            <p class="text-xs text-slate-500">Pilih paket soal aktif per mata pelajaran dan pantau ketersediaan soal &amp; bobot.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="filter-ujian" onchange="renderPaketSection(); renderTable();" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-medium bg-white">
+              <option value="ALL">Semua Ruang Ujian</option>
+            </select>
+            <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold" id="badge-paket-count">0 Paket Tersedia</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Daftar Mapel & Paket Aktif -->
+          <div class="border border-slate-200 rounded-xl overflow-visible">
+            <div class="bg-slate-50 px-3.5 py-2.5 border-b border-slate-200 text-xs font-bold text-slate-700 rounded-t-xl">
+              Pengaturan Paket Aktif per Mapel
+            </div>
+            <div class="divide-y divide-slate-100" id="list-mapel-paket"></div>
+          </div>
+
+          <!-- Ringkasan Paket Soal di Bank Soal -->
+          <div class="border border-slate-200 rounded-xl overflow-hidden">
+            <div class="bg-slate-50 px-3.5 py-2.5 border-b border-slate-200 text-xs font-bold text-slate-700">
+              Rincian Paket Soal &amp; Total Bobot
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="border-b border-slate-200 text-slate-500">
+                    <th class="p-2.5">Paket Soal</th>
+                    <th class="p-2.5">Mapel</th>
+                    <th class="p-2.5 text-center">Jml Soal</th>
+                    <th class="p-2.5 text-right">Total Bobot</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-paket-summary" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TABEL MONITORING -->
+      <section class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-wrap justify-between items-center gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Daftar Sesi Peserta</h2>
+            <p class="text-xs text-slate-500">Gunakan tombol aksi bila peserta mengalami kendala jaringan atau kehabisan waktu.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <select id="filter-paket" onchange="renderTable()" class="px-3 py-2 rounded-lg border border-slate-300 text-xs font-medium">
+              <option value="ALL">Semua Paket Soal</option>
+            </select>
+            <select id="filter-status" onchange="renderTable()" class="px-3 py-2 rounded-lg border border-slate-300 text-xs font-medium">
+              <option value="ALL">Semua Status</option>
+              <option value="AKTIF" selected>Sedang Ujian (AKTIF)</option>
+              <option value="SELESAI">Selesai</option>
+              <option value="RESET">Direset</option>
+            </select>
+            <input type="text" id="search-input" oninput="renderTable()" placeholder="Cari nama / sekolah / mapel..." class="px-3 py-2 rounded-lg border border-slate-300 text-xs">
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase">
+                <th class="p-3">Nama Peserta</th>
+                <th class="p-3">Asal Sekolah</th>
+                <th class="p-3">Mapel &amp; Paket</th>
+                <th class="p-3">Status &amp; Sisa Waktu</th>
+                <th class="p-3 text-center">Terjawab</th>
+                <th class="p-3 text-center">Pindah Tab</th>
+                <th class="p-3 text-right">Kendali Proktor</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-sesi" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- DAFTAR PENDAFTAR CABANG -->
+      <section class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-wrap justify-between items-center gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-lg font-bold text-slate-900">Daftar Pendaftar Cabang</h2>
+              <span id="badge-pendaftar-count" class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold">0 Pendaftar</span>
+            </div>
+            <p class="text-xs text-slate-500">Data peserta yang telah mendaftar pada cabang ini.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <select id="filter-pendaftar-cabang" onchange="renderPendaftarTable()" class="hidden px-3 py-2 rounded-lg border border-slate-300 text-xs font-medium bg-white">
+              <option value="ALL">Semua Cabang</option>
+            </select>
+            <input type="text" id="pendaftar-search" oninput="renderPendaftarTable()" placeholder="Cari nama / sekolah / WA..." class="px-3 py-2 rounded-lg border border-slate-300 text-xs">
+          </div>
+        </div>
+
+        <div class="overflow-x-auto max-h-[420px] overflow-y-auto border border-slate-100 rounded-xl">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="sticky top-0 z-10">
+              <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase">
+                <th class="p-3">No</th>
+                <th class="p-3">Cabang</th>
+                <th class="p-3">Nama Lengkap</th>
+                <th class="p-3">Asal Sekolah</th>
+                <th class="p-3">Kelas</th>
+                <th class="p-3">No. WhatsApp</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-pendaftar" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI SUPABASE (ISI DENGAN URL & ANON KEY PROYEK SUPABASE ANDA)
+    // =========================================================================
+    const SUPABASE_URL = 'https://ltkxojxuxhuswtbojyqc.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_sdgtk29-py53T7vQ9rtbvA_KYssV0PO';
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    let prokCabang = sessionStorage.getItem('cbt_prok_cabang') || '';
+    let prokPass = sessionStorage.getItem('cbt_prok_pass') || '';
+    let monData = { sesi: [], pendaftar: [], hasil: [], paketSummary: [], mapelConfig: [], serverNow: Date.now() };
+    let serverOffset = 0;
+    let isMonitoringLoading = false;
+
+    function scheduleMonitoringRefresh() {
+      const delay = 14000 + Math.floor(Math.random() * 4000);
+      setTimeout(async () => {
+        if (prokCabang && prokPass && document.getElementById('auto-refresh-toggle').checked) {
+          await loadMonitoring(false);
+        }
+        scheduleMonitoringRefresh();
+      }, delay);
+    }
+
+    window.onload = () => {
+      if (prokCabang && prokPass) {
+        loadMonitoring(false);
+      }
+      setInterval(updateCountdowns, 1000);
+      scheduleMonitoringRefresh();
+    };
+
+    let toastTimer = null;
+    function showToast(msg, type = 'info') {
+      const t = document.getElementById('toast');
+      const dot = document.getElementById('toast-dot');
+      const colors = {
+        success: 'bg-emerald-400',
+        error: 'bg-rose-400',
+        warning: 'bg-amber-400',
+        info: 'bg-blue-400'
+      };
+      dot.className = 'w-2 h-2 rounded-full shrink-0 ' + (colors[type] || colors.info);
+      document.getElementById('toast-msg').textContent = msg;
+      t.classList.remove('hidden');
+      t.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { t.classList.add('hidden'); t.classList.remove('flex'); }, 3200);
+    }
+
+    async function handleProktorLogin(e) {
+      e.preventDefault();
+      const cabang = document.getElementById('prok-cabang-input').value;
+      const pass = document.getElementById('prok-pass-input').value.trim();
+      const btn = document.getElementById('btn-login');
+      btn.disabled = true; btn.textContent = 'Menghubungkan...';
+
+      prokCabang = cabang;
+      prokPass = pass;
+      const ok = await loadMonitoring(true);
+      btn.disabled = false; btn.textContent = 'Mulai Monitoring';
+      if (ok) {
+        sessionStorage.setItem('cbt_prok_cabang', cabang);
+        sessionStorage.setItem('cbt_prok_pass', pass);
+      }
+    }
+
+    function logoutProktor() {
+      sessionStorage.removeItem('cbt_prok_cabang');
+      sessionStorage.removeItem('cbt_prok_pass');
+      prokCabang = ''; prokPass = '';
+      document.getElementById('prok-pass-input').value = '';
+      document.getElementById('workspace').classList.add('hidden');
+      document.getElementById('login-screen').classList.remove('hidden');
+    }
+
+    async function loadMonitoring(notify = false) {
+      if (isMonitoringLoading) return false;
+      isMonitoringLoading = true;
+      try {
+        const { data: res, error } = await sb.rpc('rpc_proktor_get_monitoring', {
+          p_cabang: prokCabang, p_password: prokPass
+        });
+        if (error) throw error;
+        if (res.status !== 'success') {
+          showToast(res.message || 'Login proktor gagal', 'error');
+          return false;
+        }
+        monData = res;
+        if (res.serverNow) serverOffset = Number(res.serverNow) - Date.now();
+        if (!res.paketList || !res.ujianList) {
+          try {
+            const { data: extra } = await sb.rpc('rpc_get_ujian_aktif');
+            if (extra && extra.status === 'success') {
+              if (!res.paketList) monData.paketList = extra.paketList || [];
+              if (!res.ujianList) monData.ujianList = extra.ujianList || [];
+              if (Array.isArray(extra.mapelUjian) && Array.isArray(monData.mapelConfig)) {
+                monData.mapelConfig.forEach(m => {
+                  const found = extra.mapelUjian.find(x => (x.mapel || '').toUpperCase() === (m.mapel || '').toUpperCase());
+                  if (found && !m.ujian_id) m.ujian_id = found.ujian_id || 'UMUM';
+                });
+              }
+            }
+          } catch (_) {}
+        }
+
+        document.getElementById('login-screen').classList.add('hidden');
+        document.getElementById('workspace').classList.remove('hidden');
+        document.getElementById('header-cabang').textContent = 'Cabang: ' + res.cabang;
+
+        document.getElementById('kpi-total-siswa').textContent = getBranchPendaftar().length;
+        document.getElementById('kpi-aktif').textContent = (res.sesi || []).filter(s => s.status === 'AKTIF').length;
+        document.getElementById('kpi-selesai').textContent = (res.sesi || []).filter(s => s.status === 'SELESAI').length;
+        document.getElementById('kpi-tab').textContent = (res.sesi || []).filter(s => (s.pindah_tab || 0) > 0).length;
+
+        renderPaketSection();
+        renderTable();
+        renderPendaftarTable();
+        if (notify) showToast('Data monitoring diperbarui', 'success');
+        return true;
+      } catch (err) {
+        showToast('Error: ' + err.message, 'error');
+        return false;
+      } finally {
+        isMonitoringLoading = false;
+      }
+    }
+
+    function getAllPakets() {
+      const summaries = monData.paketSummary || [];
+      const mapels = monData.mapelConfig || [];
+      const master = (monData.paketList || []).filter(p => p.aktif !== false).map(p => (p.kode_paket || p.nama_paket || '').toUpperCase()).filter(Boolean);
+      return [...new Set(['UMUM', ...master, ...summaries.map(x => (x.paket_soal || 'UMUM').toUpperCase()), ...mapels.map(m => (m.paket_aktif || 'UMUM').toUpperCase())])];
+    }
+
+    function renderPaketSection() {
+      const summaries = monData.paketSummary || [];
+      const allMapels = monData.mapelConfig || [];
+      const ujians = monData.ujianList || [];
+      const allPakets = getAllPakets();
+
+      const filterUjianEl = document.getElementById('filter-ujian');
+      const curUjian = filterUjianEl ? filterUjianEl.value : 'ALL';
+      if (filterUjianEl) {
+        filterUjianEl.innerHTML = '<option value="ALL">Semua Ruang Ujian</option><option value="UMUM">UMUM (Global)</option>' +
+          ujians.map(u => `<option value="${u.kode_ujian}">${u.kode_ujian} — ${u.judul_ujian}</option>`).join('');
+        if ([...filterUjianEl.options].some(o => o.value === curUjian)) filterUjianEl.value = curUjian;
+      }
+      const activeUjianFilter = filterUjianEl ? filterUjianEl.value : 'ALL';
+      const mapels = activeUjianFilter === 'ALL'
+        ? allMapels
+        : allMapels.filter(m => (m.ujian_id || 'UMUM').toUpperCase() === activeUjianFilter.toUpperCase());
+
+      document.getElementById('badge-paket-count').textContent = allPakets.length + ' Paket Tersedia';
+
+      // Filter dropdown di tabel sesi
+      const filterPkt = document.getElementById('filter-paket');
+      const curFilter = filterPkt.value;
+      filterPkt.innerHTML = '<option value="ALL">Semua Paket Soal</option>' +
+        allPakets.map(p => `<option value="${p}" ${p === curFilter ? 'selected' : ''}>Paket ${p}</option>`).join('');
+
+      // Daftar pengaturan paket per mapel dengan dropdown pencarian
+      const listMapelEl = document.getElementById('list-mapel-paket');
+      if (!mapels.length) {
+        listMapelEl.innerHTML = '<div class="p-4 text-xs text-slate-400">Belum ada mapel pada filter ujian ini.</div>';
+      } else {
+        listMapelEl.innerHTML = mapels.map((m, idx) => {
+          const aktif = (m.paket_aktif || 'UMUM').toUpperCase();
+          const uId = m.ujian_id || 'UMUM';
+          return `<div class="p-3 flex items-center justify-between gap-3 text-xs">
+            <div class="min-w-0">
+              <div class="font-bold text-slate-900 truncate">${m.mapel} <span class="ml-1 px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-semibold text-[10px]">${uId}</span></div>
+              <div class="text-slate-500">${m.durasi} menit · ${m.jenis}</div>
+            </div>
+            <div class="relative w-44 shrink-0" data-paket-picker="${idx}">
+              <button type="button" onclick="togglePaketPicker(${idx})"
+                class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-semibold text-blue-700 text-left flex items-center justify-between gap-1 hover:border-blue-400">
+                <span class="truncate">Paket ${aktif}</span>
+                <span class="text-slate-400 text-[10px]">▼</span>
+              </button>
+              <div id="paket-dd-${idx}" class="hidden absolute right-0 mt-1 w-52 bg-white border border-slate-200 rounded-xl shadow-lg z-40 p-1.5">
+                <input type="text" placeholder="Cari paket..." oninput="filterPaketPicker(${idx}, this.value)"
+                  class="w-full px-2.5 py-1.5 mb-1 rounded-lg border border-slate-200 text-xs focus:outline-none focus:border-blue-500">
+                <div class="max-h-40 overflow-y-auto divide-y divide-slate-50" id="paket-opts-${idx}">
+                  ${allPakets.map(p => `<button type="button" onclick="selectPaketPicker(${idx}, '${m.mapel.replace(/'/g, "\\'")}', '${p.replace(/'/g, "\\'")}')"
+                    class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-blue-50 ${p === aktif ? 'bg-blue-50 text-blue-700 font-bold' : 'text-slate-700'}">Paket ${p}</button>`).join('')}
+                </div>
+              </div>
+            </div>
+          </div>`;
+        }).join('');
+      }
+
+      // Tabel ringkasan paket & bobot
+      const tbodyPkt = document.getElementById('tbody-paket-summary');
+      if (!summaries.length) {
+        tbodyPkt.innerHTML = '<tr><td colspan="4" class="p-4 text-center text-slate-400">Belum ada soal di bank soal.</td></tr>';
+      } else {
+        tbodyPkt.innerHTML = summaries.map(s => `
+          <tr class="hover:bg-slate-50">
+            <td class="p-2.5 font-bold text-indigo-700">${s.paket_soal}</td>
+            <td class="p-2.5 font-medium">${s.kategori}</td>
+            <td class="p-2.5 text-center font-mono">${s.jumlah_soal}</td>
+            <td class="p-2.5 text-right font-mono font-bold text-emerald-700">${Number(s.total_bobot).toFixed(1)}</td>
+          </tr>`).join('');
+      }
+    }
+
+    function togglePaketPicker(idx) {
+      document.querySelectorAll('[id^="paket-dd-"]').forEach(el => {
+        if (el.id !== 'paket-dd-' + idx) el.classList.add('hidden');
+      });
+      const dd = document.getElementById('paket-dd-' + idx);
+      dd.classList.toggle('hidden');
+      if (!dd.classList.contains('hidden')) {
+        const inp = dd.querySelector('input');
+        inp.value = '';
+        filterPaketPicker(idx, '');
+        inp.focus();
+      }
+    }
+
+    function filterPaketPicker(idx, q) {
+      const term = (q || '').trim().toUpperCase();
+      document.querySelectorAll(`#paket-opts-${idx} button`).forEach(btn => {
+        btn.classList.toggle('hidden', term && !btn.textContent.toUpperCase().includes(term));
+      });
+    }
+
+    function selectPaketPicker(idx, mapel, paket) {
+      document.getElementById('paket-dd-' + idx).classList.add('hidden');
+      gantiPaketMapel(mapel, paket);
+    }
+
+    document.addEventListener('click', e => {
+      if (!e.target.closest('[data-paket-picker]')) {
+        document.querySelectorAll('[id^="paket-dd-"]').forEach(el => el.classList.add('hidden'));
+      }
+    });
+
+    async function gantiPaketMapel(mapel, paket) {
+      try {
+        const { data: res, error } = await sb.rpc('rpc_proktor_set_paket', {
+          p_cabang: prokCabang, p_password: prokPass, p_mapel: mapel, p_paket: paket
+        });
+        if (error) throw error;
+        if (res.status === 'success') {
+          showToast(`Paket ${mapel} diubah ke Paket ${paket}`, 'success');
+          loadMonitoring(false);
+        } else showToast(res.message, 'error');
+      } catch (err) { showToast(err.message, 'error'); }
+    }
+
+    function renderTable() {
+      const st = document.getElementById('filter-status').value;
+      const pktFilter = document.getElementById('filter-paket').value;
+      const uFilter = (document.getElementById('filter-ujian')?.value || 'ALL').toUpperCase();
+      const mapelByUjian = uFilter === 'ALL' ? null : new Set((monData.mapelConfig || []).filter(m => (m.ujian_id || 'UMUM').toUpperCase() === uFilter).map(m => (m.mapel || '').toUpperCase()));
+      const q = document.getElementById('search-input').value.toLowerCase();
+      const rows = (monData.sesi || []).filter(s => {
+        if (st !== 'ALL' && s.status !== st) return false;
+        const pkt = (s.paket_soal || 'UMUM').toUpperCase();
+        if (pktFilter !== 'ALL' && pkt !== pktFilter) return false;
+        if (mapelByUjian && !mapelByUjian.has((s.mapel || '').toUpperCase())) return false;
+        if (q && !`${s.nama} ${s.asal_sekolah} ${s.mapel} ${pkt}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      const tbody = document.getElementById('tbody-sesi');
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="7" class="p-6 text-center text-slate-400">Belum ada sesi peserta pada filter ini.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = rows.map(s => {
+        const badge = s.status === 'AKTIF'
+          ? '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-semibold">AKTIF</span>'
+          : s.status === 'SELESAI'
+          ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold">SELESAI</span>'
+          : '<span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 font-semibold">' + s.status + '</span>';
+        const batasMs = new Date(s.batas_waktu).getTime();
+        const pkt = (s.paket_soal || 'UMUM').toUpperCase();
+        return `<tr class="hover:bg-slate-50">
+          <td class="p-3 font-bold text-slate-900">${s.nama}</td>
+          <td class="p-3 text-slate-600">${s.asal_sekolah} (${s.kelas || '-'})</td>
+          <td class="p-3">
+            <span class="font-bold text-blue-700">${s.mapel}</span>
+            <span class="ml-1 px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 font-mono text-[11px] font-semibold">Paket ${pkt}</span>
+          </td>
+          <td class="p-3">${badge} ${s.status === 'AKTIF' ? `<span class="ml-1 font-mono font-bold text-slate-800 live-cd" data-batas="${batasMs}">--:--</span>` : ''}</td>
+          <td class="p-3 text-center font-mono font-bold">${s.jumlah_jawab || 0}</td>
+          <td class="p-3 text-center">${s.pindah_tab > 0 ? `<span class="px-2 py-0.5 rounded bg-red-100 text-red-700 font-bold">${s.pindah_tab}x</span>` : '0'}</td>
+          <td class="p-3 text-right space-x-1 whitespace-nowrap">
+            ${s.status === 'AKTIF' ? `
+              <button onclick="aksiProktor(${s.id}, 'TAMBAH_WAKTU')" class="px-2.5 py-1 rounded bg-blue-50 text-blue-700 hover:bg-blue-100 font-semibold">+10 Menit</button>
+              <button onclick="aksiProktor(${s.id}, 'PAKSA_SUBMIT')" class="px-2.5 py-1 rounded bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-semibold">Paksa Kirim</button>
+            ` : ''}
+            <button onclick="aksiProktor(${s.id}, 'RESET_SESI')" class="px-2.5 py-1 rounded bg-rose-50 text-rose-700 hover:bg-rose-100 font-semibold">Reset Sesi</button>
+          </td>
+        </tr>`;
+      }).join('');
+      updateCountdowns();
+    }
+
+    function getBranchPendaftar() {
+      const list = monData.pendaftar || [];
+      const activeCabang = (monData.cabang || prokCabang || '').trim();
+      if (!activeCabang || activeCabang.toUpperCase() === 'SEMUA') return list;
+      const target = activeCabang.toLowerCase();
+      return list.filter(p => !p.cabang || String(p.cabang).trim().toLowerCase() === target);
+    }
+
+    function renderPendaftarTable() {
+      const branchRows = getBranchPendaftar();
+      const activeCabang = (monData.cabang || prokCabang || '').trim().toUpperCase();
+      const cabFilterEl = document.getElementById('filter-pendaftar-cabang');
+      if (cabFilterEl) {
+        if (activeCabang === 'SEMUA') {
+          const cur = cabFilterEl.value || 'ALL';
+          const cabangs = [...new Set(branchRows.map(p => (p.cabang || '').trim()).filter(Boolean))].sort();
+          cabFilterEl.innerHTML = '<option value="ALL">Semua Cabang</option>' +
+            cabangs.map(c => `<option value="${c}">${c}</option>`).join('');
+          if ([...cabFilterEl.options].some(o => o.value === cur)) cabFilterEl.value = cur;
+          cabFilterEl.classList.remove('hidden');
+        } else {
+          cabFilterEl.value = 'ALL';
+          cabFilterEl.classList.add('hidden');
+        }
+      }
+
+      const selectedCab = cabFilterEl && !cabFilterEl.classList.contains('hidden') ? cabFilterEl.value : 'ALL';
+      const q = (document.getElementById('pendaftar-search')?.value || '').trim().toLowerCase();
+      const rows = branchRows.filter(p => {
+        if (selectedCab !== 'ALL' && (p.cabang || '').trim() !== selectedCab) return false;
+        if (q) {
+          const hay = `${p.cabang || ''} ${p.nama || ''} ${p.asal_sekolah || p.sekolah || ''} ${p.kelas || ''} ${p.nomor_wa || p.wa || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const badge = document.getElementById('badge-pendaftar-count');
+      if (badge) {
+        badge.textContent = rows.length === branchRows.length
+          ? `${branchRows.length} Pendaftar`
+          : `${rows.length} / ${branchRows.length} Pendaftar`;
+      }
+
+      const tbody = document.getElementById('tbody-pendaftar');
+      if (!tbody) return;
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="p-6 text-center text-slate-400">Belum ada data pendaftar pada filter ini.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = rows.map((p, idx) => `
+        <tr class="hover:bg-slate-50">
+          <td class="p-3 text-slate-400 font-mono">${idx + 1}</td>
+          <td class="p-3 font-semibold text-blue-700">${p.cabang || prokCabang || '-'}</td>
+          <td class="p-3 font-bold text-slate-900">${p.nama || '-'}</td>
+          <td class="p-3 text-slate-700">${p.asal_sekolah || p.sekolah || '-'}</td>
+          <td class="p-3">${p.kelas || '-'}</td>
+          <td class="p-3 font-mono">${p.nomor_wa || p.wa || '-'}</td>
+        </tr>`).join('');
+    }
+
+    function updateCountdowns() {
+      const now = Date.now() + serverOffset;
+      document.querySelectorAll('.live-cd').forEach(el => {
+        const diff = Math.max(0, Math.floor((Number(el.dataset.batas) - now) / 1000));
+        const m = Math.floor(diff / 60);
+        const s = diff % 60;
+        el.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      });
+    }
+
+    async function aksiProktor(sesiId, action) {
+      if ((action === 'RESET_SESI' || action === 'PAKSA_SUBMIT') && !confirm(`Yakin ingin menjalankan ${action} untuk sesi ini?`)) return;
+      try {
+        const { data: res, error } = await sb.rpc('rpc_sesi_action', {
+          p_role: 'PROKTOR', p_cabang: prokCabang, p_password: prokPass, p_sesi_id: sesiId, p_action: action, p_extra_menit: 10
+        });
+        if (error) throw error;
+        if (res.status === 'success') {
+          showToast('Aksi ' + action + ' berhasil', 'success');
+          loadMonitoring(false);
+        } else showToast(res.message, 'error');
+      } catch (err) { showToast(err.message, 'error'); }
+    }
+  </script>
+</body>
+</html>
