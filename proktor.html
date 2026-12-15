@@ -10,6 +10,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     * { font-family: 'Poppins', sans-serif; }
+    @media print {
+      body > *:not(#modal-kartu) { display: none !important; }
+      #modal-kartu { position: static !important; display: block !important; background: #fff !important; padding: 0 !important; }
+      #modal-kartu .no-print { display: none !important; }
+      #modal-kartu-box { max-width: none !important; max-height: none !important; box-shadow: none !important; border: none !important; padding: 0 !important; overflow: visible !important; }
+      .kartu-item { break-inside: avoid; page-break-inside: avoid; }
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
@@ -213,6 +220,9 @@
               <option value="ALL">Semua Cabang</option>
             </select>
             <input type="text" id="pendaftar-search" oninput="renderPendaftarTable()" placeholder="Cari nama / sekolah / WA..." class="px-3 py-2 rounded-lg border border-slate-300 text-xs">
+            <button type="button" onclick="cetakKartuMassal()" class="px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">
+              🖨 Cetak Kartu
+            </button>
           </div>
         </div>
 
@@ -226,6 +236,7 @@
                 <th class="p-3">Asal Sekolah</th>
                 <th class="p-3">Kelas</th>
                 <th class="p-3">No. WhatsApp</th>
+                <th class="p-3 text-right">Kartu</th>
               </tr>
             </thead>
             <tbody id="tbody-pendaftar" class="divide-y divide-slate-100"></tbody>
@@ -233,6 +244,23 @@
         </div>
       </section>
     </main>
+  </div>
+
+  <!-- MODAL KARTU PESERTA -->
+  <div id="modal-kartu" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center p-4 z-50">
+    <div id="modal-kartu-box" class="bg-white w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl p-6 space-y-4">
+      <div class="no-print flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">Kartu Peserta Ujian</h3>
+          <p class="text-xs text-slate-500" id="kartu-subtitle">Siap dicetak atau disimpan sebagai PDF</p>
+        </div>
+        <div class="flex gap-2">
+          <button type="button" onclick="window.print()" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">🖨 Cetak / Simpan PDF</button>
+          <button type="button" onclick="document.getElementById('modal-kartu').classList.replace('flex','hidden')" class="px-3 py-2 rounded-lg border border-slate-300 text-xs font-semibold">Tutup</button>
+        </div>
+      </div>
+      <div id="print-kartu-area" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+    </div>
   </div>
 
   <script>
@@ -584,10 +612,11 @@
       const tbody = document.getElementById('tbody-pendaftar');
       if (!tbody) return;
       if (!rows.length) {
-        tbody.innerHTML = '<tr><td colspan="6" class="p-6 text-center text-slate-400">Belum ada data pendaftar pada filter ini.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" class="p-6 text-center text-slate-400">Belum ada data pendaftar pada filter ini.</td></tr>';
         return;
       }
 
+      window._filteredPendaftarRows = rows;
       tbody.innerHTML = rows.map((p, idx) => `
         <tr class="hover:bg-slate-50">
           <td class="p-3 text-slate-400 font-mono">${idx + 1}</td>
@@ -596,7 +625,47 @@
           <td class="p-3 text-slate-700">${p.asal_sekolah || p.sekolah || '-'}</td>
           <td class="p-3">${p.kelas || '-'}</td>
           <td class="p-3 font-mono">${p.nomor_wa || p.wa || '-'}</td>
+          <td class="p-3 text-right">
+            <button type="button" onclick='openKartuModal([${JSON.stringify(p).replace(/'/g, "&#39;")}])' class="px-2.5 py-1 rounded bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-semibold">Kartu</button>
+          </td>
         </tr>`).join('');
+    }
+
+    function cetakKartuMassal() {
+      const list = window._filteredPendaftarRows || getBranchPendaftar();
+      if (!list.length) { showToast('Belum ada data pendaftar untuk dicetak', 'warning'); return; }
+      openKartuModal(list);
+    }
+
+    function openKartuModal(list) {
+      document.getElementById('kartu-subtitle').textContent = `Menampilkan ${list.length} kartu peserta siap cetak`;
+      document.getElementById('print-kartu-area').innerHTML = list.map((p, i) => {
+        const wa = String(p.nomor_wa || p.wa || '');
+        const pin4 = wa.replace(/\D/g, '').slice(-4) || '-';
+        return `<div class="kartu-item border-2 border-slate-300 rounded-xl p-4 bg-white space-y-2.5 text-xs">
+          <div class="flex items-center justify-between pb-2 border-b border-slate-200">
+            <div class="flex items-center gap-2">
+              <img src="./logoDD.svg" alt="Logo" class="w-7 h-7 object-contain">
+              <div>
+                <div class="font-bold text-slate-900 leading-tight">KARTU PESERTA UJIAN</div>
+                <div class="text-[10px] text-slate-500">CBT DUA DIMENSI</div>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 font-bold text-[10px]">${p.cabang || prokCabang || '-'}</span>
+          </div>
+          <div class="grid grid-cols-3 gap-y-1 text-[11px]">
+            <span class="text-slate-500">No. Urut</span><span class="col-span-2 font-mono font-bold">: #${String(i + 1).padStart(3, '0')}</span>
+            <span class="text-slate-500">Nama Lengkap</span><span class="col-span-2 font-bold text-slate-900">: ${p.nama || '-'}</span>
+            <span class="text-slate-500">Asal Sekolah</span><span class="col-span-2 font-medium">: ${p.asal_sekolah || p.sekolah || '-'} (${p.kelas || '-'})</span>
+            <span class="text-slate-500">No. WhatsApp</span><span class="col-span-2 font-mono">: ${wa || '-'}</span>
+            <span class="text-slate-500">PIN Cek Hasil</span><span class="col-span-2 font-mono font-bold text-emerald-700">: ${pin4}</span>
+          </div>
+          <div class="pt-2 border-t border-dashed border-slate-200 text-[10px] text-slate-500">
+            Login di halaman siswa dengan memilih <b>Nama Lengkap</b> &amp; <b>Asal Sekolah</b> di atas.
+          </div>
+        </div>`;
+      }).join('');
+      document.getElementById('modal-kartu').classList.replace('hidden', 'flex');
     }
 
     function updateCountdowns() {
