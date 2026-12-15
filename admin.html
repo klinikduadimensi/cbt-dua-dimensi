@@ -184,6 +184,7 @@
                 <th class="p-3">Rincian Skor</th>
                 <th class="p-3">Skor Pilihan / Status</th>
                 <th class="p-3 text-right">Nilai Akhir</th>
+                <th class="p-3 text-right">Aksi</th>
               </tr>
             </thead>
             <tbody id="tbody-hasil" class="divide-y divide-slate-100"></tbody>
@@ -303,9 +304,14 @@
 
       <!-- TAB 6: PENDAFTAR -->
       <section id="tab-pendaftar" class="tab-panel hidden bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-        <div class="flex justify-between items-center">
+        <div class="flex flex-wrap justify-between items-center gap-3">
           <h2 class="text-lg font-bold text-slate-900">Data Peserta Terdaftar</h2>
-          <input type="text" id="pendaftar-search" oninput="renderPendaftarTable()" placeholder="Cari peserta / cabang..." class="px-3 py-2 rounded-lg border border-slate-300 text-xs">
+          <div class="flex flex-wrap gap-2">
+            <input type="text" id="pendaftar-search" oninput="renderPendaftarTable()" placeholder="Cari peserta / cabang..." class="px-3 py-2 rounded-lg border border-slate-300 text-xs">
+            <button type="button" onclick="openPendaftarModal(null)" class="px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">
+              + Tambah Pendaftar
+            </button>
+          </div>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs">
@@ -316,6 +322,7 @@
                 <th class="p-3">Asal Sekolah</th>
                 <th class="p-3">Kelas</th>
                 <th class="p-3">No. WhatsApp</th>
+                <th class="p-3 text-right">Aksi</th>
               </tr>
             </thead>
             <tbody id="tbody-pendaftar" class="divide-y divide-slate-100"></tbody>
@@ -527,6 +534,51 @@
         </div>
       </section>
     </main>
+  </div>
+
+  <!-- MODAL TAMBAH/EDIT PENDAFTAR -->
+  <div id="modal-pendaftar" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white w-full max-w-md rounded-2xl p-6 space-y-4">
+      <h3 class="text-lg font-bold" id="modal-pendaftar-title">Tambah Pendaftar</h3>
+      <form onsubmit="submitPendaftarForm(event)" class="space-y-3 text-xs">
+        <input type="hidden" id="p-id">
+        <div>
+          <label class="block font-semibold mb-1">Cabang *</label>
+          <select id="p-cabang" required class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white"></select>
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">Nama Lengkap *</label>
+          <input type="text" id="p-nama" required class="w-full px-3 py-2 rounded-lg border border-slate-300">
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">Asal Sekolah *</label>
+          <input type="text" id="p-sekolah" required class="w-full px-3 py-2 rounded-lg border border-slate-300">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold mb-1">Jenjang</label>
+            <select id="p-jenjang" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
+              <option value="">Otomatis</option>
+              <option value="SD">SD</option>
+              <option value="SMP">SMP</option>
+              <option value="SMA">SMA</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">Kelas *</label>
+            <input type="text" id="p-kelas" required placeholder="XII / 9 / 6" class="w-full px-3 py-2 rounded-lg border border-slate-300">
+          </div>
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">No. WhatsApp *</label>
+          <input type="text" id="p-wa" required placeholder="08..." class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono">
+        </div>
+        <div class="flex justify-end gap-2 pt-3 border-t">
+          <button type="button" onclick="closeModal('modal-pendaftar')" class="px-4 py-2 rounded-lg border border-slate-300">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-blue-600 text-white font-semibold">Simpan</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <!-- MODAL TAMBAH/EDIT UJIAN -->
@@ -900,6 +952,11 @@
             <span>${c}</span>
           </label>`).join('');
       }
+      const selPendCab = document.getElementById('p-cabang');
+      if (selPendCab) {
+        selPendCab.innerHTML = '<option value="">-- Pilih Cabang --</option>' +
+          DAFTAR_CABANG.map(c => `<option value="${c}">${c}</option>`).join('');
+      }
     }
 
     let toastTimer = null;
@@ -1095,7 +1152,18 @@
           <td class="p-3 text-slate-600">${h.skor_utama || '-'}</td>
           <td class="p-3 text-slate-600">${h.skor_kedua || '-'}</td>
           <td class="p-3 text-right font-bold text-base text-blue-700">${h.nilai_akhir}</td>
-        </tr>`).join('') || '<tr><td colspan="6" class="p-6 text-center text-slate-400">Belum ada hasil ujian.</td></tr>';
+          <td class="p-3 text-right">
+            ${(h.id || h.id_submit) ? `<button type="button" onclick="deleteHasil('${h.id ?? h.id_submit}')" class="px-2 py-1 rounded bg-red-50 text-red-600 hover:bg-red-100 font-semibold">Hapus</button>` : '-'}
+          </td>
+        </tr>`).join('') || '<tr><td colspan="7" class="p-6 text-center text-slate-400">Belum ada hasil ujian.</td></tr>';
+    }
+
+    async function deleteHasil(id) {
+      if (!confirm('Hapus data hasil ujian ini?')) return;
+      const { data: res, error } = await sb.rpc('rpc_admin_delete_hasil', { p_password: adminPassword, p_id: String(id) });
+      if (error || res?.status !== 'success') { showToast(error?.message || res?.message || 'Gagal menghapus hasil', 'error'); return; }
+      showToast('Data hasil dihapus', 'info');
+      loadDashboard(false);
     }
 
     function exportHasilCSV() {
@@ -1693,7 +1761,55 @@
           <td class="p-3">${p.asal_sekolah}</td>
           <td class="p-3">${p.kelas}</td>
           <td class="p-3 font-mono">${p.nomor_wa}</td>
-        </tr>`).join('') || '<tr><td colspan="5" class="p-6 text-center text-slate-400">Belum ada pendaftar.</td></tr>';
+          <td class="p-3 text-right whitespace-nowrap space-x-1">
+            <button type="button" onclick='openPendaftarModal(${JSON.stringify(p).replace(/'/g, "&#39;")})' class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 font-semibold">Edit</button>
+            ${p.id != null ? `<button type="button" onclick="deletePendaftar('${p.id}')" class="px-2 py-1 rounded bg-red-50 text-red-600 hover:bg-red-100 font-semibold">Hapus</button>` : ''}
+          </td>
+        </tr>`).join('') || '<tr><td colspan="6" class="p-6 text-center text-slate-400">Belum ada pendaftar.</td></tr>';
+    }
+
+    function openPendaftarModal(p) {
+      document.getElementById('modal-pendaftar-title').textContent = p ? 'Edit Pendaftar' : 'Tambah Pendaftar';
+      document.getElementById('p-id').value = p && p.id != null ? p.id : '';
+      document.getElementById('p-cabang').value = p ? (p.cabang || '') : '';
+      document.getElementById('p-nama').value = p ? (p.nama || '') : '';
+      document.getElementById('p-sekolah').value = p ? (p.asal_sekolah || '') : '';
+      document.getElementById('p-jenjang').value = p ? (p.jenjang || '') : '';
+      document.getElementById('p-kelas').value = p ? (p.kelas || '') : '';
+      document.getElementById('p-wa').value = p ? (p.nomor_wa || '') : '';
+      document.getElementById('modal-pendaftar').classList.replace('hidden', 'flex');
+    }
+
+    async function submitPendaftarForm(e) {
+      e.preventDefault();
+      const payload = {
+        id: document.getElementById('p-id').value,
+        cabang: document.getElementById('p-cabang').value,
+        nama: document.getElementById('p-nama').value.trim(),
+        asal_sekolah: document.getElementById('p-sekolah').value.trim(),
+        jenjang: document.getElementById('p-jenjang').value,
+        kelas: document.getElementById('p-kelas').value.trim(),
+        nomor_wa: document.getElementById('p-wa').value.trim()
+      };
+      const { data: res, error } = await sb.rpc('rpc_admin_upsert_pendaftar', { p_password: adminPassword, p_data: payload });
+      if (error || res?.status !== 'success') {
+        showToast(error?.message || res?.message || 'Gagal menyimpan pendaftar', 'error');
+        return;
+      }
+      closeModal('modal-pendaftar');
+      showToast('Data pendaftar disimpan', 'success');
+      loadDashboard(false);
+    }
+
+    async function deletePendaftar(id) {
+      if (!confirm('Hapus data pendaftar ini?')) return;
+      const { data: res, error } = await sb.rpc('rpc_admin_delete_pendaftar', { p_password: adminPassword, p_id: String(id) });
+      if (error || res?.status !== 'success') {
+        showToast(error?.message || res?.message || 'Gagal menghapus pendaftar', 'error');
+        return;
+      }
+      showToast('Pendaftar dihapus', 'info');
+      loadDashboard(false);
     }
 
     // 7. PROKTOR
@@ -1703,10 +1819,18 @@
           <td class="p-3 font-bold text-slate-900">${p.cabang}</td>
           <td class="p-3 font-mono">${p.password}</td>
           <td class="p-3 text-slate-500">${p.keterangan || '-'}</td>
-          <td class="p-3 text-right">
-            <button onclick="deleteProktor('${p.cabang}')" class="px-2 py-1 rounded bg-red-50 text-red-600 font-semibold">Hapus</button>
+          <td class="p-3 text-right whitespace-nowrap space-x-1">
+            <button type="button" onclick='editProktor(${JSON.stringify(p).replace(/'/g, "&#39;")})' class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 font-semibold">Edit</button>
+            <button type="button" onclick="deleteProktor('${p.cabang}')" class="px-2 py-1 rounded bg-red-50 text-red-600 font-semibold">Hapus</button>
           </td>
         </tr>`).join('') || '<tr><td colspan="4" class="p-6 text-center text-slate-400">Belum ada akun proktor cabang.</td></tr>';
+    }
+
+    function editProktor(p) {
+      document.getElementById('prok-cabang').value = p.cabang || '';
+      document.getElementById('prok-pass').value = p.password || '';
+      document.getElementById('prok-ket').value = p.keterangan || '';
+      document.getElementById('prok-pass').focus();
     }
 
     async function saveProktor(e) {
