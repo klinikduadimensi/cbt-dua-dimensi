@@ -130,6 +130,7 @@
         <button type="button" onclick="switchTab('pendaftar')" data-tab="pendaftar" class="tab-btn px-4 py-2 rounded-xl border border-slate-200 bg-white text-sm font-semibold whitespace-nowrap">Pendaftar</button>
         <button type="button" onclick="switchTab('proktor')" data-tab="proktor" class="tab-btn px-4 py-2 rounded-xl border border-slate-200 bg-white text-sm font-semibold whitespace-nowrap">Proktor Cabang</button>
         <button type="button" onclick="switchTab('pengaturan')" data-tab="pengaturan" class="tab-btn px-4 py-2 rounded-xl border border-slate-200 bg-white text-sm font-semibold whitespace-nowrap">Pengaturan Ujian</button>
+        <button type="button" onclick="switchTab('kalender')" data-tab="kalender" class="tab-btn px-4 py-2 rounded-xl border border-slate-200 bg-white text-sm font-semibold whitespace-nowrap">Kalender Ujian</button>
       </div>
 
       <!-- TAB 1: MONITORING SESI -->
@@ -376,6 +377,46 @@
             </thead>
             <tbody id="tbody-proktor" class="divide-y divide-slate-100"></tbody>
           </table>
+        </div>
+      </section>
+
+      <!-- TAB 9: KALENDER UJIAN -->
+      <section id="tab-kalender" class="tab-panel hidden space-y-4">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">Kalender Ujian</h2>
+              <p class="text-xs text-slate-500">Jadwal buka–tutup tiap ruang ujian. Klik nama ujian untuk mengubah jadwalnya.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="geserBulanKalender(-1)" class="w-9 h-9 rounded-lg border border-slate-300 hover:bg-slate-50 font-bold" aria-label="Bulan sebelumnya">‹</button>
+              <div id="kal-judul" class="min-w-[150px] text-center font-bold text-slate-800">-</div>
+              <button type="button" onclick="geserBulanKalender(1)" class="w-9 h-9 rounded-lg border border-slate-300 hover:bg-slate-50 font-bold" aria-label="Bulan berikutnya">›</button>
+              <button type="button" onclick="geserBulanKalender(0)" class="px-3 h-9 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold">Hari ini</button>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-3 text-[11px] text-slate-600 mb-3">
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span>Sedang dibuka</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-blue-500"></span>Akan dibuka</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-slate-400"></span>Sudah ditutup</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-rose-400"></span>Nonaktif</span>
+          </div>
+          <div class="grid grid-cols-7 text-center text-[11px] font-bold text-slate-500 uppercase border-b border-slate-200 pb-2">
+            <div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div>Sab</div><div>Min</div>
+          </div>
+          <div id="kal-grid" class="grid grid-cols-7 border-l border-slate-100"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+            <h3 class="font-bold text-slate-900 mb-3">Agenda bulan ini</h3>
+            <div id="kal-agenda" class="space-y-2 text-sm"></div>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+            <h3 class="font-bold text-slate-900 mb-1">Ujian tanpa jadwal</h3>
+            <p class="text-xs text-slate-500 mb-3">Ujian ini terbuka kapan saja selama statusnya AKTIF.</p>
+            <div id="kal-tanpa-jadwal" class="space-y-2 text-sm"></div>
+          </div>
         </div>
       </section>
 
@@ -743,6 +784,20 @@
           <label class="block font-semibold mb-1">URL JSON Soal Eksternal <span class="text-slate-400 font-normal">(Opsional — hemat beban Free Tier)</span></label>
           <input type="text" id="u-json-url" placeholder="https://.../soal-DD.851.G.json atau ./soal/DD.851.G.json" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono">
           <p class="text-[11px] text-slate-500 mt-1">Jika diisi, siswa memuat soal dari URL statis ini (tanpa membebani database). Gunakan tombol <b>Export JSON</b> di tabel ujian untuk membuat filenya.</p>
+        </div>
+        <div class="rounded-xl border border-blue-200 bg-blue-50/60 p-3">
+          <div class="font-semibold mb-2 text-blue-900">Jadwal Ujian <span class="text-blue-700/70 font-normal">(Opsional — kosongkan bila tidak dibatasi)</span></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold mb-1">Dibuka mulai</label>
+              <input type="datetime-local" id="u-jadwal-buka" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">Ditutup pada</label>
+              <input type="datetime-local" id="u-jadwal-tutup" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-600 mt-2">Sebelum jadwal buka, siswa melihat hitung mundur. Setelah jadwal tutup, siswa tidak bisa memulai ujian. Status harus tetap <b>AKTIF</b>; status NONAKTIF menutup ujian kapan pun.</p>
         </div>
         <div>
           <label class="block font-semibold mb-1">Link Ulasan Setelah Ujian <span class="text-slate-400 font-normal">(Opsional)</span></label>
@@ -1134,6 +1189,8 @@
 
     let adminPassword = sessionStorage.getItem('cbt_admin_pass') || '';
     let linkUlasanMap = {};
+    let jadwalUjianMap = {};
+    let kalBulan = new Date(); kalBulan.setDate(1); kalBulan.setHours(0, 0, 0, 0);
     let dashData = { umum: {}, ujian: [], paket: [], mapel: [], soal: [], pendaftar: [], sesi: [], hasil: [], uraian: [], proktor: [], serverNow: Date.now() };
     let serverOffset = 0;
 
@@ -1274,8 +1331,9 @@
         renderUraianList();
         renderPendaftarTable();
         renderProktorTable();
-        await muatLinkUlasanAdmin();
+        await Promise.all([muatLinkUlasanAdmin(), muatJadwalAdmin()]);
         renderUjianTable();
+        renderKalender();
         fillPengaturanForm();
         if (notify) showToast('Data diperbarui', 'success');
       } catch (err) {
@@ -2410,7 +2468,7 @@
           <td class="p-3 font-semibold">${u.jenis_ujian || 'TKA'}</td>
           <td class="p-3"><span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 font-bold">${u.jenjang || 'SEMUA'}</span></td>
           <td class="p-3 max-w-xs">${cabLabel}</td>
-          <td class="p-3">${stBadge}</td>
+          <td class="p-3">${stBadge}${jadwalCell(u)}</td>
           <td class="p-3 max-w-[220px]">${linkUlasanCell(u.kode_ujian)}</td>
           <td class="p-3 text-right whitespace-nowrap space-x-1">
             <button type="button" onclick="openQuizWorkspace('${u.kode_ujian}')" class="px-2.5 py-1 rounded bg-blue-600 text-white hover:bg-blue-700 font-semibold">Kelola Soal</button>
@@ -2630,6 +2688,9 @@
       document.getElementById('u-bahas').value = u?.tampilkan_pembahasan ? 'YA' : 'TIDAK';
       document.getElementById('u-json-url').value = u ? (u.json_soal_url || '') : '';
       document.getElementById('u-pengumuman').value = u ? (u.pengumuman || '') : '';
+      const jd = u ? (jadwalUjianMap[(u.kode_ujian || '').toUpperCase()] || {}) : {};
+      document.getElementById('u-jadwal-buka').value = msKeInputLokal(jd.buka);
+      document.getElementById('u-jadwal-tutup').value = msKeInputLokal(jd.tutup);
       document.getElementById('u-link-ulasan').value = u ? (linkUlasanMap[(u.kode_ujian || '').toUpperCase()] || '') : '';
 
       const relatedMapels = u
@@ -2686,10 +2747,21 @@
         showToast('Link ulasan harus diawali http:// atau https://', 'warning');
         return;
       }
+      const bukaMs = inputLokalKeMs(document.getElementById('u-jadwal-buka').value);
+      const tutupMs = inputLokalKeMs(document.getElementById('u-jadwal-tutup').value);
+      if (bukaMs && tutupMs && tutupMs <= bukaMs) {
+        showToast('Jadwal tutup harus setelah jadwal buka', 'warning');
+        return;
+      }
       const { data: res, error } = await sb.rpc('rpc_admin_upsert_ujian', { p_password: adminPassword, p_data: payload });
       if (error || res?.status !== 'success') {
         showToast(error?.message || res?.message || 'Gagal menyimpan ujian (pastikan SQL migrasi sudah dijalankan)', 'error');
         return;
+      }
+      const jdLama = jadwalUjianMap[kodeUjian] || {};
+      if ((jdLama.buka || 0) !== bukaMs || (jdLama.tutup || 0) !== tutupMs) {
+        const okJadwal = await simpanJadwalUjian(kodeUjian, bukaMs, tutupMs);
+        if (!okJadwal) return;
       }
       if (linkUlasan !== (linkUlasanMap[kodeUjian] || '')) {
         const okLink = await simpanLinkUlasan(kodeUjian, linkUlasan);
@@ -2749,6 +2821,142 @@
       if (error || res?.status !== 'success') { showToast(error?.message || res?.message, 'error'); return; }
       showToast(`Ujian ${kode} dihapus`, 'info');
       loadDashboard(false);
+    }
+
+    // 8c. JADWAL UJIAN & KALENDER
+    const BULAN_ID = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+    const escH = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const nowSrv = () => Date.now() + (typeof serverOffset === 'number' ? serverOffset : 0);
+
+    function msKeInputLokal(ms) {
+      if (!ms) return '';
+      const d = new Date(ms), p = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+    }
+    function inputLokalKeMs(v) { return v ? new Date(v).getTime() : 0; }
+    function fmtTglJam(ms, opt) {
+      return new Date(ms).toLocaleString('id-ID', opt || { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    }
+    function fmtJamSaja(ms) { return new Date(ms).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }); }
+
+    async function muatJadwalAdmin() {
+      try {
+        const { data: res, error } = await sb.rpc('rpc_get_jadwal_ujian');
+        if (!error && res && res.status === 'success') jadwalUjianMap = res.jadwal || {};
+      } catch (_) {}
+    }
+
+    async function simpanJadwalUjian(kode, bukaMs, tutupMs) {
+      try {
+        const { data: res, error } = await sb.rpc('rpc_admin_set_jadwal_ujian', {
+          p_password: adminPassword, p_kode: kode,
+          p_buka: bukaMs ? new Date(bukaMs).toISOString() : null,
+          p_tutup: tutupMs ? new Date(tutupMs).toISOString() : null
+        });
+        if (error) throw error;
+        if (res?.status !== 'success') throw new Error(res?.message || 'Gagal menyimpan jadwal');
+        if (bukaMs || tutupMs) jadwalUjianMap[kode] = { buka: bukaMs, tutup: tutupMs };
+        else delete jadwalUjianMap[kode];
+        return true;
+      } catch (err) {
+        showToast('Jadwal gagal disimpan: ' + err.message + ' (sudah jalankan SQL jadwal?)', 'error');
+        return false;
+      }
+    }
+
+    // status: nonaktif | belum | buka | tutup | bebas
+    function statusJadwal(u) {
+      if ((u.status_ujian || 'AKTIF') !== 'AKTIF') return 'nonaktif';
+      const jd = jadwalUjianMap[(u.kode_ujian || '').toUpperCase()] || {};
+      const now = nowSrv();
+      if (jd.buka && now < jd.buka) return 'belum';
+      if (jd.tutup && now > jd.tutup) return 'tutup';
+      return (jd.buka || jd.tutup) ? 'buka' : 'bebas';
+    }
+
+    function jadwalCell(u) {
+      const jd = jadwalUjianMap[(u.kode_ujian || '').toUpperCase()] || {};
+      if (!jd.buka && !jd.tutup) return '<div class="text-[10px] text-slate-400 mt-1">Tanpa jadwal</div>';
+      const st = statusJadwal(u);
+      const warna = { buka: 'text-emerald-700', belum: 'text-blue-700', tutup: 'text-slate-500', nonaktif: 'text-rose-600' }[st] || 'text-slate-500';
+      const label = { buka: 'Sedang dibuka', belum: 'Akan dibuka', tutup: 'Sudah ditutup', nonaktif: 'Nonaktif' }[st] || '';
+      return `<div class="text-[10px] mt-1 leading-snug ${warna}"><b>${label}</b><br>${jd.buka ? fmtTglJam(jd.buka) : 'sekarang'} – ${jd.tutup ? fmtTglJam(jd.tutup) : 'tanpa batas'}</div>`;
+    }
+
+    function geserBulanKalender(delta) {
+      if (delta === 0) { kalBulan = new Date(); kalBulan.setDate(1); }
+      else kalBulan.setMonth(kalBulan.getMonth() + delta);
+      kalBulan.setHours(0, 0, 0, 0);
+      renderKalender();
+    }
+
+    function renderKalender() {
+      const grid = document.getElementById('kal-grid');
+      if (!grid) return;
+      const th = kalBulan.getFullYear(), bl = kalBulan.getMonth();
+      document.getElementById('kal-judul').textContent = `${BULAN_ID[bl]} ${th}`;
+
+      const ujian = dashData.ujian || [];
+      const terjadwal = ujian.map(u => ({ u, jd: jadwalUjianMap[(u.kode_ujian || '').toUpperCase()] || {} }))
+        .filter(x => x.jd.buka || x.jd.tutup);
+      const warnaChip = { buka: 'bg-emerald-100 text-emerald-800 border-emerald-300', belum: 'bg-blue-100 text-blue-800 border-blue-300', tutup: 'bg-slate-100 text-slate-600 border-slate-300', nonaktif: 'bg-rose-50 text-rose-700 border-rose-200' };
+
+      const awalBulan = new Date(th, bl, 1);
+      const offset = (awalBulan.getDay() + 6) % 7; // Senin = 0
+      const mulaiGrid = new Date(th, bl, 1 - offset);
+      const hariIni = new Date(); hariIni.setHours(0, 0, 0, 0);
+      let html = '';
+      for (let i = 0; i < 42; i++) {
+        const hari = new Date(mulaiGrid.getFullYear(), mulaiGrid.getMonth(), mulaiGrid.getDate() + i);
+        const awal = hari.getTime(), akhir = awal + 86400000 - 1;
+        const diBulan = hari.getMonth() === bl;
+        const events = terjadwal.filter(({ jd }) => {
+          const a = jd.buka || jd.tutup, b = jd.tutup || jd.buka;
+          return a <= akhir && b >= awal;
+        });
+        const chips = events.slice(0, 3).map(({ u, jd }) => {
+          let ket = '';
+          if (jd.buka && jd.buka >= awal && jd.buka <= akhir) ket = 'Buka ' + fmtJamSaja(jd.buka);
+          else if (jd.tutup && jd.tutup >= awal && jd.tutup <= akhir) ket = 'Tutup ' + fmtJamSaja(jd.tutup);
+          return `<button type="button" onclick="bukaUjianDariKalender('${escH(u.kode_ujian)}')" title="${escH(u.judul_ujian)}" class="w-full text-left truncate px-1.5 py-0.5 rounded border text-[10px] font-semibold ${warnaChip[statusJadwal(u)] || warnaChip.tutup}">${escH(u.judul_ujian)}${ket ? ` <span class="font-normal opacity-80">· ${ket}</span>` : ''}</button>`;
+        }).join('');
+        const lebih = events.length > 3 ? `<div class="text-[10px] text-slate-500 px-1">+${events.length - 3} lagi</div>` : '';
+        const isToday = awal === hariIni.getTime();
+        html += `<div class="min-h-[92px] border-r border-b border-slate-100 p-1 space-y-0.5 ${diBulan ? 'bg-white' : 'bg-slate-50/70'}">
+          <div class="text-[11px] font-bold mb-0.5 ${isToday ? 'inline-flex w-6 h-6 items-center justify-center rounded-full bg-blue-600 text-white' : (diBulan ? 'text-slate-700' : 'text-slate-300')}">${hari.getDate()}</div>
+          ${chips}${lebih}
+        </div>`;
+      }
+      grid.innerHTML = html;
+
+      const awalB = awalBulan.getTime(), akhirB = new Date(th, bl + 1, 1).getTime() - 1;
+      const agenda = terjadwal.filter(({ jd }) => {
+        const a = jd.buka || jd.tutup, b = jd.tutup || jd.buka;
+        return a <= akhirB && b >= awalB;
+      }).sort((x, y) => (x.jd.buka || x.jd.tutup) - (y.jd.buka || y.jd.tutup));
+      const labelSt = { buka: 'Sedang dibuka', belum: 'Akan dibuka', tutup: 'Sudah ditutup', nonaktif: 'Nonaktif' };
+      document.getElementById('kal-agenda').innerHTML = agenda.length ? agenda.map(({ u, jd }) => {
+        const st = statusJadwal(u);
+        return `<button type="button" onclick="bukaUjianDariKalender('${escH(u.kode_ujian)}')" class="w-full text-left flex items-start justify-between gap-3 p-3 rounded-xl border border-slate-200 hover:border-blue-300 hover:bg-blue-50/40">
+          <div class="min-w-0">
+            <div class="font-semibold text-slate-900 truncate">${escH(u.judul_ujian)}</div>
+            <div class="text-xs text-slate-500">${jd.buka ? fmtTglJam(jd.buka) : 'Sekarang'} – ${jd.tutup ? fmtTglJam(jd.tutup) : 'tanpa batas'}</div>
+          </div>
+          <span class="shrink-0 px-2 py-0.5 rounded-full border text-[10px] font-semibold ${warnaChip[st] || warnaChip.tutup}">${labelSt[st] || ''}</span>
+        </button>`;
+      }).join('') : '<p class="text-xs text-slate-400">Tidak ada ujian terjadwal di bulan ini.</p>';
+
+      const tanpa = ujian.filter(u => { const jd = jadwalUjianMap[(u.kode_ujian || '').toUpperCase()] || {}; return !jd.buka && !jd.tutup; });
+      document.getElementById('kal-tanpa-jadwal').innerHTML = tanpa.length ? tanpa.map(u => `
+        <button type="button" onclick="bukaUjianDariKalender('${escH(u.kode_ujian)}')" class="w-full text-left flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 hover:border-blue-300">
+          <span class="font-semibold text-slate-800 truncate">${escH(u.judul_ujian)}</span>
+          <span class="text-[10px] font-semibold ${(u.status_ujian || 'AKTIF') === 'AKTIF' ? 'text-emerald-700' : 'text-rose-600'}">${escH(u.status_ujian || 'AKTIF')} · Atur jadwal</span>
+        </button>`).join('') : '<p class="text-xs text-slate-400">Semua ujian sudah punya jadwal.</p>';
+    }
+
+    function bukaUjianDariKalender(kode) {
+      const u = (dashData.ujian || []).find(x => (x.kode_ujian || '').toUpperCase() === String(kode).toUpperCase());
+      if (u) openUjianModal(u);
     }
 
     // 8b. LINK ULASAN (tabel link_ulasan)
