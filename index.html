@@ -536,13 +536,13 @@
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="input-sekolah">Asal cabang / sekolah</label>
+            <label class="form-label" for="input-sekolah" id="label-input-sekolah">Asal sekolah</label>
             <input type="text" id="input-sekolah" class="form-control" placeholder="Terisi otomatis" readonly required>
           </div>
 
           <div class="form-grid-2">
             <div class="form-group">
-              <label class="form-label" for="input-kelas">Kelas</label>
+              <label class="form-label" for="input-kelas" id="label-input-kelas">Kelas</label>
               <input type="text" id="input-kelas" class="form-control" placeholder="Terisi otomatis" readonly required>
             </div>
             <div class="form-group">
@@ -570,7 +570,8 @@
         </form>
 
         <div class="card-foot" id="register-link-box">
-          Nama Anda belum ada? <a onclick="switchView('register')" class="link-btn">Daftar akun baru</a>
+          <span id="register-siswa-line">Nama Anda belum ada? <a onclick="switchView('register')" class="link-btn">Daftar akun baru</a></span>
+          <span id="register-umum-line" style="display:none;"><br>Pengajar / peserta acara? <a onclick="switchView('register-umum')" class="link-btn">Daftar sebagai peserta umum</a></span>
         </div>
         <div class="card-foot" id="cek-hasil-link-box" style="display:none;">
           Sudah mengikuti ujian? <a onclick="bukaCekHasil()" class="link-btn">Lihat hasil ujian</a>
@@ -656,6 +657,59 @@
 
         <div class="card-foot">
           Sudah punya akun? <a onclick="switchView('login')" class="link-btn">Kembali ke login</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1.6. DAFTAR PESERTA UMUM / PENGAJAR -->
+    <section id="view-register-umum" class="view">
+      <div class="card card-narrow">
+        <div class="card-head">
+          <div class="card-logo"><img src="./logoDD.svg" alt=""></div>
+          <h1 class="card-title">Daftar Peserta Umum</h1>
+          <p class="card-subtitle">Untuk pengajar dan peserta acara (post test, pelatihan)</p>
+        </div>
+
+        <form id="register-umum-form" onsubmit="handleRegisterUmum(event)" autocomplete="off">
+          <div class="form-group">
+            <label class="form-label" for="ru-nama">Nama lengkap</label>
+            <input type="text" id="ru-nama" class="form-control" placeholder="Nama lengkap beserta gelar bila ada" required maxlength="120">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ru-unit">Unit kerja</label>
+            <select id="ru-unit" class="form-control" required onchange="document.getElementById('ru-unit-lain-box').style.display = this.value === 'LAINNYA' ? 'block' : 'none'">
+              <option value="">Pilih unit</option>
+              <option value="Pusat">Kantor Pusat</option>
+              <option value="Tamansiswa">DD Tamansiswa</option>
+              <option value="Simanjuntak">DD Simanjuntak</option>
+              <option value="Gejayan">DD Gejayan</option>
+              <option value="Cokroaminoto">DD Cokroaminoto</option>
+              <option value="Godean">DD Godean</option>
+              <option value="Bantul">DD Bantul</option>
+              <option value="Imogiri">DD Imogiri</option>
+              <option value="Wonosari 1">DD Wonosari 1</option>
+              <option value="Wonosari 2">DD Wonosari 2</option>
+              <option value="Klaten">DD Klaten</option>
+              <option value="Cawas">DD Cawas</option>
+              <option value="Delanggu">DD Delanggu</option>
+              <option value="Purworejo">DD Purworejo</option>
+              <option value="Kutoarjo">DD Kutoarjo</option>
+              <option value="LAINNYA">Lainnya / dari luar Dua Dimensi</option>
+            </select>
+          </div>
+          <div class="form-group" id="ru-unit-lain-box" style="display:none;">
+            <label class="form-label" for="ru-unit-lain">Nama instansi</label>
+            <input type="text" id="ru-unit-lain" class="form-control" placeholder="Misal: SMA N 3 Yogyakarta" maxlength="120">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ru-wa">Nomor WhatsApp</label>
+            <input type="tel" id="ru-wa" class="form-control" placeholder="0812xxxxxxxx" inputmode="tel" required>
+          </div>
+          <button type="submit" id="btn-register-umum" class="btn btn-success btn-block" style="margin-top: 6px;">Daftar &amp; lanjut login</button>
+        </form>
+
+        <div class="card-foot">
+          Sudah terdaftar? <a onclick="switchView('login')" class="link-btn">Kembali ke login</a>
         </div>
       </div>
     </section>
@@ -868,6 +922,8 @@
     // =========================================================================
     const SUBMIT_TOKEN = 'CBT_DUA_DIMENSI_2026';
     const APP_MODE = new URLSearchParams(window.location.search).get('mode') || '';
+    // Link khusus: ujian.duadimensi.my.id/?ujian=KODE → hanya menampilkan satu ujian itu
+    const UJIAN_KHUSUS = APP_MODE === 'preview' ? '' : (new URLSearchParams(window.location.search).get('ujian') || '').trim().toUpperCase();
 
     let allQuestions = [];
     let questions = [];
@@ -890,6 +946,7 @@
     const LINK_ULASAN_CADANGAN = 'https://evaluasidiklat.duadimensi.my.id/';
     let linkUlasanMap = {};
     let jadwalUjianMap = {};
+    let targetUjianMap = {};
     let mapelPilihan = [];
     let mapelSelesai = [];
     let sesiAktifMapel = {};
@@ -927,6 +984,33 @@
     function fmtJadwal(ms) {
       return new Date(ms).toLocaleString('id-ID', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
     }
+    function targetUjian(u) { return (u && targetUjianMap[(u.kode_ujian || '').toUpperCase()]) || 'SISWA'; }
+    function isPesertaUmum(p) { return String(p && p.kelas || '').trim().toUpperCase() === 'UMUM'; }
+    function ujianKhusus() { return UJIAN_KHUSUS ? ujianList.find(u => (u.kode_ujian || '').toUpperCase() === UJIAN_KHUSUS) : null; }
+
+    // Sesuaikan label halaman login untuk ujian pengajar / umum
+    function terapkanModeLogin() {
+      const uk = ujianKhusus();
+      const adaUmum = ujianList.some(u => (u.status_ujian || 'AKTIF') === 'AKTIF' && targetUjian(u) === 'UMUM');
+      const modeUmum = uk ? targetUjian(uk) === 'UMUM' : false;
+      document.getElementById('label-input-sekolah').textContent = modeUmum ? 'Unit kerja / instansi' : (uk ? 'Asal sekolah' : 'Asal sekolah / unit');
+      document.getElementById('label-input-kelas').textContent = modeUmum ? 'Kategori' : 'Kelas';
+      document.getElementById('input-nama').placeholder = 'Ketik minimal 2 huruf, lalu pilih nama Anda';
+      if (uk) {
+        document.getElementById('login-judul').textContent = uk.judul_ujian || pengaturan.judul;
+        document.title = uk.judul_ujian || document.title;
+      }
+      document.getElementById('register-siswa-line').style.display = modeUmum ? 'none' : '';
+      const umumLine = document.getElementById('register-umum-line');
+      umumLine.style.display = (modeUmum || (!uk && adaUmum)) ? '' : 'none';
+      if (modeUmum) umumLine.innerHTML = 'Nama Anda belum ada? <a onclick="switchView(\'register-umum\')" class="link-btn">Daftar sebagai peserta</a>';
+      if (UJIAN_KHUSUS && !uk) {
+        const el = document.getElementById('login-pengumuman');
+        el.textContent = `Ujian dengan kode "${UJIAN_KHUSUS}" tidak ditemukan atau sudah tidak aktif. Periksa kembali link yang Anda terima.`;
+        el.style.display = 'block';
+      }
+    }
+
     function labelJadwal(u) {
       const jd = jadwalOf(u), st = statusJadwalUjian(u);
       if (st === 'belum') return { cls: 'belum', text: 'Dibuka ' + fmtJadwal(jd.buka) };
@@ -983,7 +1067,10 @@
           Promise.resolve(sb.rpc('rpc_get_jadwal_ujian')).then(r => r, () => ({ data: null }))
         ]);
         if (error) throw error;
-        if (jadwalRes?.data?.status === 'success') jadwalUjianMap = jadwalRes.data.jadwal || {};
+        if (jadwalRes?.data?.status === 'success') {
+          jadwalUjianMap = jadwalRes.data.jadwal || {};
+          targetUjianMap = jadwalRes.data.target || {};
+        }
         if (data && extraRes?.data?.status === 'success') {
           if (!data.ujianList) data.ujianList = extraRes.data.ujianList || [];
           if (Array.isArray(extraRes.data.mapelUjian) && Array.isArray(data.mapelConfig)) {
@@ -1033,6 +1120,7 @@
         document.getElementById('cek-hasil-link-box').style.display = 'block';
       }
       if (ujianList.length === 0) renderMapelPilihan();
+      terapkanModeLogin();
 
       if (APP_MODE === 'preview') {
         const reqUjian = (new URLSearchParams(window.location.search).get('ujian') || '').toUpperCase();
@@ -1069,6 +1157,7 @@
       if (!p) return '';
       if (p.jenjang) return String(p.jenjang).toUpperCase();
       const k = String(p.kelas || '').trim().toUpperCase();
+      if (k === 'UMUM') return 'UMUM';
       if (['4', '5', '6', 'IV', 'V', 'VI'].includes(k)) return 'SD';
       if (['7', '8', '9', 'VII', 'VIII', 'IX'].includes(k)) return 'SMP';
       if (['10', '11', '12', 'X', 'XI', 'XII'].includes(k)) return 'SMA';
@@ -1085,8 +1174,12 @@
       }
       const jenjang = inferJenjang(selectedParticipant);
       const cabang = selectedParticipant?.cabang || '';
+      const umum = isPesertaUmum(selectedParticipant);
       const eligible = ujianList.filter(u => {
         if (u.status_ujian && u.status_ujian !== 'AKTIF') return false;
+        if (UJIAN_KHUSUS) return (u.kode_ujian || '').toUpperCase() === UJIAN_KHUSUS;
+        if ((targetUjian(u) === 'UMUM') !== umum) return false;
+        if (umum) return true;
         const uJenjang = (u.jenjang || 'SEMUA').toUpperCase();
         if (uJenjang !== 'SEMUA' && jenjang && uJenjang !== jenjang) return false;
         const cabList = Array.isArray(u.cabang_diizinkan) ? u.cabang_diizinkan : ['SEMUA'];
@@ -1099,7 +1192,9 @@
         selectedUjian = null;
         grid.innerHTML = '';
         hint.style.color = 'var(--danger)';
-        hint.textContent = `Belum ada ujian aktif untuk jenjang ${jenjang || '-'}${cabang ? ' cabang ' + cabang : ''}.`;
+        hint.textContent = UJIAN_KHUSUS
+          ? 'Ujian dari link ini tidak tersedia atau sudah tidak aktif.'
+          : (umum ? 'Belum ada ujian aktif untuk peserta umum.' : `Belum ada ujian aktif untuk jenjang ${jenjang || '-'}${cabang ? ' cabang ' + cabang : ''}.`);
         document.getElementById('group-mapel-pilihan').style.display = 'none';
         return;
       }
@@ -1116,7 +1211,7 @@
       hint.style.color = bisaDipilih.length ? 'var(--muted)' : 'var(--danger)';
       hint.textContent = !bisaDipilih.length
         ? 'Semua ujian untuk Anda sudah ditutup.'
-        : (eligible.length === 1 ? `Ujian dipilih otomatis untuk jenjang ${jenjang || 'Anda'}.` : 'Pilih salah satu ujian di atas.');
+        : (eligible.length === 1 ? (umum || UJIAN_KHUSUS ? 'Ujian dipilih otomatis.' : `Ujian dipilih otomatis untuk jenjang ${jenjang || 'Anda'}.`) : 'Pilih salah satu ujian di atas.');
       grid.innerHTML = eligible.map(u => {
         const sel = selectedUjian && selectedUjian.kode_ujian === u.kode_ujian;
         const lj = labelJadwal(u);
@@ -1126,7 +1221,7 @@
             <span class="peminatan-check">${sel ? '✓' : ''}</span>
             <span class="peminatan-title">${u.judul_ujian}</span>
           </div>
-          <div class="peminatan-members">${u.jenis_ujian || 'TKA'} · Jenjang ${u.jenjang || 'SEMUA'}</div>
+          <div class="peminatan-members">${targetUjian(u) === 'UMUM' ? 'Untuk pengajar / peserta umum' : `${u.jenis_ujian || 'TKA'} · Jenjang ${u.jenjang || 'SEMUA'}`}</div>
           ${lj ? `<span class="jadwal-chip ${lj.cls}">${lj.text}</span>` : ''}
         </button>`;
       }).join('');
@@ -1298,7 +1393,7 @@
       matches.forEach(p => {
         const div = document.createElement('div');
         div.className = 'autocomplete-item';
-        div.innerHTML = `<strong>${p.nama}</strong><span>${p.sekolah} • Kelas ${p.kelas}</span>`;
+        div.innerHTML = `<strong>${p.nama}</strong><span>${p.sekolah} • ${isPesertaUmum(p) ? 'Peserta umum' : 'Kelas ' + p.kelas}</span>`;
         div.onclick = () => {
           document.getElementById('input-nama').value = p.nama;
           document.getElementById('input-sekolah').value = p.sekolah;
@@ -1612,6 +1707,56 @@
         btn.innerHTML = oriText;
         btn.disabled = false;
         showToast('Gagal mendaftar: ' + err.message, '❌');
+      }
+    }
+
+    // =========================================================================
+    // DAFTAR PESERTA UMUM / PENGAJAR
+    // =========================================================================
+    async function handleRegisterUmum(e) {
+      e.preventDefault();
+      const nama = document.getElementById('ru-nama').value.trim().replace(/\s+/g, ' ');
+      const unitVal = document.getElementById('ru-unit').value;
+      const unitLain = document.getElementById('ru-unit-lain').value.trim();
+      const wa = document.getElementById('ru-wa').value.replace(/[^0-9+]/g, '');
+      if (nama.length < 3) { showToast('Nama minimal 3 huruf.', 'warning'); return; }
+      if (!unitVal || (unitVal === 'LAINNYA' && !unitLain)) { showToast('Pilih unit kerja atau isi nama instansi.', 'warning'); return; }
+      if (wa.replace(/\D/g, '').length < 9) { showToast('Nomor WhatsApp belum benar.', 'warning'); return; }
+
+      const unitLabel = unitVal === 'LAINNYA' ? unitLain : (unitVal === 'Pusat' ? 'DD Pusat' : 'DD ' + unitVal);
+      const sudahAda = participants.find(p => (p.nama || '').toLowerCase() === nama.toLowerCase() && (p.sekolah || '').toLowerCase() === unitLabel.toLowerCase());
+      const isiLogin = (p) => {
+        selectedParticipant = p;
+        document.getElementById('input-nama').value = p.nama;
+        document.getElementById('input-sekolah').value = p.sekolah;
+        document.getElementById('input-kelas').value = p.kelas;
+        document.getElementById('input-wa').value = p.wa;
+        updateEligibleUjian();
+        switchView('login');
+      };
+      if (sudahAda) { showToast('Anda sudah terdaftar. Silakan klik Masuk.', 'info'); isiLogin(sudahAda); return; }
+
+      const btn = document.getElementById('btn-register-umum');
+      const ori = btn.innerHTML; btn.innerHTML = 'Menyimpan...'; btn.disabled = true;
+      const formData = {
+        cabang: unitVal === 'LAINNYA' ? 'Lainnya' : unitVal,
+        nama: nama,
+        sekolah: unitLabel,
+        jenjang: 'UMUM',
+        kelas: 'UMUM',
+        wa: wa
+      };
+      try {
+        const { data: res, error } = await sb.rpc('rpc_register_participant', { p_form: formData });
+        btn.innerHTML = ori; btn.disabled = false;
+        if (error) throw error;
+        if (res && res.status === 'error') { showToast(res.message, 'warning'); return; }
+        participants.push(formData);
+        showToast('Pendaftaran berhasil! Silakan klik Masuk.', 'success');
+        isiLogin(formData);
+      } catch (err) {
+        btn.innerHTML = ori; btn.disabled = false;
+        showToast('Gagal mendaftar: ' + err.message, 'error');
       }
     }
 
