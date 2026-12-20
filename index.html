@@ -994,8 +994,11 @@
       jumlahPilihan: 2, batasPindahTab: 0, acakSoal: false, tampilkanNilai: false,
       tampilkanPembahasan: false, durasiSkd: 100, skalaUtbk: 1000, hasilDibuka: false,
       modeKirim: 'PER_MAPEL',
-      linkUlasan: 'https://script.google.com/macros/s/AKfycbzSGbl3_3fFZ7CKwy_dqqTADCK4hCB2HEztlliNHd69C3cRF0KJK80rC3WDleptuu5i/exec'
+      linkUlasan: ''
     };
+    // Link ulasan diatur dari dashboard admin (tabel link_ulasan di Supabase)
+    const LINK_ULASAN_CADANGAN = 'https://evaluasidiklat.duadimensi.my.id/';
+    let linkUlasanMap = {};
     let mapelPilihan = [];
     let mapelSelesai = [];
     let sesiAktifMapel = {};
@@ -1105,7 +1108,7 @@
       document.getElementById('login-lembaga').textContent = pengaturan.lembaga || '';
       document.getElementById('hasil-lembaga').textContent = pengaturan.lembaga || '';
       document.getElementById('header-brand-sub').textContent = pengaturan.lembaga || 'Klinik Edukasi Dua Dimensi';
-      if (pengaturan.linkUlasan) document.getElementById('btn-ulasan').href = pengaturan.linkUlasan;
+      muatLinkUlasan();
       if (pengaturan.pengumuman) {
         const el = document.getElementById('login-pengumuman');
         el.textContent = pengaturan.pengumuman;
@@ -1499,7 +1502,26 @@
     let sekolahDipilih = null;
     let sekolahSedangDimuat = false;
 
+    // =========================================================================
+    // LINK ULASAN (per ujian → default global → cadangan)
+    // =========================================================================
+    async function muatLinkUlasan() {
+      try {
+        const { data: res, error } = await sb.rpc('rpc_get_link_ulasan');
+        if (!error && res && res.status === 'success') linkUlasanMap = res.links || {};
+      } catch (_) {}
+      terapkanLinkUlasan();
+    }
+
+    function terapkanLinkUlasan() {
+      const kode = (selectedUjian && selectedUjian.kode_ujian || biodata.ujianId || '').toUpperCase();
+      const url = (kode && linkUlasanMap[kode]) || linkUlasanMap.GLOBAL || pengaturan.linkUlasan || LINK_ULASAN_CADANGAN;
+      const btn = document.getElementById('btn-ulasan');
+      if (btn && /^https?:\/\//i.test(url)) btn.href = url;
+    }
+
     function switchView(viewName) {
+      if (viewName === 'result') terapkanLinkUlasan();
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       document.getElementById('view-' + viewName).classList.add('active');
       if (viewName !== 'quiz') setExamHeaderMode(false);
