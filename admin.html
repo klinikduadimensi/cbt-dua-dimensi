@@ -405,6 +405,7 @@
                   <th class="p-3">Jenjang</th>
                   <th class="p-3">Cabang Peserta</th>
                   <th class="p-3">Status</th>
+                  <th class="p-3">Link Ulasan</th>
                   <th class="p-3 text-right">Aksi</th>
                 </tr>
               </thead>
@@ -552,6 +553,11 @@
             <div>
               <label class="block font-semibold text-xs text-slate-600 mb-1">Password Admin Baru</label>
               <input type="text" id="set-ADMIN_PASSWORD" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono">
+            </div>
+            <div class="md:col-span-2">
+              <label class="block font-semibold text-xs text-slate-600 mb-1">Link Ulasan Default</label>
+              <input type="url" id="set-LINK_ULASAN_GLOBAL" placeholder="https://evaluasidiklat.duadimensi.my.id/" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono">
+              <p class="text-[11px] text-slate-500 mt-1">Dipakai semua ujian yang tidak punya link ulasan sendiri.</p>
             </div>
             <div class="md:col-span-2">
               <label class="block font-semibold text-xs text-slate-600 mb-1">Pengumuman di Halaman Login (Opsional)</label>
@@ -737,6 +743,11 @@
           <label class="block font-semibold mb-1">URL JSON Soal Eksternal <span class="text-slate-400 font-normal">(Opsional — hemat beban Free Tier)</span></label>
           <input type="text" id="u-json-url" placeholder="https://.../soal-DD.851.G.json atau ./soal/DD.851.G.json" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono">
           <p class="text-[11px] text-slate-500 mt-1">Jika diisi, siswa memuat soal dari URL statis ini (tanpa membebani database). Gunakan tombol <b>Export JSON</b> di tabel ujian untuk membuat filenya.</p>
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">Link Ulasan Setelah Ujian <span class="text-slate-400 font-normal">(Opsional)</span></label>
+          <input type="url" id="u-link-ulasan" placeholder="https://evaluasidiklat.duadimensi.my.id/" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono">
+          <p class="text-[11px] text-slate-500 mt-1">Dipakai tombol <b>Berikan Ulasan</b> di akhir ujian ini. Kosongkan untuk memakai link ulasan default (Pengaturan Global).</p>
         </div>
         <div>
           <label class="block font-semibold mb-1">Pengumuman Khusus Ujian (Opsional)</label>
@@ -1122,6 +1133,7 @@
     ];
 
     let adminPassword = sessionStorage.getItem('cbt_admin_pass') || '';
+    let linkUlasanMap = {};
     let dashData = { umum: {}, ujian: [], paket: [], mapel: [], soal: [], pendaftar: [], sesi: [], hasil: [], uraian: [], proktor: [], serverNow: Date.now() };
     let serverOffset = 0;
 
@@ -1262,6 +1274,7 @@
         renderUraianList();
         renderPendaftarTable();
         renderProktorTable();
+        await muatLinkUlasanAdmin();
         renderUjianTable();
         fillPengaturanForm();
         if (notify) showToast('Data diperbarui', 'success');
@@ -2378,7 +2391,7 @@
       if (!tbody) return;
       const rows = dashData.ujian || [];
       if (!rows.length) {
-        tbody.innerHTML = '<tr><td colspan="6" class="p-6 text-center text-slate-400">Belum ada ruang ujian khusus. Sistem memakai Pengaturan Global di bawah.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" class="p-6 text-center text-slate-400">Belum ada ruang ujian khusus. Sistem memakai Pengaturan Global di bawah.</td></tr>';
         return;
       }
       tbody.innerHTML = rows.map(u => {
@@ -2398,6 +2411,7 @@
           <td class="p-3"><span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 font-bold">${u.jenjang || 'SEMUA'}</span></td>
           <td class="p-3 max-w-xs">${cabLabel}</td>
           <td class="p-3">${stBadge}</td>
+          <td class="p-3 max-w-[220px]">${linkUlasanCell(u.kode_ujian)}</td>
           <td class="p-3 text-right whitespace-nowrap space-x-1">
             <button type="button" onclick="openQuizWorkspace('${u.kode_ujian}')" class="px-2.5 py-1 rounded bg-blue-600 text-white hover:bg-blue-700 font-semibold">Kelola Soal</button>
             <button type="button" onclick="simulasiUjian('${u.kode_ujian}')" class="px-2 py-1 rounded bg-amber-50 text-amber-700 hover:bg-amber-100 font-semibold" title="Uji coba sebagai siswa demo">Simulasi</button>
@@ -2616,6 +2630,7 @@
       document.getElementById('u-bahas').value = u?.tampilkan_pembahasan ? 'YA' : 'TIDAK';
       document.getElementById('u-json-url').value = u ? (u.json_soal_url || '') : '';
       document.getElementById('u-pengumuman').value = u ? (u.pengumuman || '') : '';
+      document.getElementById('u-link-ulasan').value = u ? (linkUlasanMap[(u.kode_ujian || '').toUpperCase()] || '') : '';
 
       const relatedMapels = u
         ? (dashData.mapel || []).filter(m => (m.ujian_id || 'UMUM').toUpperCase() === (u.kode_ujian || '').toUpperCase())
@@ -2666,10 +2681,19 @@
         cabang_diizinkan: selectedCabang,
         pengumuman: document.getElementById('u-pengumuman').value.trim()
       };
+      const linkUlasan = document.getElementById('u-link-ulasan').value.trim();
+      if (linkUlasan && !/^https?:\/\//i.test(linkUlasan)) {
+        showToast('Link ulasan harus diawali http:// atau https://', 'warning');
+        return;
+      }
       const { data: res, error } = await sb.rpc('rpc_admin_upsert_ujian', { p_password: adminPassword, p_data: payload });
       if (error || res?.status !== 'success') {
         showToast(error?.message || res?.message || 'Gagal menyimpan ujian (pastikan SQL migrasi sudah dijalankan)', 'error');
         return;
+      }
+      if (linkUlasan !== (linkUlasanMap[kodeUjian] || '')) {
+        const okLink = await simpanLinkUlasan(kodeUjian, linkUlasan);
+        if (!okLink) return;
       }
 
       if (document.getElementById('u-mode').value === 'TUNGGAL') {
@@ -2727,6 +2751,38 @@
       loadDashboard(false);
     }
 
+    // 8b. LINK ULASAN (tabel link_ulasan)
+    async function muatLinkUlasanAdmin() {
+      try {
+        const { data: res, error } = await sb.rpc('rpc_get_link_ulasan');
+        if (!error && res && res.status === 'success') linkUlasanMap = res.links || {};
+      } catch (_) {}
+    }
+
+    async function simpanLinkUlasan(kode, url) {
+      try {
+        const { data: res, error } = await sb.rpc('rpc_admin_set_link_ulasan', { p_password: adminPassword, p_kode: kode, p_url: url });
+        if (error) throw error;
+        if (res?.status !== 'success') throw new Error(res?.message || 'Gagal menyimpan link ulasan');
+        if (url) linkUlasanMap[kode] = url; else delete linkUlasanMap[kode];
+        return true;
+      } catch (err) {
+        showToast('Link ulasan gagal disimpan: ' + err.message + ' (sudah jalankan SQL link_ulasan?)', 'error');
+        return false;
+      }
+    }
+
+    function linkUlasanCell(kodeUjian) {
+      const kode = (kodeUjian || '').toUpperCase();
+      const own = linkUlasanMap[kode];
+      const url = own || linkUlasanMap.GLOBAL || '';
+      if (!url) return '<span class="text-slate-400">— belum diatur</span>';
+      const safe = url.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+      const label = url.replace(/^https?:\/\//i, '').replace(/\/$/, '');
+      return `<a href="${safe}" target="_blank" rel="noopener" class="block truncate font-mono text-blue-700 hover:underline" title="${safe}">${label.replace(/</g, '&lt;')}</a>`
+        + (own ? '' : '<span class="text-[10px] text-slate-400">default global</span>');
+    }
+
     // 8. PENGATURAN UMUM
     function fillPengaturanForm() {
       const u = dashData.umum || {};
@@ -2734,10 +2790,21 @@
         const el = document.getElementById('set-' + k);
         if (el && u[k] !== undefined) el.value = u[k];
       });
+      const g = document.getElementById('set-LINK_ULASAN_GLOBAL');
+      if (g) g.value = linkUlasanMap.GLOBAL || '';
     }
 
     async function savePengaturanUmum(e) {
       e.preventDefault();
+      const linkGlobal = (document.getElementById('set-LINK_ULASAN_GLOBAL')?.value || '').trim();
+      if (linkGlobal && !/^https?:\/\//i.test(linkGlobal)) {
+        showToast('Link ulasan default harus diawali http:// atau https://', 'warning');
+        return;
+      }
+      if (linkGlobal !== (linkUlasanMap.GLOBAL || '')) {
+        const okLink = await simpanLinkUlasan('GLOBAL', linkGlobal);
+        if (!okLink) return;
+      }
       const payload = {};
       ['JUDUL_UJIAN', 'NAMA_LEMBAGA', 'JENIS_UJIAN', 'STATUS_UJIAN', 'PENDAFTARAN', 'TAMPILKAN_NILAI', 'TAMPILKAN_PEMBAHASAN', 'HASIL_DIBUKA', 'ACAK_SOAL', 'BATAS_PINDAH_TAB', 'JUMLAH_PILIHAN', 'ADMIN_PASSWORD', 'PENGUMUMAN'].forEach(k => {
         const el = document.getElementById('set-' + k);
