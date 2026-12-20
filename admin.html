@@ -131,6 +131,7 @@
         <button type="button" onclick="switchTab('proktor')" data-tab="proktor" class="tab-btn px-4 py-2 rounded-xl border border-slate-200 bg-white text-sm font-semibold whitespace-nowrap">Proktor Cabang</button>
         <button type="button" onclick="switchTab('pengaturan')" data-tab="pengaturan" class="tab-btn px-4 py-2 rounded-xl border border-slate-200 bg-white text-sm font-semibold whitespace-nowrap">Pengaturan Ujian</button>
         <button type="button" onclick="switchTab('kalender')" data-tab="kalender" class="tab-btn px-4 py-2 rounded-xl border border-slate-200 bg-white text-sm font-semibold whitespace-nowrap">Kalender Ujian</button>
+        <button type="button" onclick="switchTab('panduan')" data-tab="panduan" class="tab-btn px-4 py-2 rounded-xl border border-slate-200 bg-white text-sm font-semibold whitespace-nowrap">Panduan</button>
       </div>
 
       <!-- TAB 1: MONITORING SESI -->
@@ -420,6 +421,118 @@
         </div>
       </section>
 
+      <!-- TAB 10: PANDUAN OPERATOR -->
+      <section id="tab-panduan" class="tab-panel hidden space-y-4">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <h2 class="text-lg font-bold text-slate-900">Panduan Operator CBT</h2>
+          <p class="text-sm text-slate-500 mt-1">Baca sekali sebelum mengelola ujian. Klik tiap bagian untuk membuka.</p>
+
+          <ol class="mt-5 grid grid-cols-2 md:grid-cols-6 gap-2 text-xs">
+            <li class="p-3 rounded-xl bg-blue-50 border border-blue-100"><b class="block text-blue-800">1. Buat ujian</b>Pengaturan Ujian</li>
+            <li class="p-3 rounded-xl bg-blue-50 border border-blue-100"><b class="block text-blue-800">2. Isi soal</b>Kelola Soal</li>
+            <li class="p-3 rounded-xl bg-blue-50 border border-blue-100"><b class="block text-blue-800">3. Uji coba</b>Simulasi</li>
+            <li class="p-3 rounded-xl bg-blue-50 border border-blue-100"><b class="block text-blue-800">4. Bagikan</b>Salin Link</li>
+            <li class="p-3 rounded-xl bg-blue-50 border border-blue-100"><b class="block text-blue-800">5. Pantau</b>Monitoring Sesi</li>
+            <li class="p-3 rounded-xl bg-blue-50 border border-blue-100"><b class="block text-blue-800">6. Nilai</b>Koreksi &amp; Rekap</li>
+          </ol>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm divide-y divide-slate-100 text-sm text-slate-700">
+          <details class="p-5" open>
+            <summary class="font-bold text-slate-900 cursor-pointer">1. Membuat ujian</summary>
+            <ol class="list-decimal pl-5 mt-3 space-y-1.5">
+              <li>Buka tab <b>Pengaturan Ujian</b> → <b>+ Buat Ujian Baru</b>.</li>
+              <li>Pilih template di bagian atas. Untuk post test pengajar atau acara, pilih <b>Post Test Pengajar / Acara</b>.</li>
+              <li>Isi <b>Kode Ujian</b> (tanpa spasi, misal <code>POST-DIKLAT-DES26</code>) dan <b>Judul</b> yang akan dilihat peserta.</li>
+              <li><b>Ujian ini untuk</b>: pilih <i>Siswa</i> untuk tryout (dibatasi jenjang), atau <i>Pengajar / peserta umum</i> untuk post test dan acara.</li>
+              <li>Isi <b>jadwal buka dan tutup</b>. Sebelum jadwal buka peserta melihat hitung mundur; setelah jadwal tutup peserta tidak bisa memulai.</li>
+              <li>Untuk ujian satu mapel, isi <b>durasi</b> dan <b>jumlah soal</b>. Untuk ujian beberapa mapel, pilih <i>Beberapa mapel / subtes</i>, simpan, lalu tambah subtes lewat <b>Kelola Soal → + Tambah Subtes</b>.</li>
+              <li>Klik <b>Simpan Ujian</b>. Jadwal semua ujian bisa dilihat di tab <b>Kalender Ujian</b>.</li>
+            </ol>
+          </details>
+
+          <details class="p-5">
+            <summary class="font-bold text-slate-900 cursor-pointer">2. Mengisi soal</summary>
+            <ol class="list-decimal pl-5 mt-3 space-y-1.5">
+              <li>Di tabel ujian, klik <b>Kelola Soal</b>. Soal yang ditambah dari sini otomatis masuk ke ujian tersebut.</li>
+              <li><b>+ Tambah Soal</b> untuk satu per satu, atau <b>Import Excel / Word</b> untuk banyak soal sekaligus. Ikuti format pada jendela import.</li>
+              <li>Tipe soal:
+                <ul class="list-disc pl-5 mt-1 space-y-1">
+                  <li><b>PG</b> — satu jawaban benar.</li>
+                  <li><b>PG Kompleks (MCMA)</b> — lebih dari satu jawaban benar. Nilai hanya diberikan bila semua pilihan tepat.</li>
+                  <li><b>Benar/Salah</b> — tiap pernyataan dijawab Benar atau Salah. Nilai hanya diberikan bila semua pernyataan tepat.</li>
+                  <li><b>Isian</b> — jawaban singkat (angka/kata).</li>
+                  <li><b>Uraian</b> — dikoreksi manual di tab <b>Koreksi Uraian</b>.</li>
+                </ul>
+              </li>
+              <li>Rumus matematika ditulis di antara tanda dolar, contoh <code>$x^2 + 3x$</code>. Gambar bisa diunggah dari editor soal.</li>
+              <li>Pastikan <b>jumlah soal</b> di pengaturan ujian sama dengan jumlah soal yang diisi.</li>
+            </ol>
+          </details>
+
+          <details class="p-5">
+            <summary class="font-bold text-slate-900 cursor-pointer">3. Uji coba sebelum hari H</summary>
+            <ol class="list-decimal pl-5 mt-3 space-y-1.5">
+              <li>Klik <b>Simulasi</b> di tabel ujian. Kerjakan beberapa soal seperti peserta; jawaban simulasi tidak tersimpan.</li>
+              <li>Periksa: teks dan gambar tampil, rumus terbaca, kunci benar, durasi sesuai.</li>
+              <li>Coba buka dari HP, karena kebanyakan peserta memakai HP.</li>
+            </ol>
+          </details>
+
+          <details class="p-5">
+            <summary class="font-bold text-slate-900 cursor-pointer">4. Peserta &amp; link ujian</summary>
+            <ul class="list-disc pl-5 mt-3 space-y-1.5">
+              <li><b>Siswa</b> mendaftar sendiri lewat <i>Daftar akun baru</i> di halaman login, atau ditambahkan di tab <b>Pendaftar</b>.</li>
+              <li><b>Pengajar / peserta umum</b>: klik <b>Salin Link</b> pada ujian, bagikan ke grup WhatsApp. Peserta yang belum terdaftar memilih <i>Daftar sebagai peserta umum</i> (cukup nama, unit, dan nomor WA).</li>
+              <li>Menambah pengajar dari admin: tab <b>Pendaftar</b> → isi <i>Asal Sekolah</i> dengan unit (misal <code>DD Tamansiswa</code>) dan <i>Kelas</i> dengan <code>UMUM</code>.</li>
+              <li>Link khusus hanya menampilkan satu ujian itu, jadi peserta tidak salah pilih.</li>
+            </ul>
+          </details>
+
+          <details class="p-5">
+            <summary class="font-bold text-slate-900 cursor-pointer">5. Hari H — checklist</summary>
+            <ul class="mt-3 space-y-1.5">
+              <li>☐ H-1: buka dashboard Supabase supaya proyek tidak sedang <i>pause</i> (proyek gratis berhenti setelah 7 hari tidak dipakai).</li>
+              <li>☐ Status ujian <b>AKTIF</b> dan jadwal buka–tutup sudah benar di Kalender.</li>
+              <li>☐ Ujian lain yang tidak dipakai di-<b>NONAKTIF</b>-kan.</li>
+              <li>☐ Link ujian sudah dibagikan dan dicoba dari HP.</li>
+              <li>☐ Pantau tab <b>Monitoring Sesi</b>: siapa yang sedang mengerjakan dan siapa yang sudah selesai.</li>
+              <li>☐ Peserta terputus? Minta login ulang dengan nama yang sama — jawaban dan sisa waktu dipulihkan otomatis.</li>
+              <li>☐ Perlu tambah waktu atau reset sesi? Lakukan dari Monitoring Sesi atau Portal Proktor.</li>
+            </ul>
+          </details>
+
+          <details class="p-5">
+            <summary class="font-bold text-slate-900 cursor-pointer">6. Setelah ujian: nilai</summary>
+            <ol class="list-decimal pl-5 mt-3 space-y-1.5">
+              <li>Bila ada soal uraian, nilai di tab <b>Koreksi Uraian</b>.</li>
+              <li>Lihat hasil di tab <b>Rekap Nilai</b> dan simpan salinannya (unduh/ekspor) — proyek Supabase gratis tidak punya backup otomatis.</li>
+              <li>UTBK/SNBT: data jawaban diolah IRT di luar sistem, lalu skornya dimasukkan kembali.</li>
+              <li>Ubah status ujian menjadi <b>NONAKTIF</b> bila sudah selesai.</li>
+            </ol>
+          </details>
+
+          <details class="p-5">
+            <summary class="font-bold text-slate-900 cursor-pointer">Masalah yang sering terjadi</summary>
+            <dl class="mt-3 space-y-3">
+              <div><dt class="font-semibold">Nama peserta tidak muncul saat login</dt><dd class="text-slate-600">Peserta belum terdaftar. Minta daftar dulu, atau tambahkan di tab Pendaftar. Ketik minimal 2 huruf nama.</dd></div>
+              <div><dt class="font-semibold">Ujian tidak muncul di halaman peserta</dt><dd class="text-slate-600">Cek: status AKTIF, jadwal sudah dibuka, jenjang cocok (siswa), target peserta benar (siswa/umum), dan cabang diizinkan.</dd></div>
+              <div><dt class="font-semibold">Peserta melihat "Ujian belum dibuka"</dt><dd class="text-slate-600">Jadwal buka belum tiba. Biarkan halaman terbuka; ujian mulai otomatis.</dd></div>
+              <div><dt class="font-semibold">Soal tidak muncul ("Belum ada soal pada paket aktif")</dt><dd class="text-slate-600">Nama mapel pada soal berbeda dengan nama mapel ujian, atau paket soal berbeda. Buka Kelola Soal dan samakan.</dd></div>
+            </dl>
+          </details>
+
+          <details class="p-5">
+            <summary class="font-bold text-slate-900 cursor-pointer">Keamanan</summary>
+            <ul class="list-disc pl-5 mt-3 space-y-1.5">
+              <li>Jangan bagikan password admin lewat chat grup. Operator cabang cukup memakai Portal Proktor.</li>
+              <li>Selalu klik <b>Keluar</b> setelah memakai komputer bersama.</li>
+              <li>Ganti password admin bila ada operator yang berhenti.</li>
+            </ul>
+          </details>
+        </div>
+      </section>
+
       <!-- TAB 8: PENGATURAN UJIAN (MULTI-UJIAN + GLOBAL) -->
       <section id="tab-pengaturan" class="tab-panel hidden space-y-6">
         <div id="ujian-list-card" class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
@@ -681,112 +794,86 @@
   <div id="modal-ujian" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center p-4 z-50">
     <div class="bg-white w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl p-6 space-y-4">
       <h3 class="text-lg font-bold" id="modal-ujian-title">Buat Ujian Baru</h3>
-      <form onsubmit="submitUjianForm(event)" class="space-y-3 text-xs">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block font-semibold mb-1">Kode Ujian *</label>
-            <input type="text" id="u-kode" required placeholder="TKA-SD-2026" class="w-full px-3 py-2 rounded-lg border border-slate-300 uppercase font-mono">
-          </div>
-          <div>
-            <label class="block font-semibold mb-1">Judul Ujian *</label>
-            <input type="text" id="u-judul" required placeholder="Tryout TKA SD" class="w-full px-3 py-2 rounded-lg border border-slate-300">
-          </div>
-          <div>
-            <label class="block font-semibold mb-1">Jenis Ujian *</label>
-            <select id="u-jenis" class="w-full px-3 py-2 rounded-lg border border-slate-300">
-              <option value="TKA">TKA (Wajib + Mapel Pilihan)</option>
-              <option value="UTBK">UTBK / SNBT</option>
-              <option value="SKD">SKD CPNS / Kedinasan</option>
-            </select>
-          </div>
-          <div>
-            <label class="block font-semibold mb-1">Jenjang Peserta *</label>
-            <select id="u-jenjang" class="w-full px-3 py-2 rounded-lg border border-slate-300">
-              <option value="SD">SD (Kelas 4–6)</option>
-              <option value="SMP">SMP (Kelas 7–9)</option>
-              <option value="SMA">SMA (Kelas 10–12)</option>
-              <option value="SEMUA">SEMUA JENJANG</option>
-            </select>
-          </div>
-          <div>
-            <label class="block font-semibold mb-1">Status Ujian</label>
-            <select id="u-status" class="w-full px-3 py-2 rounded-lg border border-slate-300">
-              <option value="AKTIF">AKTIF</option>
-              <option value="NONAKTIF">NONAKTIF</option>
-            </select>
-          </div>
-          <div>
-            <label class="block font-semibold mb-1">Jumlah Mapel Pilihan (TKA)</label>
-            <input type="number" id="u-pilihan" min="0" value="2" class="w-full px-3 py-2 rounded-lg border border-slate-300">
-          </div>
-          <div>
-            <label class="block font-semibold mb-1">Batas Pindah Tab (0 = Bebas)</label>
-            <input type="number" id="u-tab" min="0" value="0" class="w-full px-3 py-2 rounded-lg border border-slate-300">
-          </div>
-          <div>
-            <label class="block font-semibold mb-1">Acak Urutan Soal?</label>
-            <select id="u-acak" class="w-full px-3 py-2 rounded-lg border border-slate-300">
-              <option value="TIDAK">TIDAK</option>
-              <option value="YA">YA</option>
-            </select>
-          </div>
-          <div>
-            <label class="block font-semibold mb-1">Tampilkan Nilai Langsung?</label>
-            <select id="u-nilai" class="w-full px-3 py-2 rounded-lg border border-slate-300">
-              <option value="TIDAK">TIDAK</option>
-              <option value="YA">YA</option>
-            </select>
-          </div>
-          <div>
-            <label class="block font-semibold mb-1">Tampilkan Pembahasan?</label>
-            <select id="u-bahas" class="w-full px-3 py-2 rounded-lg border border-slate-300">
-              <option value="TIDAK">TIDAK</option>
-              <option value="YA">YA</option>
-            </select>
+      <form onsubmit="submitUjianForm(event)" class="space-y-4 text-xs">
+        <!-- PRESET -->
+        <div id="u-preset-box" class="rounded-xl border border-slate-200 bg-slate-50 p-3">
+          <div class="font-semibold text-slate-700 mb-2">Mulai cepat dari template</div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="terapkanPresetUjian('POSTTEST')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-blue-400 font-semibold">Post Test Pengajar / Acara</button>
+            <button type="button" onclick="terapkanPresetUjian('TKA')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-blue-400 font-semibold">Tryout TKA Siswa</button>
+            <button type="button" onclick="terapkanPresetUjian('UTBK')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-blue-400 font-semibold">Tryout SNBT</button>
+            <button type="button" onclick="terapkanPresetUjian('SKD')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-blue-400 font-semibold">Tryout SKD</button>
           </div>
         </div>
-        <div>
-          <div class="flex items-center justify-between mb-1.5">
-            <label class="font-semibold">Cabang yang Diizinkan Ikut</label>
-            <label class="inline-flex items-center gap-1.5 cursor-pointer font-semibold text-blue-700">
-              <input type="checkbox" id="u-cabang-all" onchange="toggleAllUjianCabang(this.checked)" checked class="rounded">
-              <span>Semua Cabang</span>
-            </label>
+
+        <!-- 1. INFO DASAR -->
+        <section class="space-y-3">
+          <h4 class="text-[11px] font-bold uppercase tracking-wider text-blue-700">1 · Info dasar</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold mb-1">Kode Ujian *</label>
+              <input type="text" id="u-kode" required placeholder="POST-DIKLAT-DES26" class="w-full px-3 py-2 rounded-lg border border-slate-300 uppercase font-mono">
+              <p class="text-[11px] text-slate-500 mt-1">Tanpa spasi. Dipakai di link khusus ujian.</p>
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">Judul Ujian *</label>
+              <input type="text" id="u-judul" required placeholder="Post Test Diklat Matrikulasi" class="w-full px-3 py-2 rounded-lg border border-slate-300">
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">Jenis Penilaian *</label>
+              <select id="u-jenis" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
+                <option value="TKA">Standar — nilai = benar ÷ jumlah soal × 100</option>
+                <option value="UTBK">UTBK / SNBT (skala 1000, IRT)</option>
+                <option value="SKD">SKD CPNS / Kedinasan (TWK, TIU, TKP)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">Status</label>
+              <select id="u-status" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
+                <option value="AKTIF">AKTIF</option>
+                <option value="NONAKTIF">NONAKTIF (ditutup total)</option>
+              </select>
+            </div>
           </div>
-          <div id="u-cabang-list" class="grid grid-cols-2 sm:grid-cols-4 gap-2 p-3 rounded-xl border border-slate-200 bg-slate-50"></div>
-        </div>
-        <div>
-          <label class="block font-semibold mb-1">Mode Subtes / Mapel</label>
-          <select id="u-mode" onchange="toggleUjianMode()" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white font-semibold text-blue-700">
-            <option value="TUNGGAL">Tanpa Subtes (Langsung 1 Mapel — isi waktu di sini)</option>
-            <option value="SUBTES">Dengan Subtes (Multi-Mapel — diatur di tabel Mapel)</option>
-          </select>
-        </div>
-        <div id="u-single-box" class="grid grid-cols-2 sm:grid-cols-4 gap-3 p-3 rounded-xl border border-blue-200 bg-blue-50/50">
-          <div class="col-span-2 sm:col-span-4">
-            <label class="block font-semibold mb-1 text-blue-900">Nama Mapel (otomatis jika kosong)</label>
-            <input type="text" id="u-mapel-nama" placeholder="Misal: BAHASA INDONESIA (otomatis pakai Judul Ujian)" class="w-full px-3 py-2 rounded-lg border border-blue-200 bg-white">
+        </section>
+
+        <!-- 2. PESERTA -->
+        <section class="space-y-3 pt-3 border-t border-slate-100">
+          <h4 class="text-[11px] font-bold uppercase tracking-wider text-blue-700">2 · Peserta</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold mb-1">Ujian ini untuk *</label>
+              <select id="u-target" onchange="toggleTargetUjian()" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
+                <option value="SISWA">Siswa (dibatasi jenjang)</option>
+                <option value="UMUM">Pengajar / peserta umum (tanpa jenjang)</option>
+              </select>
+            </div>
+            <div id="u-jenjang-box">
+              <label class="block font-semibold mb-1">Jenjang Siswa *</label>
+              <select id="u-jenjang" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
+                <option value="SD">SD (Kelas 4–6)</option>
+                <option value="SMP">SMP (Kelas 7–9)</option>
+                <option value="SMA">SMA (Kelas 10–12)</option>
+                <option value="SEMUA">SEMUA JENJANG</option>
+              </select>
+            </div>
           </div>
+          <p id="u-target-hint" class="hidden text-[11px] text-slate-600 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">Peserta umum hanya melihat ujian untuk umum, dan siswa tidak melihat ujian ini. Bagikan <b>link khusus</b> ujian (tombol Salin Link di tabel ujian) ke grup peserta.</p>
           <div>
-            <label class="block font-semibold mb-1 text-blue-900">Durasi (Menit)</label>
-            <input type="number" id="u-mapel-durasi" min="1" value="60" class="w-full px-3 py-2 rounded-lg border border-blue-200 bg-white">
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="font-semibold">Cabang / unit yang boleh ikut</label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer font-semibold text-blue-700">
+                <input type="checkbox" id="u-cabang-all" onchange="toggleAllUjianCabang(this.checked)" checked class="rounded">
+                <span>Semua</span>
+              </label>
+            </div>
+            <div id="u-cabang-list" class="grid grid-cols-2 sm:grid-cols-4 gap-2 p-3 rounded-xl border border-slate-200 bg-slate-50"></div>
           </div>
-          <div>
-            <label class="block font-semibold mb-1 text-blue-900">Jumlah Soal</label>
-            <input type="number" id="u-mapel-jml" min="1" value="30" class="w-full px-3 py-2 rounded-lg border border-blue-200 bg-white">
-          </div>
-          <div class="col-span-2">
-            <label class="block font-semibold mb-1 text-blue-900">Paket Soal Aktif</label>
-            <input type="text" id="u-mapel-paket" list="list-paket-opts" placeholder="Kosong = ikut Kode Ujian" class="w-full px-3 py-2 rounded-lg border border-blue-200 bg-white uppercase">
-          </div>
-        </div>
-        <div>
-          <label class="block font-semibold mb-1">URL JSON Soal Eksternal <span class="text-slate-400 font-normal">(Opsional — hemat beban Free Tier)</span></label>
-          <input type="text" id="u-json-url" placeholder="https://.../soal-DD.851.G.json atau ./soal/DD.851.G.json" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono">
-          <p class="text-[11px] text-slate-500 mt-1">Jika diisi, siswa memuat soal dari URL statis ini (tanpa membebani database). Gunakan tombol <b>Export JSON</b> di tabel ujian untuk membuat filenya.</p>
-        </div>
-        <div class="rounded-xl border border-blue-200 bg-blue-50/60 p-3">
-          <div class="font-semibold mb-2 text-blue-900">Jadwal Ujian <span class="text-blue-700/70 font-normal">(Opsional — kosongkan bila tidak dibatasi)</span></div>
+        </section>
+
+        <!-- 3. WAKTU & SOAL -->
+        <section class="space-y-3 pt-3 border-t border-slate-100">
+          <h4 class="text-[11px] font-bold uppercase tracking-wider text-blue-700">3 · Jadwal &amp; soal</h4>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block font-semibold mb-1">Dibuka mulai</label>
@@ -797,18 +884,95 @@
               <input type="datetime-local" id="u-jadwal-tutup" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
             </div>
           </div>
-          <p class="text-[11px] text-slate-600 mt-2">Sebelum jadwal buka, siswa melihat hitung mundur. Setelah jadwal tutup, siswa tidak bisa memulai ujian. Status harus tetap <b>AKTIF</b>; status NONAKTIF menutup ujian kapan pun.</p>
-        </div>
-        <div>
-          <label class="block font-semibold mb-1">Link Ulasan Setelah Ujian <span class="text-slate-400 font-normal">(Opsional)</span></label>
-          <input type="url" id="u-link-ulasan" placeholder="https://evaluasidiklat.duadimensi.my.id/" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono">
-          <p class="text-[11px] text-slate-500 mt-1">Dipakai tombol <b>Berikan Ulasan</b> di akhir ujian ini. Kosongkan untuk memakai link ulasan default (Pengaturan Global).</p>
-        </div>
-        <div>
-          <label class="block font-semibold mb-1">Pengumuman Khusus Ujian (Opsional)</label>
-          <textarea id="u-pengumuman" rows="2" class="w-full px-3 py-2 rounded-lg border border-slate-300"></textarea>
-        </div>
-        <div class="flex justify-end gap-2 pt-3 border-t">
+          <p class="text-[11px] text-slate-500 -mt-1">Kosongkan bila tidak dibatasi. Sebelum dibuka, peserta melihat hitung mundur; setelah ditutup, peserta tidak bisa memulai.</p>
+          <div>
+            <label class="block font-semibold mb-1">Susunan soal</label>
+            <select id="u-mode" onchange="toggleUjianMode()" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white font-semibold text-blue-700">
+              <option value="TUNGGAL">Satu mapel saja (paling umum, isi durasi di bawah)</option>
+              <option value="SUBTES">Beberapa mapel / subtes (diatur lewat tombol "+ Tambah Subtes")</option>
+            </select>
+          </div>
+          <div id="u-single-box" class="grid grid-cols-2 sm:grid-cols-4 gap-3 p-3 rounded-xl border border-blue-200 bg-blue-50/50">
+            <div class="col-span-2 sm:col-span-4">
+              <label class="block font-semibold mb-1 text-blue-900">Nama mapel <span class="font-normal text-blue-900/60">(kosong = pakai judul ujian)</span></label>
+              <input type="text" id="u-mapel-nama" placeholder="Misal: MATERI DIKLAT" class="w-full px-3 py-2 rounded-lg border border-blue-200 bg-white">
+            </div>
+            <div class="col-span-1 sm:col-span-2">
+              <label class="block font-semibold mb-1 text-blue-900">Durasi (menit)</label>
+              <input type="number" id="u-mapel-durasi" min="1" value="60" class="w-full px-3 py-2 rounded-lg border border-blue-200 bg-white">
+            </div>
+            <div class="col-span-1 sm:col-span-2">
+              <label class="block font-semibold mb-1 text-blue-900">Jumlah soal</label>
+              <input type="number" id="u-mapel-jml" min="1" value="30" class="w-full px-3 py-2 rounded-lg border border-blue-200 bg-white">
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. SETELAH UJIAN -->
+        <section class="space-y-3 pt-3 border-t border-slate-100">
+          <h4 class="text-[11px] font-bold uppercase tracking-wider text-blue-700">4 · Setelah ujian</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold mb-1">Tampilkan nilai langsung?</label>
+              <select id="u-nilai" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
+                <option value="TIDAK">TIDAK</option>
+                <option value="YA">YA</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">Tampilkan kunci &amp; pembahasan?</label>
+              <select id="u-bahas" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
+                <option value="TIDAK">TIDAK</option>
+                <option value="YA">YA</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">Link ulasan <span class="text-slate-400 font-normal">(kosong = pakai link default)</span></label>
+            <input type="url" id="u-link-ulasan" placeholder="https://evaluasidiklat.duadimensi.my.id/" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono">
+          </div>
+        </section>
+
+        <!-- LANJUTAN -->
+        <details class="rounded-xl border border-slate-200 bg-slate-50/60 p-3 group">
+          <summary class="cursor-pointer font-semibold text-slate-700 select-none">Pengaturan lanjutan <span class="font-normal text-slate-500">(boleh dibiarkan)</span></summary>
+          <div class="space-y-3 mt-3">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block font-semibold mb-1">Jumlah mapel pilihan</label>
+                <input type="number" id="u-pilihan" min="0" value="0" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
+                <p class="text-[11px] text-slate-500 mt-1">Khusus TKA dengan mapel pilihan.</p>
+              </div>
+              <div>
+                <label class="block font-semibold mb-1">Batas pindah tab</label>
+                <input type="number" id="u-tab" min="0" value="0" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
+                <p class="text-[11px] text-slate-500 mt-1">0 = tidak dibatasi.</p>
+              </div>
+              <div>
+                <label class="block font-semibold mb-1">Acak urutan soal?</label>
+                <select id="u-acak" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
+                  <option value="TIDAK">TIDAK</option>
+                  <option value="YA">YA</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">Paket soal aktif <span class="text-slate-400 font-normal">(kosong = sama dengan kode ujian)</span></label>
+              <input type="text" id="u-mapel-paket" list="list-paket-opts" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white uppercase">
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">URL JSON soal eksternal <span class="text-slate-400 font-normal">(hemat kuota Supabase)</span></label>
+              <input type="text" id="u-json-url" placeholder="https://ujian.duadimensi.my.id/soal/POST-DIKLAT.json" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono bg-white">
+              <p class="text-[11px] text-slate-500 mt-1">Isi setelah soal final: klik <b>Export JSON</b>, unggah file ke folder <code>soal/</code> di repo GitHub, lalu tempel alamatnya di sini.</p>
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">Pengumuman khusus ujian</label>
+              <textarea id="u-pengumuman" rows="2" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white"></textarea>
+            </div>
+          </div>
+        </details>
+
+<div class="flex justify-end gap-2 pt-3 border-t">
           <button type="button" onclick="closeModal('modal-ujian')" class="px-4 py-2 rounded-lg border border-slate-300">Batal</button>
           <button type="submit" class="px-4 py-2 rounded-lg bg-blue-600 text-white font-semibold">Simpan Ujian</button>
         </div>
@@ -1190,6 +1354,7 @@
     let adminPassword = sessionStorage.getItem('cbt_admin_pass') || '';
     let linkUlasanMap = {};
     let jadwalUjianMap = {};
+    let targetUjianMap = {};
     let kalBulan = new Date(); kalBulan.setDate(1); kalBulan.setHours(0, 0, 0, 0);
     let dashData = { umum: {}, ujian: [], paket: [], mapel: [], soal: [], pendaftar: [], sesi: [], hasil: [], uraian: [], proktor: [], serverNow: Date.now() };
     let serverOffset = 0;
@@ -2466,12 +2631,15 @@
         return `<tr class="hover:bg-slate-50">
           <td class="p-3"><div class="font-bold text-slate-900">${u.judul_ujian}${jsonBadge}</div><div class="font-mono text-slate-500">${u.kode_ujian}</div></td>
           <td class="p-3 font-semibold">${u.jenis_ujian || 'TKA'}</td>
-          <td class="p-3"><span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 font-bold">${u.jenjang || 'SEMUA'}</span></td>
+          <td class="p-3">${targetUjianMap[(u.kode_ujian || '').toUpperCase()] === 'UMUM'
+            ? '<span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800 font-bold">UMUM / PENGAJAR</span>'
+            : `<span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 font-bold">${u.jenjang || 'SEMUA'}</span>`}</td>
           <td class="p-3 max-w-xs">${cabLabel}</td>
           <td class="p-3">${stBadge}${jadwalCell(u)}</td>
           <td class="p-3 max-w-[220px]">${linkUlasanCell(u.kode_ujian)}</td>
           <td class="p-3 text-right whitespace-nowrap space-x-1">
             <button type="button" onclick="openQuizWorkspace('${u.kode_ujian}')" class="px-2.5 py-1 rounded bg-blue-600 text-white hover:bg-blue-700 font-semibold">Kelola Soal</button>
+            <button type="button" onclick="salinLinkUjian('${u.kode_ujian}')" class="px-2 py-1 rounded bg-blue-50 text-blue-700 hover:bg-blue-100 font-semibold" title="Salin link khusus ujian ini untuk dibagikan ke peserta">Salin Link</button>
             <button type="button" onclick="simulasiUjian('${u.kode_ujian}')" class="px-2 py-1 rounded bg-amber-50 text-amber-700 hover:bg-amber-100 font-semibold" title="Uji coba sebagai siswa demo">Simulasi</button>
             <button type="button" onclick="exportJsonSoal('${u.kode_ujian}')" class="px-2 py-1 rounded bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-semibold" title="Download soal ujian sebagai file JSON statis">Export JSON</button>
             <button type="button" onclick='openUjianModal(${JSON.stringify(u).replace(/'/g, "&#39;")})' class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 font-semibold">Edit</button>
@@ -2688,6 +2856,9 @@
       document.getElementById('u-bahas').value = u?.tampilkan_pembahasan ? 'YA' : 'TIDAK';
       document.getElementById('u-json-url').value = u ? (u.json_soal_url || '') : '';
       document.getElementById('u-pengumuman').value = u ? (u.pengumuman || '') : '';
+      document.getElementById('u-target').value = u ? (targetUjianMap[(u.kode_ujian || '').toUpperCase()] || 'SISWA') : 'SISWA';
+      document.getElementById('u-preset-box').classList.toggle('hidden', !!u);
+      toggleTargetUjian();
       const jd = u ? (jadwalUjianMap[(u.kode_ujian || '').toUpperCase()] || {}) : {};
       document.getElementById('u-jadwal-buka').value = msKeInputLokal(jd.buka);
       document.getElementById('u-jadwal-tutup').value = msKeInputLokal(jd.tutup);
@@ -2725,8 +2896,10 @@
         showToast('Pilih minimal 1 cabang atau centang Semua Cabang', 'warning');
         return;
       }
-      const kodeUjian = document.getElementById('u-kode').value.trim().toUpperCase();
+      const kodeUjian = document.getElementById('u-kode').value.trim().toUpperCase().replace(/\s+/g, '-');
       const judulUjian = document.getElementById('u-judul').value.trim();
+      const targetPeserta = document.getElementById('u-target').value;
+      if (targetPeserta === 'UMUM') document.getElementById('u-jenjang').value = 'SEMUA';
       const payload = {
         kode_ujian: kodeUjian,
         judul_ujian: judulUjian,
@@ -2757,6 +2930,16 @@
       if (error || res?.status !== 'success') {
         showToast(error?.message || res?.message || 'Gagal menyimpan ujian (pastikan SQL migrasi sudah dijalankan)', 'error');
         return;
+      }
+      if ((targetUjianMap[kodeUjian] || 'SISWA') !== targetPeserta) {
+        try {
+          const { data: rT, error: eT } = await sb.rpc('rpc_admin_set_target_ujian', { p_password: adminPassword, p_kode: kodeUjian, p_target: targetPeserta });
+          if (eT || rT?.status !== 'success') throw new Error(eT?.message || rT?.message || 'gagal');
+          if (targetPeserta === 'SISWA') delete targetUjianMap[kodeUjian]; else targetUjianMap[kodeUjian] = targetPeserta;
+        } catch (err) {
+          showToast('Target peserta gagal disimpan: ' + err.message + ' (sudah jalankan SQL peserta umum?)', 'error');
+          return;
+        }
       }
       const jdLama = jadwalUjianMap[kodeUjian] || {};
       if ((jdLama.buka || 0) !== bukaMs || (jdLama.tutup || 0) !== tutupMs) {
@@ -2842,7 +3025,7 @@
     async function muatJadwalAdmin() {
       try {
         const { data: res, error } = await sb.rpc('rpc_get_jadwal_ujian');
-        if (!error && res && res.status === 'success') jadwalUjianMap = res.jadwal || {};
+        if (!error && res && res.status === 'success') { jadwalUjianMap = res.jadwal || {}; targetUjianMap = res.target || {}; }
       } catch (_) {}
     }
 
@@ -2952,6 +3135,44 @@
           <span class="font-semibold text-slate-800 truncate">${escH(u.judul_ujian)}</span>
           <span class="text-[10px] font-semibold ${(u.status_ujian || 'AKTIF') === 'AKTIF' ? 'text-emerald-700' : 'text-rose-600'}">${escH(u.status_ujian || 'AKTIF')} · Atur jadwal</span>
         </button>`).join('') : '<p class="text-xs text-slate-400">Semua ujian sudah punya jadwal.</p>';
+    }
+
+    function toggleTargetUjian() {
+      const umum = document.getElementById('u-target').value === 'UMUM';
+      document.getElementById('u-jenjang-box').classList.toggle('hidden', umum);
+      document.getElementById('u-target-hint').classList.toggle('hidden', !umum);
+    }
+
+    function terapkanPresetUjian(jenis) {
+      const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+      const tgl = new Date(); tgl.setDate(tgl.getDate() + 1); tgl.setHours(8, 0, 0, 0);
+      const tutup = new Date(tgl); tutup.setHours(12, 0, 0, 0);
+      if (jenis === 'POSTTEST') {
+        set('u-jenis', 'TKA'); set('u-target', 'UMUM'); set('u-jenjang', 'SEMUA');
+        set('u-mode', 'TUNGGAL'); set('u-mapel-durasi', 30); set('u-mapel-jml', 20);
+        set('u-pilihan', 0); set('u-nilai', 'YA'); set('u-bahas', 'TIDAK'); set('u-acak', 'YA');
+        set('u-jadwal-buka', msKeInputLokal(tgl.getTime())); set('u-jadwal-tutup', msKeInputLokal(tutup.getTime()));
+        if (!document.getElementById('u-kode').value) set('u-kode', 'POST-' + (tgl.getMonth() + 1) + '-' + tgl.getFullYear());
+        if (!document.getElementById('u-judul').value) set('u-judul', 'Post Test Diklat');
+      } else {
+        set('u-jenis', jenis); set('u-target', 'SISWA'); set('u-acak', 'TIDAK'); set('u-bahas', 'TIDAK');
+        if (jenis === 'TKA') { set('u-jenjang', 'SMA'); set('u-mode', 'SUBTES'); set('u-pilihan', 2); set('u-nilai', 'YA'); }
+        if (jenis === 'UTBK') { set('u-jenjang', 'SMA'); set('u-mode', 'SUBTES'); set('u-pilihan', 0); set('u-nilai', 'TIDAK'); }
+        if (jenis === 'SKD') { set('u-jenjang', 'SEMUA'); set('u-mode', 'SUBTES'); set('u-pilihan', 0); set('u-nilai', 'YA'); }
+      }
+      toggleTargetUjian(); toggleUjianMode();
+      showToast('Template diterapkan. Periksa lalu simpan.', 'info');
+    }
+
+    function linkUjian(kode) {
+      const base = location.origin + location.pathname.replace(/[^/]*$/, '');
+      return base + '?ujian=' + encodeURIComponent(String(kode || '').toUpperCase());
+    }
+
+    async function salinLinkUjian(kode) {
+      const url = linkUjian(kode);
+      try { await navigator.clipboard.writeText(url); showToast('Link disalin: ' + url, 'success'); }
+      catch (_) { prompt('Salin link ujian ini:', url); }
     }
 
     function bukaUjianDariKalender(kode) {
