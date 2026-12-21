@@ -177,35 +177,50 @@
 
       <!-- TAB 2: REKAP NILAI -->
       <section id="tab-hasil" class="tab-panel hidden bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-        <div class="flex flex-wrap justify-between items-center gap-3">
+        <div class="flex flex-wrap justify-between items-start gap-3">
           <div>
-            <h2 class="text-lg font-bold text-slate-900">Rekap Hasil & Nilai Peserta</h2>
-            <p class="text-xs text-slate-500">Hasil penilaian otomatis dari server Supabase.</p>
+            <h2 class="text-lg font-bold text-slate-900">Rekap Hasil &amp; Nilai Peserta</h2>
+            <p class="text-xs text-slate-500">Pilih ujian dulu agar hasil tiap ujian terpisah. Unduhan mengikuti filter dan tampilan yang sedang aktif.</p>
           </div>
           <div class="flex flex-wrap gap-2">
-            <select id="hasil-filter-cabang" onchange="renderHasilTable()" class="px-3 py-2 rounded-lg border border-slate-300 text-xs font-medium bg-white">
-              <option value="ALL">Semua Cabang</option>
-            </select>
-            <input type="text" id="hasil-search" oninput="renderHasilTable()" placeholder="Cari nama / sekolah..." class="px-3 py-2 rounded-lg border border-slate-300 text-xs">
-            <button type="button" onclick="exportHasilCSV()" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">
-              Download CSV
-            </button>
+            <button type="button" onclick="exportRekap('xlsx')" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">Unduh Excel</button>
+            <button type="button" onclick="exportRekap('pdf')" id="btn-export-pdf" class="px-3.5 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold">Unduh PDF</button>
+            <button type="button" onclick="exportRekap('csv')" class="px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">CSV</button>
           </div>
         </div>
+
+        <div class="flex flex-wrap items-center gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <select id="hasil-filter-ujian" onchange="onHasilUjianChange()" class="px-3 py-2 rounded-lg border border-blue-300 text-xs font-semibold bg-white text-blue-800 max-w-xs">
+            <option value="ALL">Semua Ujian</option>
+          </select>
+          <select id="hasil-filter-paket" onchange="renderHasilTable()" class="px-3 py-2 rounded-lg border border-indigo-300 text-xs font-semibold bg-white text-indigo-800">
+            <option value="ALL">Semua Paket</option>
+          </select>
+          <select id="hasil-filter-cabang" onchange="renderHasilTable()" class="px-3 py-2 rounded-lg border border-slate-300 text-xs font-medium bg-white">
+            <option value="ALL">Semua Cabang</option>
+          </select>
+          <input type="text" id="hasil-search" oninput="renderHasilTable()" placeholder="Cari nama / sekolah..." class="px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white">
+          <div class="sm:ml-auto inline-flex rounded-lg border border-slate-300 overflow-hidden bg-white text-xs font-semibold">
+            <button type="button" data-hview="daftar" onclick="setHasilView('daftar')" class="hview-btn px-3 py-2">Daftar</button>
+            <button type="button" data-hview="matriks" onclick="setHasilView('matriks')" class="hview-btn px-3 py-2 border-l border-slate-300">Matriks Nilai</button>
+            <button type="button" data-hview="jawaban" onclick="setHasilView('jawaban')" class="hview-btn px-3 py-2 border-l border-slate-300">Matriks Jawaban</button>
+          </div>
+        </div>
+
+        <div id="hasil-jawaban-ctrl" class="hidden flex-wrap items-center gap-2 text-xs">
+          <span class="font-semibold text-slate-600">Mapel / subtes:</span>
+          <select id="hasil-jawaban-mapel" onchange="renderHasilTable()" class="px-3 py-2 rounded-lg border border-slate-300 font-medium bg-white"></select>
+          <span class="text-slate-500">Hijau = benar, merah = salah, abu-abu = kosong. Baris bawah = persen peserta yang menjawab benar.</span>
+        </div>
+
+        <div id="hasil-ringkasan" class="grid grid-cols-2 md:grid-cols-5 gap-3"></div>
+        <div id="hasil-note" class="hidden text-xs px-3 py-2 rounded-lg bg-amber-50 border border-amber-200 text-amber-800"></div>
+
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase">
-                <th class="p-3">Waktu Submit</th>
-                <th class="p-3">Nama Peserta</th>
-                <th class="p-3">Sekolah</th>
-                <th class="p-3">Rincian Skor</th>
-                <th class="p-3">Skor Pilihan / Status</th>
-                <th class="p-3 text-right">Nilai Akhir</th>
-                <th class="p-3 text-right">Aksi</th>
-              </tr>
-            </thead>
+            <thead id="thead-hasil"></thead>
             <tbody id="tbody-hasil" class="divide-y divide-slate-100"></tbody>
+            <tfoot id="tfoot-hasil"></tfoot>
           </table>
         </div>
       </section>
@@ -920,7 +935,7 @@
               </select>
             </div>
             <div>
-              <label class="block font-semibold mb-1">Tampilkan kunci &amp; pembahasan?</label>
+              <label class="block font-semibold mb-1">Peserta boleh lihat kunci setelah submit?</label>
               <select id="u-bahas" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
                 <option value="TIDAK">TIDAK</option>
                 <option value="YA">YA</option>
@@ -1488,6 +1503,7 @@
         document.getElementById('kpi-uraian').textContent = res.uraian.filter(u => u.skor === null).length;
 
         renderMonitoring();
+        populateHasilFilters();
         renderHasilTable();
         renderPaketBadges();
         populateUjianDropdowns();
@@ -1590,10 +1606,146 @@
       return found?.cabang || '';
     }
 
+    // ---------- REKAP: identifikasi ujian & paket tiap hasil ----------
+    let hasilView = 'daftar';
+    let _hasilInfoCache = new WeakMap();
+
+    function parseSkorMapel(h) {
+      const out = [];
+      const seen = new Set();
+      [h.skor_utama, h.skor_kedua].forEach(str => {
+        if (str == null || typeof str === 'object') return;
+        String(str).split(/\s*[|;\n]\s*|,\s+(?=[^,:]+:)/).forEach(part => {
+          const m = part.match(/^\s*(.+?)\s*:\s*(-?\d+(?:[.,]\d+)?)\s*$/);
+          if (!m) return;
+          const mapel = m[1].trim().toUpperCase();
+          if (seen.has(mapel)) return;
+          seen.add(mapel);
+          out.push({ mapel, skor: Number(m[2].replace(',', '.')) });
+        });
+      });
+      return out;
+    }
+
+    function findMapelCfg(ujian, mapel) {
+      const list = dashData.mapel || [];
+      const M = String(mapel || '').toUpperCase();
+      return list.find(m => (m.ujian_id || 'UMUM').toUpperCase() === ujian && (m.mapel || '').toUpperCase() === M)
+        || list.find(m => (m.mapel || '').toUpperCase() === M);
+    }
+
+    function getHasilInfo(h) {
+      if (_hasilInfoCache.has(h)) return _hasilInfoCache.get(h);
+      const mapels = parseSkorMapel(h);
+      let ujian = String(h.ujian_id || h.kode_ujian || '').toUpperCase();
+      if (!ujian) {
+        const skor = {};
+        mapels.forEach(x => (dashData.mapel || []).forEach(m => {
+          if ((m.mapel || '').toUpperCase() === x.mapel) {
+            const u = (m.ujian_id || 'UMUM').toUpperCase();
+            skor[u] = (skor[u] || 0) + 1;
+          }
+        }));
+        ujian = Object.keys(skor).sort((a, b) => (skor[b] - skor[a]) || ((a === 'UMUM') - (b === 'UMUM')))[0] || 'UMUM';
+      }
+      let paket = String(h.paket_soal || h.paket || '').toUpperCase();
+      if (!paket) {
+        const set = new Set(mapels.map(x => ((findMapelCfg(ujian, x.mapel) || {}).paket_aktif || 'UMUM').toUpperCase()));
+        paket = [...set].join(', ') || 'UMUM';
+      }
+      const info = { ujian, paket, mapels, nilai: Number(String(h.nilai_akhir ?? '').replace(',', '.')) };
+      _hasilInfoCache.set(h, info);
+      return info;
+    }
+
+    function judulUjianDari(kode) {
+      const u = (dashData.ujian || []).find(x => (x.kode_ujian || '').toUpperCase() === kode);
+      return u ? u.judul_ujian : (kode === 'UMUM' ? 'Umum (tanpa ruang ujian)' : kode);
+    }
+
+    function populateHasilFilters() {
+      _hasilInfoCache = new WeakMap();
+      const sel = document.getElementById('hasil-filter-ujian');
+      if (!sel) return;
+      const hitung = {};
+      (dashData.hasil || []).forEach(h => { const k = getHasilInfo(h).ujian; hitung[k] = (hitung[k] || 0) + 1; });
+      const kodeList = [...new Set([...(dashData.ujian || []).map(u => (u.kode_ujian || '').toUpperCase()), ...Object.keys(hitung)])]
+        .filter(k => hitung[k]);
+      const cur = sel.value;
+      sel.innerHTML = `<option value="ALL">Semua Ujian (${(dashData.hasil || []).length})</option>` +
+        kodeList.map(k => `<option value="${escH(k)}">${escH(judulUjianDari(k))} — ${escH(k)} (${hitung[k]})</option>`).join('');
+      if ([...sel.options].some(o => o.value === cur)) sel.value = cur;
+      populateHasilPaket();
+      setHasilView(hasilView, true);
+    }
+
+    function populateHasilPaket() {
+      const selU = document.getElementById('hasil-filter-ujian').value;
+      const sel = document.getElementById('hasil-filter-paket');
+      const cur = sel.value;
+      const hitung = {};
+      (dashData.hasil || []).forEach(h => {
+        const inf = getHasilInfo(h);
+        if (selU !== 'ALL' && inf.ujian !== selU) return;
+        inf.paket.split(',').map(x => x.trim()).filter(Boolean).forEach(p => hitung[p] = (hitung[p] || 0) + 1);
+      });
+      const ket = {};
+      (dashData.paket || []).forEach(p => ket[(p.kode_paket || '').toUpperCase()] = p.keterangan || '');
+      sel.innerHTML = '<option value="ALL">Semua Paket</option>' + Object.keys(hitung).sort().map(p =>
+        `<option value="${escH(p)}">Paket ${escH(p)}${ket[p] ? ' · ' + escH(ket[p]) : ''} (${hitung[p]})</option>`).join('');
+      if ([...sel.options].some(o => o.value === cur)) sel.value = cur;
+    }
+
+    function populateJawabanMapel() {
+      const sel = document.getElementById('hasil-jawaban-mapel');
+      const selU = document.getElementById('hasil-filter-ujian').value;
+      const cur = sel.value;
+      let mapels = (dashData.mapel || []).filter(m => selU === 'ALL' || (m.ujian_id || 'UMUM').toUpperCase() === selU)
+        .sort((a, b) => (Number(a.urutan) || 0) - (Number(b.urutan) || 0)).map(m => (m.mapel || '').toUpperCase());
+      mapels = [...new Set(mapels)];
+      sel.innerHTML = mapels.map(m => `<option value="${escH(m)}">${escH(m)}</option>`).join('') || '<option value="">(belum ada mapel)</option>';
+      if ([...sel.options].some(o => o.value === cur)) sel.value = cur;
+    }
+
+    function onHasilUjianChange() {
+      populateHasilPaket();
+      populateJawabanMapel();
+      renderHasilTable();
+    }
+
+    function setHasilView(v, silent) {
+      hasilView = v;
+      document.querySelectorAll('.hview-btn').forEach(b => {
+        const on = b.dataset.hview === v;
+        b.classList.toggle('bg-blue-600', on);
+        b.classList.toggle('text-white', on);
+        b.classList.toggle('text-slate-600', !on);
+      });
+      const ctrl = document.getElementById('hasil-jawaban-ctrl');
+      ctrl.classList.toggle('hidden', v !== 'jawaban');
+      ctrl.classList.toggle('flex', v === 'jawaban');
+      if (v === 'jawaban') populateJawabanMapel();
+      if (!silent) renderHasilTable();
+    }
+
+    function getHasilCabang(h) {
+      if (h.cabang) return h.cabang;
+      const found = (dashData.pendaftar || []).find(p =>
+        (p.nama || '').trim().toLowerCase() === (h.nama_lengkap || '').trim().toLowerCase() &&
+        (p.asal_sekolah || '').trim().toLowerCase() === (h.asal_sekolah || '').trim().toLowerCase()
+      );
+      return found?.cabang || '';
+    }
+
     function getFilteredHasilRows() {
       const cabFilter = (document.getElementById('hasil-filter-cabang')?.value || 'ALL').toLowerCase();
-      const q = document.getElementById('hasil-search').value.toLowerCase();
+      const uFilter = document.getElementById('hasil-filter-ujian')?.value || 'ALL';
+      const pFilter = document.getElementById('hasil-filter-paket')?.value || 'ALL';
+      const q = (document.getElementById('hasil-search')?.value || '').toLowerCase();
       return (dashData.hasil || []).filter(h => {
+        const inf = getHasilInfo(h);
+        if (uFilter !== 'ALL' && inf.ujian !== uFilter) return false;
+        if (pFilter !== 'ALL' && !inf.paket.split(',').map(x => x.trim()).includes(pFilter)) return false;
         const cab = getHasilCabang(h).trim().toLowerCase();
         if (cabFilter !== 'all' && cab !== cabFilter) return false;
         if (q && !`${h.nama_lengkap} ${h.asal_sekolah} ${cab}`.toLowerCase().includes(q)) return false;
@@ -1601,23 +1753,257 @@
       });
     }
 
-    function renderHasilTable() {
+    const fmtAngka = n => (n == null || isNaN(n)) ? '-' : Math.round(n * 100) / 100;
+    const statAngka = arr => {
+      const v = arr.filter(x => x != null && !isNaN(x));
+      if (!v.length) return { n: 0, avg: null, max: null, min: null };
+      return { n: v.length, avg: v.reduce((a, b) => a + b, 0) / v.length, max: Math.max(...v), min: Math.min(...v) };
+    };
+
+    // ---------- Penilaian per butir untuk Matriks Jawaban ----------
+    function ambilJawabanSesi(s) {
+      let a = s.jawaban ?? s.answers ?? s.jawaban_json ?? null;
+      if (typeof a === 'string') { try { a = JSON.parse(a); } catch (_) { a = null; } }
+      return a && typeof a === 'object' ? a : null;
+    }
+
+    function nilaiButir(q, a) {
+      const tipe = String(q.tipe || 'PG').toUpperCase();
+      const k = String(q.kunci_benar || '').trim().toUpperCase();
+      const kosong = a == null || a === '' || (Array.isArray(a) && !a.length) ||
+        (typeof a === 'object' && !Array.isArray(a) && !Object.keys(a).length);
+      if (kosong) return { txt: '-', v: 0, st: 'kosong' };
+      if (tipe === 'URAIAN') return { txt: 'U', v: null, st: 'uraian' };
+      if (tipe === 'TKP') {
+        const map = {};
+        k.split(',').forEach(p => { const [o, n] = p.split(':').map(x => (x || '').trim()); if (o) map[o] = Number(n) || 0; });
+        const pilih = String(a).trim().toUpperCase();
+        return { txt: `${pilih}(${map[pilih] ?? 0})`, v: map[pilih] ?? 0, st: 'tkp' };
+      }
+      if (tipe === 'MCMA') {
+        const aa = (Array.isArray(a) ? a : String(a).split(',')).map(x => String(x).trim().toUpperCase()).filter(Boolean).sort().join(',');
+        const kk = k.split(',').map(x => x.trim()).filter(Boolean).sort().join(',');
+        return { txt: aa, v: aa === kk ? 1 : 0, st: aa === kk ? 'benar' : 'salah' };
+      }
+      if (tipe === 'BS') {
+        const kk = k.split(',').map(x => x.trim().charAt(0));
+        let arr = Array.isArray(a) ? a
+          : typeof a === 'object' ? Object.keys(a).sort((x, y) => x.localeCompare(y, undefined, { numeric: true })).map(key => a[key])
+          : String(a).split(',');
+        arr = arr.map(x => String(x).trim().toUpperCase().charAt(0));
+        const ok = kk.length > 0 && kk.length === arr.length && kk.every((x, i) => x === arr[i]);
+        return { txt: arr.join(''), v: ok ? 1 : 0, st: ok ? 'benar' : 'salah' };
+      }
+      const norm = x => String(x).trim().toUpperCase().replace(/\s+/g, ' ').replace(',', '.');
+      if (tipe === 'ISIAN') {
+        const ok = k.split('|').map(norm).includes(norm(a));
+        return { txt: String(a), v: ok ? 1 : 0, st: ok ? 'benar' : 'salah' };
+      }
+      const pilih = norm(a);
+      return { txt: pilih, v: pilih === k ? 1 : 0, st: pilih === k ? 'benar' : 'salah' };
+    }
+
+    function soalUntukMapel(ujian, mapel) {
+      const cfg = findMapelCfg(ujian, mapel);
+      const paket = ((cfg && cfg.paket_aktif) || '').toUpperCase();
+      let list = (dashData.soal || []).filter(s => {
+        const su = (s.ujian_id || 'UMUM').toUpperCase();
+        return (s.kategori || '').toUpperCase() === mapel && (ujian === 'ALL' || su === ujian || su === 'UMUM');
+      });
+      const diPaket = list.filter(s => (s.paket_soal || 'UMUM').toUpperCase() === paket);
+      if (paket && diPaket.length) list = diPaket;
+      return { list, paket: paket || 'UMUM' };
+    }
+
+    // ---------- Pembangun data tabel (dipakai layar + unduhan) ----------
+    // sel tabel boleh berupa teks atau { t: teks, st: 'benar'|'salah'|'kosong'|... }
+    const cellText = c => (c && typeof c === 'object') ? c.t : (c ?? '');
+
+    function buildRekapData() {
+      const uSel = document.getElementById('hasil-filter-ujian').value;
+      const pSel = document.getElementById('hasil-filter-paket').value;
+      const cSel = document.getElementById('hasil-filter-cabang').value;
+      const judul = uSel === 'ALL' ? 'Semua Ujian' : `${judulUjianDari(uSel)} (${uSel})`;
+      const filterInfo = [
+        pSel !== 'ALL' ? 'Paket ' + pSel : '',
+        cSel !== 'ALL' ? 'Cabang ' + cSel : '',
+        'Diunduh ' + new Date().toLocaleString('id-ID')
+      ].filter(Boolean).join(' · ');
       const rows = getFilteredHasilRows();
-      document.getElementById('tbody-hasil').innerHTML = rows.map(h => {
-        const cab = getHasilCabang(h);
-        return `
-        <tr class="hover:bg-slate-50">
-          <td class="p-3 whitespace-nowrap text-slate-500">${new Date(h.waktu_submit).toLocaleString('id-ID')}</td>
-          <td class="p-3 font-bold text-slate-900">${h.nama_lengkap}${cab ? ` <span class="ml-1 px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 font-semibold text-[10px]">${cab}</span>` : ''}</td>
-          <td class="p-3">${h.asal_sekolah} (${h.kelas})</td>
-          <td class="p-3 text-slate-600">${h.skor_utama || '-'}</td>
-          <td class="p-3 text-slate-600">${h.skor_kedua || '-'}</td>
-          <td class="p-3 text-right font-bold text-base text-blue-700">${h.nilai_akhir}</td>
-          <td class="p-3 text-right">
-            ${(h.id || h.id_submit) ? `<button type="button" onclick="deleteHasil('${h.id ?? h.id_submit}')" class="px-2 py-1 rounded bg-red-50 text-red-600 hover:bg-red-100 font-semibold">Hapus</button>` : '-'}
-          </td>
-        </tr>`;
-      }).join('') || '<tr><td colspan="7" class="p-6 text-center text-slate-400">Belum ada hasil ujian.</td></tr>';
+
+      if (hasilView === 'jawaban') return buildMatriksJawaban(uSel, judul, filterInfo);
+
+      if (hasilView === 'matriks') {
+        const urut = {};
+        (dashData.mapel || []).forEach(m => { const k = (m.mapel || '').toUpperCase(); if (urut[k] == null) urut[k] = Number(m.urutan) || 99; });
+        const kolom = [...new Set(rows.flatMap(h => getHasilInfo(h).mapels.map(x => x.mapel)))]
+          .sort((a, b) => (urut[a] ?? 99) - (urut[b] ?? 99) || a.localeCompare(b));
+        const sorted = [...rows].sort((a, b) => (getHasilInfo(b).nilai || 0) - (getHasilInfo(a).nilai || 0));
+        let rank = 0, prev = null;
+        const body = sorted.map((h, i) => {
+          const inf = getHasilInfo(h);
+          if (inf.nilai !== prev) { rank = i + 1; prev = inf.nilai; }
+          const per = {}; inf.mapels.forEach(x => per[x.mapel] = x.skor);
+          return [rank, h.nama_lengkap || '', getHasilCabang(h), h.asal_sekolah || '', inf.paket,
+            ...kolom.map(k => per[k] == null ? '' : fmtAngka(per[k])), fmtAngka(inf.nilai)];
+        });
+        const statKol = kolom.map(k => statAngka(sorted.map(h => { const x = getHasilInfo(h).mapels.find(m => m.mapel === k); return x ? x.skor : null; })));
+        const statNA = statAngka(sorted.map(h => getHasilInfo(h).nilai));
+        const lead = ['', '', '', ''];
+        const foot = [
+          [...lead, 'Rata-rata', ...statKol.map(s => fmtAngka(s.avg)), fmtAngka(statNA.avg)],
+          [...lead, 'Tertinggi', ...statKol.map(s => fmtAngka(s.max)), fmtAngka(statNA.max)],
+          [...lead, 'Terendah', ...statKol.map(s => fmtAngka(s.min)), fmtAngka(statNA.min)]
+        ];
+        return {
+          title: 'Matriks Nilai — ' + judul, sub: filterInfo, sheet: 'Matriks Nilai',
+          head: ['Peringkat', 'Nama Peserta', 'Cabang', 'Sekolah / Unit', 'Paket', ...kolom, 'Nilai Akhir'],
+          body, foot, numCols: kolom.length + 1,
+          note: uSel === 'ALL' && new Set(rows.map(h => getHasilInfo(h).ujian)).size > 1
+            ? 'Hasil dari beberapa ujian tercampur. Pilih satu ujian di kiri atas agar kolom mapel dan peringkat tidak tercampur.' : ''
+        };
+      }
+
+      // DAFTAR
+      const body = rows.map(h => {
+        const inf = getHasilInfo(h);
+        return [
+          h.waktu_submit ? new Date(h.waktu_submit).toLocaleString('id-ID') : '',
+          h.id_submit ?? h.id ?? '', judulUjianDari(inf.ujian), inf.ujian, inf.paket, getHasilCabang(h),
+          h.nama_lengkap ?? '', h.asal_sekolah ?? '', h.kelas ?? '', h.nomor_wa ?? h.whatsapp ?? '',
+          Array.isArray(h.mapel_pilihan) ? h.mapel_pilihan.join('; ') : (h.mapel_pilihan ?? ''),
+          h.skor_utama ?? '', h.skor_kedua ?? '', isNaN(inf.nilai) ? (h.nilai_akhir ?? '') : inf.nilai, h.status_koreksi ?? ''
+        ];
+      });
+      return {
+        title: 'Rekap Hasil — ' + judul, sub: filterInfo, sheet: 'Rekap Hasil',
+        head: ['Waktu Submit', 'ID Submit', 'Ujian', 'Kode Ujian', 'Paket', 'Cabang', 'Nama Lengkap', 'Asal Sekolah', 'Kelas', 'WhatsApp', 'Mapel Pilihan', 'Rincian Skor', 'Skor Kedua/Status', 'Nilai Akhir', 'Status Koreksi'],
+        pdfCols: [0, 2, 4, 5, 6, 7, 11, 13], body, foot: []
+      };
+    }
+
+    function buildMatriksJawaban(uSel, judul, filterInfo) {
+      const mapel = document.getElementById('hasil-jawaban-mapel').value;
+      const base = { title: `Matriks Jawaban ${mapel || ''} — ${judul}`, sub: filterInfo, sheet: 'Matriks Jawaban', head: [], body: [], foot: [] };
+      if (uSel === 'ALL') return Object.assign(base, { note: 'Pilih satu ujian dulu, lalu pilih mapel / subtes.' });
+      if (!mapel) return Object.assign(base, { note: 'Ujian ini belum punya mapel / subtes.' });
+      const { list: soal, paket } = soalUntukMapel(uSel, mapel);
+      if (!soal.length) return Object.assign(base, { note: `Belum ada soal untuk ${mapel} (paket ${paket}).` });
+
+      const cabFilter = (document.getElementById('hasil-filter-cabang').value || 'ALL').toLowerCase();
+      const q = (document.getElementById('hasil-search').value || '').toLowerCase();
+      const sesi = (dashData.sesi || []).filter(s => {
+        if ((s.mapel || '').toUpperCase() !== mapel) return false;
+        if (s.ujian_id && String(s.ujian_id).toUpperCase() !== uSel) return false;
+        if (s.status === 'RESET') return false;
+        if (cabFilter !== 'all' && (s.cabang || '').trim().toLowerCase() !== cabFilter) return false;
+        if (q && !`${s.nama} ${s.asal_sekolah} ${s.cabang}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      if (!sesi.length) return Object.assign(base, { note: `Belum ada peserta yang mengerjakan ${mapel}.` });
+      const adaJawaban = sesi.some(s => ambilJawabanSesi(s));
+      if (!adaJawaban) return Object.assign(base, {
+        note: 'Server belum mengirim jawaban per soal ke dashboard admin (kolom jawaban di data sesi kosong). Matriks Nilai tetap bisa dipakai. Untuk Matriks Jawaban, fungsi rpc_admin_get_dashboard di Supabase perlu ikut mengirim kolom jawaban dari tabel sesi.'
+      });
+
+      const tkp = soal.some(x => String(x.tipe).toUpperCase() === 'TKP');
+      const benarPerSoal = soal.map(() => 0);
+      const isiPerSoal = soal.map(() => 0);
+      const body = sesi.map(s => {
+        const ans = ambilJawabanSesi(s) || {};
+        let total = 0;
+        const cells = soal.map((qq, i) => {
+          const r = nilaiButir(qq, ans[qq.id] ?? ans[String(qq.id)]);
+          if (r.st !== 'kosong' && r.st !== 'uraian') isiPerSoal[i]++;
+          if (r.v) { total += r.v; if (r.st === 'benar') benarPerSoal[i]++; }
+          return { t: r.txt, st: r.st };
+        });
+        const skorMaks = soal.reduce((a, qq) => a + (String(qq.tipe).toUpperCase() === 'URAIAN' ? 0 : 1), 0);
+        return [s.nama || '', s.cabang || '', s.status || '', ...cells, total,
+          tkp ? '' : (skorMaks ? fmtAngka(total / skorMaks * 100) : '-')];
+      }).sort((a, b) => b[b.length - 2] - a[a.length - 2]);
+
+      const n = sesi.length;
+      const kunciRow = ['KUNCI', '', '', ...soal.map(qq => ({ t: String(qq.kunci_benar || '-'), st: 'kunci' })), '', ''];
+      const pctRow = ['% Benar', '', '', ...soal.map((qq, i) => {
+        if (['URAIAN', 'TKP'].includes(String(qq.tipe).toUpperCase())) return '';
+        return fmtAngka(benarPerSoal[i] / n * 100) + '%';
+      }), '', ''];
+      const ketRow = ['Tingkat kesulitan', '', '', ...soal.map((qq, i) => {
+        if (['URAIAN', 'TKP'].includes(String(qq.tipe).toUpperCase())) return '';
+        const p = benarPerSoal[i] / n;
+        return p > 0.7 ? 'Mudah' : (p >= 0.3 ? 'Sedang' : 'Sukar');
+      }), '', ''];
+      return Object.assign(base, {
+        head: ['Nama Peserta', 'Cabang', 'Status', ...soal.map((_, i) => String(i + 1)), tkp ? 'Total Poin' : 'Jml Benar', tkp ? '' : 'Nilai'],
+        kunciRow, body: [kunciRow, ...body], foot: [pctRow, ketRow], matrixStart: 3, matrixLen: soal.length,
+        sub: `${filterInfo} · Paket ${paket} · ${n} peserta · ${soal.length} soal`,
+        note: 'Benar/salah di sini dihitung ulang dari jawaban tersimpan untuk analisis butir. Nilai resmi tetap dari Rekap/server.'
+      });
+    }
+
+    // ---------- Render layar ----------
+    function renderHasilRingkasan(rows) {
+      const box = document.getElementById('hasil-ringkasan');
+      const st = statAngka(rows.map(h => getHasilInfo(h).nilai));
+      const ujianN = new Set(rows.map(h => getHasilInfo(h).ujian)).size;
+      const kartu = (label, val, warna) => `<div class="p-3 rounded-xl border border-slate-200 bg-white">
+        <div class="text-[11px] text-slate-500 font-medium">${label}</div><div class="text-xl font-bold ${warna}">${val}</div></div>`;
+      box.innerHTML = kartu('Peserta', rows.length, 'text-slate-900') + kartu('Rata-rata', fmtAngka(st.avg), 'text-blue-700')
+        + kartu('Tertinggi', fmtAngka(st.max), 'text-emerald-700') + kartu('Terendah', fmtAngka(st.min), 'text-rose-600')
+        + kartu('Jumlah ujian', ujianN, ujianN > 1 ? 'text-amber-600' : 'text-slate-900');
+    }
+
+    const warnaSel = { benar: 'bg-emerald-100 text-emerald-800', salah: 'bg-rose-100 text-rose-700', kosong: 'bg-slate-100 text-slate-400', uraian: 'bg-amber-50 text-amber-700', tkp: 'bg-blue-50 text-blue-800', kunci: 'bg-slate-800 text-white' };
+
+    function renderHasilTable() {
+      if (!document.getElementById('hasil-filter-ujian')) return;
+      const rows = getFilteredHasilRows();
+      renderHasilRingkasan(rows);
+      const thead = document.getElementById('thead-hasil');
+      const tbody = document.getElementById('tbody-hasil');
+      const tfoot = document.getElementById('tfoot-hasil');
+      const noteEl = document.getElementById('hasil-note');
+      const thCls = 'bg-slate-50 border-b border-slate-200 text-slate-600 uppercase';
+
+      if (hasilView === 'daftar') {
+        noteEl.classList.add('hidden');
+        thead.innerHTML = `<tr class="${thCls}"><th class="p-3">Waktu Submit</th><th class="p-3">Nama Peserta</th><th class="p-3">Sekolah</th><th class="p-3">Ujian / Paket</th><th class="p-3">Rincian Skor</th><th class="p-3">Skor Pilihan / Status</th><th class="p-3 text-right">Nilai Akhir</th><th class="p-3 text-right">Aksi</th></tr>`;
+        tfoot.innerHTML = '';
+        tbody.innerHTML = rows.map(h => {
+          const cab = getHasilCabang(h);
+          const inf = getHasilInfo(h);
+          return `<tr class="hover:bg-slate-50">
+            <td class="p-3 whitespace-nowrap text-slate-500">${h.waktu_submit ? new Date(h.waktu_submit).toLocaleString('id-ID') : '-'}</td>
+            <td class="p-3 font-bold text-slate-900">${escH(h.nama_lengkap)}${cab ? ` <span class="ml-1 px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 font-semibold text-[10px]">${escH(cab)}</span>` : ''}</td>
+            <td class="p-3">${escH(h.asal_sekolah)} (${escH(h.kelas)})</td>
+            <td class="p-3"><div class="font-semibold text-slate-800 truncate max-w-[200px]" title="${escH(judulUjianDari(inf.ujian))}">${escH(judulUjianDari(inf.ujian))}</div>
+              <span class="inline-block mt-0.5 px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 font-mono text-[10px] font-semibold">Paket ${escH(inf.paket)}</span></td>
+            <td class="p-3 text-slate-600">${escH(h.skor_utama || '-')}</td>
+            <td class="p-3 text-slate-600">${escH(h.skor_kedua || '-')}</td>
+            <td class="p-3 text-right font-bold text-base text-blue-700">${escH(h.nilai_akhir)}</td>
+            <td class="p-3 text-right">${(h.id || h.id_submit) ? `<button type="button" onclick="deleteHasil('${escH(h.id ?? h.id_submit)}')" class="px-2 py-1 rounded bg-red-50 text-red-600 hover:bg-red-100 font-semibold">Hapus</button>` : '-'}</td>
+          </tr>`;
+        }).join('') || '<tr><td colspan="8" class="p-6 text-center text-slate-400">Belum ada hasil untuk filter ini.</td></tr>';
+        return;
+      }
+
+      const d = buildRekapData();
+      noteEl.textContent = d.note || '';
+      noteEl.classList.toggle('hidden', !d.note);
+      if (!d.head.length) { thead.innerHTML = ''; tbody.innerHTML = ''; tfoot.innerHTML = ''; return; }
+      const isJawab = hasilView === 'jawaban';
+      const fixedN = isJawab ? 3 : 5;
+      thead.innerHTML = `<tr class="${thCls}">` + d.head.map((h, i) =>
+        `<th class="p-2 ${i >= fixedN ? 'text-center' : ''} ${i === 1 && !isJawab ? 'min-w-[160px]' : ''} ${isJawab && i === 0 ? 'min-w-[160px]' : ''}">${escH(h)}</th>`).join('') + '</tr>';
+      const td = (c, i, extra = '') => {
+        const st = c && typeof c === 'object' ? c.st : '';
+        const center = i >= fixedN ? 'text-center font-mono' : '';
+        return `<td class="p-2 ${center} ${st ? warnaSel[st] || '' : ''} ${extra}">${escH(cellText(c))}</td>`;
+      };
+      tbody.innerHTML = d.body.map(r => `<tr class="hover:bg-slate-50">${r.map((c, i) => td(c, i, (i === r.length - 1 && !isJawab) || (isJawab && i === r.length - 2) ? 'font-bold text-blue-700' : '')).join('')}</tr>`).join('')
+        || `<tr><td colspan="${d.head.length}" class="p-6 text-center text-slate-400">Belum ada data.</td></tr>`;
+      tfoot.innerHTML = d.foot.map(r => `<tr class="bg-slate-50 font-semibold border-t border-slate-200">${r.map((c, i) => td(c, i)).join('')}</tr>`).join('');
     }
 
     async function deleteHasil(id) {
@@ -1628,39 +2014,131 @@
       loadDashboard(false);
     }
 
-    function exportHasilCSV() {
-      const rows = getFilteredHasilRows();
-      if (!rows.length) { showToast('Belum ada data untuk diunduh', 'warning'); return; }
-      const header = ['Waktu Submit', 'ID Submit', 'Cabang', 'Nama Lengkap', 'Asal Sekolah', 'Kelas', 'WhatsApp', 'Mapel Pilihan', 'Skor Utama', 'Skor Kedua/Status', 'Nilai Akhir', 'Status Koreksi'];
-      const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-      const csvLines = [
-        header.map(esc).join(','),
-        ...rows.map(h => [
-          h.waktu_submit ? new Date(h.waktu_submit).toLocaleString('id-ID') : '',
-          h.id_submit ?? h.id ?? '',
-          getHasilCabang(h),
-          h.nama_lengkap ?? '',
-          h.asal_sekolah ?? '',
-          h.kelas ?? '',
-          h.nomor_wa ?? h.whatsapp ?? '',
-          Array.isArray(h.mapel_pilihan) ? h.mapel_pilihan.join('; ') : (h.mapel_pilihan ?? ''),
-          h.skor_utama ?? '',
-          h.skor_kedua ?? '',
-          h.nilai_akhir ?? '',
-          h.status_koreksi ?? ''
-        ].map(esc).join(','))
-      ];
-      const blob = new Blob(['\uFEFF' + csvLines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+    // ---------- Unduhan: CSV / XLSX / PDF ----------
+    function namaFileRekap(ext) {
+      const u = document.getElementById('hasil-filter-ujian').value;
+      const p = document.getElementById('hasil-filter-paket').value;
+      const bagian = ['rekap', hasilView === 'daftar' ? 'hasil' : hasilView === 'matriks' ? 'matriks-nilai' : 'matriks-jawaban',
+        u === 'ALL' ? 'semua-ujian' : u, p === 'ALL' ? '' : 'paket-' + p, new Date().toISOString().slice(0, 10)];
+      return bagian.filter(Boolean).join('_').replace(/[^A-Za-z0-9_.-]+/g, '-') + '.' + ext;
+    }
+
+    function unduhBlob(blob, nama) {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url;
-      a.download = `rekap-hasil-cbt-${new Date().toISOString().slice(0, 10)}.csv`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('Rekap hasil berhasil diunduh', 'success');
+      a.href = url; a.download = nama;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
+
+    function muatScript(src) {
+      return new Promise((resolve, reject) => {
+        if (document.querySelector(`script[data-src="${src}"]`)) return resolve();
+        const s = document.createElement('script');
+        s.src = src; s.dataset.src = src; s.onload = resolve; s.onerror = () => reject(new Error('Gagal memuat ' + src));
+        document.head.appendChild(s);
+      });
+    }
+
+    async function exportRekap(format) {
+      const d = buildRekapData();
+      if (!d.body.length) { showToast(d.note || 'Belum ada data untuk diunduh', 'warning'); return; }
+      const nama = namaFileRekap(format);
+      const plain = r => r.map(cellText);
+
+      if (format === 'csv') {
+        const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+        const lines = [d.head, ...d.body.map(plain), ...d.foot.map(plain)].map(r => r.map(esc).join(','));
+        unduhBlob(new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' }), nama);
+      } else if (format === 'xlsx') {
+        if (typeof XLSX === 'undefined') { showToast('Library Excel belum termuat', 'error'); return; }
+        const aoa = [[d.title], [d.sub], [], d.head, ...d.body.map(plain), ...d.foot.map(plain)];
+        const ws = XLSX.utils.aoa_to_sheet(aoa);
+        ws['!merges'] = [{ s: { r: 0, c: 0 }, e: { r: 0, c: Math.max(0, d.head.length - 1) } }];
+        ws['!cols'] = d.head.map((h, i) => {
+          const maks = Math.max(String(h).length, ...d.body.slice(0, 300).map(r => String(cellText(r[i]) ?? '').length));
+          return { wch: Math.min(40, Math.max(5, maks + 2)) };
+        });
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, d.sheet.slice(0, 31));
+        XLSX.writeFile(wb, nama);
+      } else if (format === 'pdf') {
+        const btn = document.getElementById('btn-export-pdf');
+        const ori = btn.textContent; btn.disabled = true; btn.textContent = 'Menyiapkan PDF...';
+        try {
+          await muatScript('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js');
+          await muatScript('https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js');
+          const cols = d.pdfCols || d.head.map((_, i) => i);
+          const pick = r => cols.map(i => r[i]);
+          const doc = new window.jspdf.jsPDF({ orientation: cols.length > 6 ? 'landscape' : 'portrait', unit: 'mm', format: 'a4' });
+          const lembaga = (dashData.umum && dashData.umum.NAMA_LEMBAGA) || 'DUA DIMENSI';
+          doc.setFont('helvetica', 'bold'); doc.setFontSize(13); doc.text(d.title, 12, 14);
+          doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(90);
+          doc.text(`${lembaga} · ${d.sub}`, 12, 19.5);
+          const warnaPdf = { benar: [209, 250, 229], salah: [254, 226, 226], kosong: [241, 245, 249], uraian: [255, 247, 232], tkp: [238, 244, 251], kunci: [30, 41, 59] };
+          const kecil = cols.length > 14;
+          doc.autoTable({
+            startY: 24,
+            head: [pick(d.head)],
+            body: d.body.map(r => pick(r).map(c => {
+              if (c && typeof c === 'object') {
+                return { content: c.t, styles: { fillColor: warnaPdf[c.st] || undefined, textColor: c.st === 'kunci' ? 255 : 30, halign: 'center' } };
+              }
+              return c ?? '';
+            })),
+            foot: d.foot.length ? d.foot.map(pick) : undefined,
+            showFoot: 'lastPage',
+            theme: 'grid',
+            styles: { fontSize: kecil ? 6 : 8, cellPadding: kecil ? 0.8 : 1.6, overflow: 'linebreak', lineColor: [226, 232, 240], lineWidth: 0.1 },
+            headStyles: { fillColor: [14, 88, 166], textColor: 255, fontStyle: 'bold', halign: 'center' },
+            footStyles: { fillColor: [241, 245, 249], textColor: 30, fontStyle: 'bold' },
+            margin: { left: 8, right: 8 },
+            didDrawPage: data => {
+              doc.setFontSize(7.5); doc.setTextColor(140);
+              doc.text(`Halaman ${doc.internal.getNumberOfPages()}`, doc.internal.pageSize.getWidth() - 8, doc.internal.pageSize.getHeight() - 5, { align: 'right' });
+            }
+          });
+          doc.save(nama);
+        } catch (err) {
+          showToast('Gagal membuat PDF: ' + err.message, 'error');
+          return;
+        } finally {
+          btn.disabled = false; btn.textContent = ori;
+        }
+      }
+      showToast('File ' + format.toUpperCase() + ' diunduh', 'success');
+    }
+
+    // ---------- Saklar cepat per ujian: tampilkan nilai & kunci ----------
+    function toggleCell(u) {
+      const chip = (field, label, on) => `<button type="button" onclick="toggleUjianFlag('${escH(u.kode_ujian)}','${field}')"
+        title="Klik untuk ${on ? 'menonaktifkan' : 'mengaktifkan'}"
+        class="mt-1 mr-1 inline-flex items-center gap-1 px-1.5 py-0.5 rounded border text-[10px] font-semibold ${on ? 'bg-emerald-50 border-emerald-300 text-emerald-700' : 'bg-white border-slate-300 text-slate-500'}">
+        <span class="w-1.5 h-1.5 rounded-full ${on ? 'bg-emerald-500' : 'bg-slate-300'}"></span>${label}: ${on ? 'ON' : 'OFF'}</button>`;
+      return `<div class="whitespace-nowrap">${chip('tampilkan_nilai', 'Nilai', !!u.tampilkan_nilai)}${chip('tampilkan_pembahasan', 'Kunci', !!u.tampilkan_pembahasan)}</div>`;
+    }
+
+    async function toggleUjianFlag(kode, field) {
+      const u = (dashData.ujian || []).find(x => (x.kode_ujian || '').toUpperCase() === String(kode).toUpperCase());
+      if (!u) return;
+      const baru = !u[field];
+      const label = field === 'tampilkan_pembahasan' ? 'kunci & pembahasan' : 'nilai';
+      if (!confirm(`${baru ? 'Aktifkan' : 'Nonaktifkan'} tampilan ${label} untuk peserta ujian "${u.judul_ujian}" setelah mereka submit?`)) return;
+      const payload = {
+        kode_ujian: u.kode_ujian, judul_ujian: u.judul_ujian, jenis_ujian: u.jenis_ujian || 'TKA', jenjang: u.jenjang || 'SEMUA',
+        status_ujian: u.status_ujian || 'AKTIF', jumlah_pilihan: Number(u.jumlah_pilihan || 0), batas_pindah_tab: Number(u.batas_pindah_tab || 0),
+        acak_soal: !!u.acak_soal, tampilkan_nilai: !!u.tampilkan_nilai, tampilkan_pembahasan: !!u.tampilkan_pembahasan,
+        json_soal_url: u.json_soal_url || '', cabang_diizinkan: Array.isArray(u.cabang_diizinkan) && u.cabang_diizinkan.length ? u.cabang_diizinkan : ['SEMUA'],
+        pengumuman: u.pengumuman || ''
+      };
+      payload[field] = baru;
+      const { data: res, error } = await sb.rpc('rpc_admin_upsert_ujian', { p_password: adminPassword, p_data: payload });
+      if (error || res?.status !== 'success') { showToast(error?.message || res?.message || 'Gagal menyimpan', 'error'); return; }
+      u[field] = baru;
+      renderUjianTable();
+      showToast(`Tampilan ${label} ${baru ? 'diaktifkan' : 'dinonaktifkan'}`, 'success');
+    }
+
     // HELPER: DAFTAR PAKET & SEARCHABLE DROPDOWN + UJIAN DROPDOWNS
     function getDaftarPaket() {
       const fromMaster = (dashData.paket || []).map(p => (p.kode_paket || '').toUpperCase()).filter(Boolean);
@@ -2635,7 +3113,7 @@
             ? '<span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800 font-bold">UMUM / PENGAJAR</span>'
             : `<span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 font-bold">${u.jenjang || 'SEMUA'}</span>`}</td>
           <td class="p-3 max-w-xs">${cabLabel}</td>
-          <td class="p-3">${stBadge}${jadwalCell(u)}</td>
+          <td class="p-3">${stBadge}${jadwalCell(u)}${toggleCell(u)}</td>
           <td class="p-3 max-w-[220px]">${linkUlasanCell(u.kode_ujian)}</td>
           <td class="p-3 text-right whitespace-nowrap space-x-1">
             <button type="button" onclick="openQuizWorkspace('${u.kode_ujian}')" class="px-2.5 py-1 rounded bg-blue-600 text-white hover:bg-blue-700 font-semibold">Kelola Soal</button>
