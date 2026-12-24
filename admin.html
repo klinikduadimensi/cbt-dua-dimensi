@@ -24,6 +24,9 @@
     #s-teks-editor table, #s-preview-box table { border-collapse: collapse; width: 100%; margin: 8px 0; }
     #s-teks-editor th, #s-teks-editor td, #s-preview-box th, #s-preview-box td { border: 1px solid #94a3b8 !important; padding: 6px 10px; }
     #s-teks-editor th, #s-preview-box th { background-color: #f8fafc; font-weight: 600; }
+    /* Tailwind menghapus nomor/bullet bawaan, jadi dikembalikan di editor & preview */
+    #s-teks-editor ol, #s-preview-box ol { list-style: decimal outside; padding-left: 1.75em; margin: 6px 0; }
+    #s-teks-editor ul, #s-preview-box ul { list-style: disc outside; padding-left: 1.75em; margin: 6px 0; }
     @media print {
       body > *:not(#modal-kartu) { display: none !important; }
       #modal-kartu { position: static !important; display: block !important; background: #fff !important; padding: 0 !important; }
@@ -1121,7 +1124,7 @@
             </select>
             <button type="button" onclick="sisipkanGambarSoal()" class="px-2.5 py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white font-semibold">+ Gambar</button>
             <input type="file" id="s-img-file" accept="image/*" class="hidden" onchange="uploadGambarSupabase(this)">
-            <button type="button" onclick="document.getElementById('s-img-file').click()" id="btn-upload-img" class="px-2.5 py-1 rounded bg-blue-600 hover:bg-blue-700 text-white font-semibold" title="Upload langsung ke Supabase Storage (soal-images)">📤 Unggah File</button>
+            <button type="button" onclick="const f=document.getElementById('s-img-file'); delete f.dataset.target; f.click()" id="btn-upload-img" class="px-2.5 py-1 rounded bg-blue-600 hover:bg-blue-700 text-white font-semibold" title="Upload langsung ke Supabase Storage (soal-images)">📤 Unggah File</button>
             <span class="text-slate-400">Ukuran:</span>
             <button type="button" onclick="resizeLastImg('25%')" class="px-2 py-1 rounded border border-slate-200 bg-white hover:bg-slate-100">25%</button>
             <button type="button" onclick="resizeLastImg('50%')" class="px-2 py-1 rounded border border-slate-200 bg-white hover:bg-slate-100">50%</button>
@@ -1274,11 +1277,11 @@
               </div>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <div><label class="font-semibold text-slate-600">Opsi A</label><input type="text" id="s-a" oninput="renderSoalPreview()" class="w-full px-3 py-1.5 rounded-lg border border-slate-300"></div>
-              <div><label class="font-semibold text-slate-600">Opsi B</label><input type="text" id="s-b" oninput="renderSoalPreview()" class="w-full px-3 py-1.5 rounded-lg border border-slate-300"></div>
-              <div><label class="font-semibold text-slate-600">Opsi C</label><input type="text" id="s-c" oninput="renderSoalPreview()" class="w-full px-3 py-1.5 rounded-lg border border-slate-300"></div>
-              <div><label class="font-semibold text-slate-600">Opsi D</label><input type="text" id="s-d" oninput="renderSoalPreview()" class="w-full px-3 py-1.5 rounded-lg border border-slate-300"></div>
-              <div><label class="font-semibold text-slate-600">Opsi E</label><input type="text" id="s-e" oninput="renderSoalPreview()" class="w-full px-3 py-1.5 rounded-lg border border-slate-300"></div>
+              <div><div class="flex items-center justify-between"><label for="s-a" class="font-semibold text-slate-600">Opsi A</label><button type="button" onclick="pilihGambarOpsi('a')" class="text-[11px] font-semibold text-blue-700 hover:underline">+ Gambar</button></div><input type="text" id="s-a" oninput="renderSoalPreview()" onpaste="tempelGambarOpsi(event, 'a')" class="w-full px-3 py-1.5 rounded-lg border border-slate-300"></div>
+              <div><div class="flex items-center justify-between"><label for="s-b" class="font-semibold text-slate-600">Opsi B</label><button type="button" onclick="pilihGambarOpsi('b')" class="text-[11px] font-semibold text-blue-700 hover:underline">+ Gambar</button></div><input type="text" id="s-b" oninput="renderSoalPreview()" onpaste="tempelGambarOpsi(event, 'b')" class="w-full px-3 py-1.5 rounded-lg border border-slate-300"></div>
+              <div><div class="flex items-center justify-between"><label for="s-c" class="font-semibold text-slate-600">Opsi C</label><button type="button" onclick="pilihGambarOpsi('c')" class="text-[11px] font-semibold text-blue-700 hover:underline">+ Gambar</button></div><input type="text" id="s-c" oninput="renderSoalPreview()" onpaste="tempelGambarOpsi(event, 'c')" class="w-full px-3 py-1.5 rounded-lg border border-slate-300"></div>
+              <div><div class="flex items-center justify-between"><label for="s-d" class="font-semibold text-slate-600">Opsi D</label><button type="button" onclick="pilihGambarOpsi('d')" class="text-[11px] font-semibold text-blue-700 hover:underline">+ Gambar</button></div><input type="text" id="s-d" oninput="renderSoalPreview()" onpaste="tempelGambarOpsi(event, 'd')" class="w-full px-3 py-1.5 rounded-lg border border-slate-300"></div>
+              <div><div class="flex items-center justify-between"><label for="s-e" class="font-semibold text-slate-600">Opsi E</label><button type="button" onclick="pilihGambarOpsi('e')" class="text-[11px] font-semibold text-blue-700 hover:underline">+ Gambar</button></div><input type="text" id="s-e" oninput="renderSoalPreview()" onpaste="tempelGambarOpsi(event, 'e')" class="w-full px-3 py-1.5 rounded-lg border border-slate-300"></div>
               <div>
                 <label class="font-semibold text-blue-700">Kunci Benar *</label>
                 <input type="text" id="s-kunci" required oninput="renderSoalPreview()" placeholder="PG: A | MCMA: A,C | BS: B,S,B | TKP: A:3,B:5..." class="w-full px-3 py-1.5 rounded-lg border border-blue-300 bg-blue-50/40 font-mono">
@@ -2736,9 +2739,27 @@
       }
     });
 
+    function pilihGambarOpsi(k) {
+      const input = document.getElementById('s-img-file');
+      input.dataset.target = k;
+      input.click();
+    }
+
+    // Ctrl+V gambar (screenshot / salin gambar) langsung di kolom opsi
+    function tempelGambarOpsi(e, k) {
+      const cd = e.clipboardData;
+      if (!cd || cd.getData('text/plain')) return;
+      const file = [...cd.files].find(f => f.type.startsWith('image/'));
+      if (!file) return;
+      e.preventDefault();
+      uploadGambarSupabase({ files: [file], dataset: { target: k }, value: '' });
+    }
+
     async function uploadGambarSupabase(input) {
       const file = input.files?.[0];
       if (!file) return;
+      const target = input.dataset.target || document.getElementById('s-img-target').value;
+      delete input.dataset.target;
       const btn = document.getElementById('btn-upload-img');
       if (btn) { btn.disabled = true; btn.textContent = 'Mengunggah...'; }
       try {
@@ -2749,7 +2770,7 @@
         const { data: pub } = sb.storage.from('soal-images').getPublicUrl(path);
         if (!pub?.publicUrl) throw new Error('Gagal mendapatkan URL publik');
         document.getElementById('s-img-url').value = pub.publicUrl;
-        sisipkanGambarSoal();
+        sisipkanGambarSoal(target);
       } catch (err) {
         showToast('Gagal upload gambar: ' + err.message + ' (Pastikan SQL migrasi bucket "soal-images" sudah dijalankan)', 'error');
       } finally {
@@ -2765,7 +2786,7 @@
       );
     }
 
-    function sisipkanGambarSoal() {
+    function sisipkanGambarSoal(target) {
       const urlEl = document.getElementById('s-img-url');
       const raw = (urlEl.value || '').trim();
       if (!raw) { showToast('Tempel URL gambar atau link Google Drive dulu', 'warning'); return; }
@@ -2780,7 +2801,7 @@
       } else {
         tag = `<img src="${raw.replace(/"/g, '&quot;')}" alt="Gambar Soal" style="max-width:100%;max-height:360px;border-radius:8px;margin:8px 0;">`;
       }
-      const targetKey = document.getElementById('s-img-target').value || 'teks';
+      const targetKey = target || document.getElementById('s-img-target').value || 'teks';
       if (targetKey === 'teks') {
         const ed = document.getElementById('s-teks-editor');
         ed.innerHTML = ed.innerHTML ? `${ed.innerHTML}<br>${formatAdminMedia(tag)}` : formatAdminMedia(tag);
