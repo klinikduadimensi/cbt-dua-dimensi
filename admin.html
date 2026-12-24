@@ -2891,6 +2891,112 @@
       loadDashboard(false);
     }
 
+    // ---------- Pilih banyak & hapus massal: Pendaftar, Mapel, Proktor, Ujian ----------
+    const BULK_CFG = {
+      pendaftar: { label: 'peserta', rpc: id => sb.rpc('rpc_admin_delete_pendaftar', { p_password: adminPassword, p_id: String(id) }) },
+      mapel:     { label: 'mapel', rpc: id => sb.rpc('rpc_admin_delete_mapel', { p_password: adminPassword, p_id: Number(id) }) },
+      proktor:   { label: 'akun proktor', rpc: cab => sb.rpc('rpc_admin_delete_proktor', { p_password: adminPassword, p_cabang: cab }) },
+      ujian:     { label: 'ujian', rpc: kode => sb.rpc('rpc_admin_delete_ujian', { p_password: adminPassword, p_kode: kode }) },
+    };
+    const bulkSel = { pendaftar: new Set(), mapel: new Set(), proktor: new Set(), ujian: new Set() };
+
+    function bulkCell(tab, id) {
+      if (id == null) return '<td class="p-3"></td>';
+      const v = String(id);
+      return `<td class="p-3"><input type="checkbox" data-bulk="${tab}" value="${escH(v)}" class="w-4 h-4 cursor-pointer" ${bulkSel[tab].has(v) ? 'checked' : ''}></td>`;
+    }
+
+    // Membaca baris yang sedang tampil dari DOM, lalu menyamakan centang dan bar
+    function bulkUpdate(tab) {
+      const tbody = document.getElementById('tbody-' + tab);
+      if (!tbody) return;
+      const boxes = [...tbody.querySelectorAll(`input[data-bulk="${tab}"]`)];
+      const vis = boxes.map(b => b.value);
+      const sel = bulkSel[tab];
+      boxes.forEach(b => { b.checked = sel.has(b.value); });
+      const bar = document.getElementById(`bulk-bar-${tab}`);
+      if (bar) bar.classList.toggle('hidden', sel.size === 0);
+      const cnt = document.getElementById(`bulk-count-${tab}`);
+      if (cnt) cnt.textContent = sel.size;
+      const all = document.getElementById(`bulk-all-${tab}`);
+      if (all) {
+        const t = vis.filter(id => sel.has(id)).length;
+        all.checked = vis.length > 0 && t === vis.length;
+        all.indeterminate = t > 0 && t < vis.length;
+      }
+    }
+
+    function bulkClear(tab) {
+      bulkSel[tab].clear();
+      bulkUpdate(tab);
+    }
+
+    document.addEventListener('change', e => {
+      const t = e.target;
+      if (!t || !t.matches) return;
+      if (t.matches('input[data-bulk]')) {
+        const tab = t.dataset.bulk;
+        if (t.checked) bulkSel[tab].add(t.value); else bulkSel[tab].delete(t.value);
+        bulkUpdate(tab);
+      } else if (t.matches('input[data-bulk-all]')) {
+        const tab = t.dataset.bulkAll;
+        const tbody = document.getElementById('tbody-' + tab);
+        [...tbody.querySelectorAll(`input[data-bulk="${tab}"]`)].forEach(b => {
+          if (t.checked) bulkSel[tab].add(b.value); else bulkSel[tab].delete(b.value);
+        });
+        bulkUpdate(tab);
+      }
+    });
+
+    async function bulkDelete(tab) {
+      const cfg = BULK_CFG[tab];
+      const ids = [...bulkSel[tab]];
+      if (!ids.length) return;
+      if (!confirm(`Hapus ${ids.length} ${cfg.label} terpilih? Tindakan ini tidak bisa dibatalkan.`)) return;
+      const btn = document.getElementById(`bulk-del-${tab}`);
+      if (btn) btn.disabled = true;
+      let ok = 0;
+      const gagal = [];
+      for (let i = 0; i < ids.length; i++) {
+        if (btn) btn.textContent = `Menghapus ${i + 1}/${ids.length}...`;
+        const { data: res, error } = await cfg.rpc(ids[i]);
+        if (!error && res?.status === 'success') { ok++; bulkSel[tab].delete(ids[i]); }
+        else gagal.push(ids[i]);
+      }
+      if (btn) { btn.disabled = false; btn.textContent = 'Hapus terpilih'; }
+      showToast(`${ok} ${cfg.label} dihapus${gagal.length ? `, ${gagal.length} gagal: ${gagal.join(', ')}` : ''}`, 'info');
+      loadDashboard(false);
+    }
+
+    // Pasang header centang dan bar aksi di setiap tabel yang didukung
+    function bulkInitUI() {
+      Object.keys(BULK_CFG).forEach(tab => {
+        const tbody = document.getElementById('tbody-' + tab);
+        if (!tbody) return;
+        const table = tbody.closest('table');
+        if (!table) return;
+        const headTr = table.querySelector('thead tr');
+        if (headTr && !document.getElementById(`bulk-all-${tab}`)) {
+          headTr.insertAdjacentHTML('afterbegin',
+            `<th class="p-3 w-8"><input type="checkbox" id="bulk-all-${tab}" data-bulk-all="${tab}" class="w-4 h-4 cursor-pointer" title="Pilih semua yang tampil"></th>`);
+        }
+        if (!document.getElementById(`bulk-bar-${tab}`)) {
+          const bar = document.createElement('div');
+          bar.id = `bulk-bar-${tab}`;
+          bar.className = 'hidden mb-3 flex flex-wrap items-center justify-between gap-3 px-3 py-2 rounded-lg bg-red-50 border border-red-200 text-xs';
+          bar.innerHTML = `<span><strong id="bulk-count-${tab}">0</strong> ${BULK_CFG[tab].label} dipilih</span>
+            <div class="flex gap-2">
+              <button type="button" onclick="bulkClear('${tab}')" class="px-3 py-1.5 rounded bg-white border border-slate-300 hover:bg-slate-50 font-semibold">Batal pilih</button>
+              <button type="button" id="bulk-del-${tab}" onclick="bulkDelete('${tab}')" class="px-3 py-1.5 rounded bg-red-600 hover:bg-red-700 text-white font-semibold">Hapus terpilih</button>
+            </div>`;
+          table.parentElement.insertBefore(bar, table);
+        }
+        new MutationObserver(() => bulkUpdate(tab)).observe(tbody, { childList: true });
+      });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bulkInitUI);
+    else bulkInitUI();
+
     async function deleteSoal(id) {
       if (!confirm(`Hapus soal ID "${id}"?`)) return;
       const { data: res } = await sb.rpc('rpc_admin_delete_soal', { p_password: adminPassword, p_id: id });
@@ -2906,6 +3012,7 @@
       });
       document.getElementById('tbody-mapel').innerHTML = rows.map(m => `
         <tr class="hover:bg-slate-50">
+          ${bulkCell('mapel', m.id)}
           <td class="p-3 font-mono">${m.urutan}</td>
           <td class="p-3"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold">${m.ujian_id || 'UMUM'}</span></td>
           <td class="p-3 font-bold text-slate-900">${m.mapel}</td>
@@ -2919,7 +3026,7 @@
             <button type="button" onclick='openMapelModal(${JSON.stringify(m).replace(/'/g, "&#39;")})' class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 font-semibold">Edit</button>
             <button type="button" onclick="deleteMapel(${m.id})" class="px-2 py-1 rounded bg-red-50 text-red-600 hover:bg-red-100 font-semibold">Hapus</button>
           </td>
-        </tr>`).join('') || '<tr><td colspan="10" class="p-6 text-center text-slate-400">Belum ada pengaturan mapel.</td></tr>';
+        </tr>`).join('') || '<tr><td colspan="11" class="p-6 text-center text-slate-400">Belum ada pengaturan mapel.</td></tr>';
     }
 
     function openMapelModal(m) {
@@ -3013,6 +3120,7 @@
       window._filteredPendaftarRows = rows;
       document.getElementById('tbody-pendaftar').innerHTML = rows.map(p => `
         <tr class="hover:bg-slate-50">
+          ${bulkCell('pendaftar', p.id)}
           <td class="p-3 font-semibold text-blue-700">${p.cabang || '-'}</td>
           <td class="p-3 font-bold text-slate-900">${p.nama}</td>
           <td class="p-3">${p.asal_sekolah}</td>
@@ -3023,7 +3131,7 @@
             <button type="button" onclick='openPendaftarModal(${JSON.stringify(p).replace(/'/g, "&#39;")})' class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 font-semibold">Edit</button>
             ${p.id != null ? `<button type="button" onclick="deletePendaftar('${p.id}')" class="px-2 py-1 rounded bg-red-50 text-red-600 hover:bg-red-100 font-semibold">Hapus</button>` : ''}
           </td>
-        </tr>`).join('') || '<tr><td colspan="6" class="p-6 text-center text-slate-400">Belum ada pendaftar.</td></tr>';
+        </tr>`).join('') || '<tr><td colspan="7" class="p-6 text-center text-slate-400">Belum ada pendaftar.</td></tr>';
     }
 
     function cetakKartuMassal() {
@@ -3111,6 +3219,7 @@
     function renderProktorTable() {
       document.getElementById('tbody-proktor').innerHTML = (dashData.proktor || []).map(p => `
         <tr class="hover:bg-slate-50">
+          ${bulkCell('proktor', p.cabang)}
           <td class="p-3 font-bold text-slate-900">${p.cabang}</td>
           <td class="p-3 font-mono">${p.password}</td>
           <td class="p-3 text-slate-500">${p.keterangan || '-'}</td>
@@ -3118,7 +3227,7 @@
             <button type="button" onclick='editProktor(${JSON.stringify(p).replace(/'/g, "&#39;")})' class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 font-semibold">Edit</button>
             <button type="button" onclick="deleteProktor('${p.cabang}')" class="px-2 py-1 rounded bg-red-50 text-red-600 font-semibold">Hapus</button>
           </td>
-        </tr>`).join('') || '<tr><td colspan="4" class="p-6 text-center text-slate-400">Belum ada akun proktor cabang.</td></tr>';
+        </tr>`).join('') || '<tr><td colspan="5" class="p-6 text-center text-slate-400">Belum ada akun proktor cabang.</td></tr>';
     }
 
     function editProktor(p) {
@@ -3155,7 +3264,7 @@
       if (!tbody) return;
       const rows = dashData.ujian || [];
       if (!rows.length) {
-        tbody.innerHTML = '<tr><td colspan="7" class="p-6 text-center text-slate-400">Belum ada ruang ujian khusus. Sistem memakai Pengaturan Global di bawah.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="8" class="p-6 text-center text-slate-400">Belum ada ruang ujian khusus. Sistem memakai Pengaturan Global di bawah.</td></tr>';
         return;
       }
       tbody.innerHTML = rows.map(u => {
@@ -3170,6 +3279,7 @@
           ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 font-semibold text-[10px]" title="Memakai JSON Eksternal">JSON CDN</span>'
           : '';
         return `<tr class="hover:bg-slate-50">
+          ${bulkCell('ujian', u.kode_ujian)}
           <td class="p-3"><div class="font-bold text-slate-900">${u.judul_ujian}${jsonBadge}</div><div class="font-mono text-slate-500">${u.kode_ujian}</div></td>
           <td class="p-3 font-semibold">${u.jenis_ujian || 'TKA'}</td>
           <td class="p-3">${targetUjianMap[(u.kode_ujian || '').toUpperCase()] === 'UMUM'
