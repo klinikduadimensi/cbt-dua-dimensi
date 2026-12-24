@@ -1128,7 +1128,7 @@
             <button type="button" onclick="resizeLastImg('75%')" class="px-2 py-1 rounded border border-slate-200 bg-white hover:bg-slate-100">75%</button>
             <button type="button" onclick="resizeLastImg('100%')" class="px-2 py-1 rounded border border-slate-200 bg-white hover:bg-slate-100">100%</button>
             <span class="w-px h-5 bg-slate-200 mx-1"></span>
-            <button type="button" onclick="insertSoalSnippet('table')" class="px-2.5 py-1 rounded border border-slate-200 bg-white hover:bg-slate-100 font-semibold">⊞ Tabel</button>
+            <button type="button" onclick="bukaPanelTabel()" class="px-2.5 py-1 rounded border border-slate-200 bg-white hover:bg-slate-100 font-semibold">⊞ Tabel</button>
             <button type="button" onclick="insertSoalSnippet('hr')" class="px-2.5 py-1 rounded border border-slate-200 bg-white hover:bg-slate-100 font-semibold">— Garis</button>
             <button type="button" onclick="insertSoalSnippet('frac')" class="px-2 py-1 rounded border border-slate-200 bg-white hover:bg-slate-100 font-mono">$\frac{a}{b}$</button>
             <button type="button" onclick="insertSoalSnippet('sqrt')" class="px-2 py-1 rounded border border-slate-200 bg-white hover:bg-slate-100 font-mono">$\sqrt{x}$</button>
@@ -1219,7 +1219,41 @@
               <label class="font-semibold text-slate-700">Teks Soal / Stimulus *</label>
               <span class="text-[11px] text-slate-400">Bisa tempel langsung dari Word</span>
             </div>
-            <div id="s-teks-editor" contenteditable="true"
+            <div id="tbl-panel" class="hidden mb-2 p-3 rounded-lg border border-blue-200 bg-blue-50 text-xs flex flex-wrap items-end gap-3">
+            <label class="flex flex-col gap-1 font-semibold text-slate-600">Baris
+              <input id="tbl-rows" type="number" min="1" max="30" value="3" class="w-20 px-2 py-1 rounded border border-slate-300 font-normal bg-white"></label>
+            <label class="flex flex-col gap-1 font-semibold text-slate-600">Kolom
+              <input id="tbl-cols" type="number" min="1" max="12" value="3" class="w-20 px-2 py-1 rounded border border-slate-300 font-normal bg-white"></label>
+            <label class="flex flex-col gap-1 font-semibold text-slate-600">Lebar
+              <select id="tbl-width" class="px-2 py-1 rounded border border-slate-300 font-normal bg-white">
+                <option value="100%">Penuh</option>
+                <option value="auto">Sesuai isi</option>
+              </select></label>
+            <label class="flex items-center gap-1.5 text-slate-700 pb-1"><input id="tbl-header" type="checkbox" checked class="w-4 h-4"> Baris pertama jadi header</label>
+            <div class="flex gap-2">
+              <button type="button" onclick="sisipkanTabelBaru()" class="px-3 py-1.5 rounded bg-blue-600 hover:bg-blue-700 text-white font-semibold">Sisipkan</button>
+              <button type="button" onclick="tutupPanelTabel()" class="px-3 py-1.5 rounded bg-white border border-slate-300 hover:bg-slate-50 font-semibold">Batal</button>
+            </div>
+          </div>
+          <div id="tbl-editbar" class="hidden mb-2 p-2 rounded-lg border border-slate-300 bg-slate-50 text-xs flex flex-wrap items-center gap-1">
+            <span class="font-semibold text-slate-600 mr-1">Edit tabel:</span>
+            <button type="button" onclick="tblAddRow('above')" class="px-2 py-1 rounded bg-white border border-slate-300 hover:bg-slate-100">+ Baris atas</button>
+            <button type="button" onclick="tblAddRow('below')" class="px-2 py-1 rounded bg-white border border-slate-300 hover:bg-slate-100">+ Baris bawah</button>
+            <button type="button" onclick="tblDelRow()" class="px-2 py-1 rounded bg-white border border-slate-300 hover:bg-slate-100">− Baris</button>
+            <span class="w-px h-5 bg-slate-300 mx-1"></span>
+            <button type="button" onclick="tblAddCol('left')" class="px-2 py-1 rounded bg-white border border-slate-300 hover:bg-slate-100">+ Kolom kiri</button>
+            <button type="button" onclick="tblAddCol('right')" class="px-2 py-1 rounded bg-white border border-slate-300 hover:bg-slate-100">+ Kolom kanan</button>
+            <button type="button" onclick="tblDelCol()" class="px-2 py-1 rounded bg-white border border-slate-300 hover:bg-slate-100">− Kolom</button>
+            <span class="w-px h-5 bg-slate-300 mx-1"></span>
+            <button type="button" onclick="tblToggleHeader()" class="px-2 py-1 rounded bg-white border border-slate-300 hover:bg-slate-100">Baris ini: header / biasa</button>
+            <button type="button" onclick="tblAlign('left')" class="px-2 py-1 rounded bg-white border border-slate-300 hover:bg-slate-100">Rata kiri</button>
+            <button type="button" onclick="tblAlign('center')" class="px-2 py-1 rounded bg-white border border-slate-300 hover:bg-slate-100">Tengah</button>
+            <button type="button" onclick="tblAlign('right')" class="px-2 py-1 rounded bg-white border border-slate-300 hover:bg-slate-100">Rata kanan</button>
+            <span class="w-px h-5 bg-slate-300 mx-1"></span>
+            <button type="button" onclick="tblDelete()" class="px-2 py-1 rounded bg-red-50 border border-red-200 text-red-600 hover:bg-red-100 font-semibold">Hapus tabel</button>
+            <span class="ml-auto text-slate-400">Tab / Shift+Tab pindah sel · Tab di sel terakhir menambah baris</span>
+          </div>
+          <div id="s-teks-editor" contenteditable="true"
               oninput="syncEditorToTextarea()"
               onpaste="handleSoalPaste(event)"
               class="min-h-[180px] max-h-[340px] overflow-y-auto p-3 rounded-lg border border-slate-300 bg-white text-sm leading-relaxed focus:outline-none focus:border-blue-500"></div>
@@ -2376,6 +2410,186 @@
       document.execCommand('insertText', false, sym);
       syncEditorToTextarea();
     }
+
+    // ---------- Tabel: panel buat tabel + edit tabel ----------
+    let tblCtx = null;
+
+    function bukaPanelTabel() {
+      document.getElementById('tbl-panel').classList.remove('hidden');
+      document.getElementById('tbl-rows').focus();
+    }
+    function tutupPanelTabel() {
+      document.getElementById('tbl-panel').classList.add('hidden');
+    }
+    function sisipkanTabelBaru() {
+      const ed = document.getElementById('s-teks-editor');
+      const rows = Math.min(30, Math.max(1, parseInt(document.getElementById('tbl-rows').value, 10) || 1));
+      const cols = Math.min(12, Math.max(1, parseInt(document.getElementById('tbl-cols').value, 10) || 1));
+      const width = document.getElementById('tbl-width').value;
+      const header = document.getElementById('tbl-header').checked;
+      const cell = (tag) => `<${tag} style="border:1px solid #94a3b8;padding:6px 10px;">&nbsp;</${tag}>`;
+      let html = `<table style="border-collapse:collapse;width:${width};margin:8px 0;">`;
+      for (let r = 0; r < rows; r++) {
+        const tag = (r === 0 && header) ? 'th' : 'td';
+        html += '<tr>' + cell(tag).repeat(cols) + '</tr>';
+      }
+      html += '</table><p><br></p>';
+      ed.focus();
+      document.execCommand('insertHTML', false, html);
+      tutupPanelTabel();
+      syncEditorToTextarea();
+    }
+
+    function tblCellFromSel() {
+      const ed = document.getElementById('s-teks-editor');
+      const s = window.getSelection();
+      if (!s || !s.anchorNode) return null;
+      const el = s.anchorNode.nodeType === 1 ? s.anchorNode : s.anchorNode.parentElement;
+      const c = el ? el.closest('td,th') : null;
+      return (c && ed.contains(c)) ? c : null;
+    }
+
+    function tblCtxOk() {
+      if (tblCtx && tblCtx.isConnected) return true;
+      tblCtx = null;
+      updateTblBar();
+      return false;
+    }
+
+    function updateTblBar() {
+      document.getElementById('tbl-editbar').classList.toggle('hidden', !(tblCtx && tblCtx.isConnected));
+    }
+
+    function tblCaretKe(el) {
+      const r = document.createRange();
+      r.selectNodeContents(el);
+      r.collapse(true);
+      const s = window.getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+    }
+
+    function tblNewCell(tag) {
+      const td = document.createElement(tag);
+      td.setAttribute('style', 'border:1px solid #94a3b8;padding:6px 10px;');
+      td.innerHTML = '&nbsp;';
+      return td;
+    }
+
+    function tblAddRow(pos) {
+      if (!tblCtxOk()) return null;
+      const row = tblCtx.parentElement;
+      const n = row.cells.length;
+      const nr = document.createElement('tr');
+      const tag = row.cells[0] ? row.cells[0].tagName.toLowerCase() : 'td';
+      for (let i = 0; i < n; i++) nr.appendChild(tblNewCell(tag === 'th' ? 'td' : tag));
+      row.parentElement.insertBefore(nr, pos === 'above' ? row : row.nextSibling);
+      syncEditorToTextarea();
+      return nr;
+    }
+
+    function tblDelRow() {
+      if (!tblCtxOk()) return;
+      const row = tblCtx.parentElement;
+      const tbl = row.closest('table');
+      if (tbl.rows.length <= 1) { tblDelete(); return; }
+      row.remove();
+      tblCtx = null;
+      updateTblBar();
+      syncEditorToTextarea();
+    }
+
+    function tblAddCol(pos) {
+      if (!tblCtxOk()) return;
+      const idx = tblCtx.cellIndex;
+      const tbl = tblCtx.closest('table');
+      for (const r of tbl.rows) {
+        const ref = r.cells[idx];
+        if (!ref) continue;
+        const nc = tblNewCell(ref.tagName.toLowerCase());
+        r.insertBefore(nc, pos === 'left' ? ref : ref.nextSibling);
+      }
+      syncEditorToTextarea();
+    }
+
+    function tblDelCol() {
+      if (!tblCtxOk()) return;
+      const idx = tblCtx.cellIndex;
+      const tbl = tblCtx.closest('table');
+      if (tbl.rows[0].cells.length <= 1) { tblDelete(); return; }
+      for (const r of tbl.rows) {
+        const ref = r.cells[idx];
+        if (ref) ref.remove();
+      }
+      tblCtx = null;
+      updateTblBar();
+      syncEditorToTextarea();
+    }
+
+    function tblToggleHeader() {
+      if (!tblCtxOk()) return;
+      const row = tblCtx.parentElement;
+      const idx = tblCtx.cellIndex;
+      const allTh = [...row.cells].every(x => x.tagName === 'TH');
+      const tag = allTh ? 'td' : 'th';
+      for (const cell of [...row.cells]) {
+        const t = document.createElement(tag);
+        t.setAttribute('style', cell.getAttribute('style') || 'border:1px solid #94a3b8;padding:6px 10px;');
+        t.innerHTML = cell.innerHTML;
+        cell.replaceWith(t);
+      }
+      tblCtx = row.cells[idx] || null;
+      updateTblBar();
+      syncEditorToTextarea();
+    }
+
+    function tblAlign(a) {
+      if (!tblCtxOk()) return;
+      tblCtx.style.textAlign = a;
+      syncEditorToTextarea();
+    }
+
+    function tblDelete() {
+      if (!tblCtxOk()) return;
+      if (!confirm('Hapus seluruh tabel ini?')) return;
+      tblCtx.closest('table').remove();
+      tblCtx = null;
+      updateTblBar();
+      syncEditorToTextarea();
+    }
+
+    document.addEventListener('selectionchange', () => {
+      const c = tblCellFromSel();
+      if (c) tblCtx = c;
+      else {
+        const act = document.activeElement;
+        const inBar = act && act.closest && act.closest('#tbl-editbar');
+        if (!inBar) tblCtx = null;
+      }
+      updateTblBar();
+    });
+
+    (function tblTabKeys() {
+      const ed = document.getElementById('s-teks-editor');
+      ed.addEventListener('keydown', (e) => {
+        if (e.key !== 'Tab') return;
+        const c = tblCellFromSel();
+        if (!c) return;
+        e.preventDefault();
+        const cells = [...c.closest('table').querySelectorAll('td,th')];
+        const i = cells.indexOf(c);
+        const j = e.shiftKey ? i - 1 : i + 1;
+        if (j >= 0 && j < cells.length) {
+          tblCaretKe(cells[j]);
+        } else if (!e.shiftKey) {
+          tblCtx = c;
+          const nr = tblAddRow('below');
+          if (nr) tblCaretKe(nr.cells[0]);
+        }
+        tblCtx = tblCellFromSel();
+        updateTblBar();
+      });
+    })();
 
     function insertSoalSnippet(kind) {
       const ed = document.getElementById('s-teks-editor');
